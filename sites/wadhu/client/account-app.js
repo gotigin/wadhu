@@ -263,7 +263,7 @@ async function confirmSms(e) {
   reportError(null);
   if (!confirmationResult) {
     reportError({
-      message: T("acct_sms_expired", "SMS session expired — request a new code."),
+      message: T("err_bad_code", "That SMS code is wrong or expired."),
     });
     if (els.phoneStep) els.phoneStep.hidden = false;
     if (els.smsStep) els.smsStep.hidden = true;

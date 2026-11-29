@@ -110,11 +110,11 @@ fn humanize_io(s: &str) -> String {
 
 fn humanize_api(status: u16, body: &str) -> String {
     let hint = json_get(body, "error").unwrap_or_else(|| {
+        // At most 160 characters; a byte cut panicked inside a non-ASCII one.
         let t = body.trim();
-        if t.len() > 160 {
-            format!("{}…", &t[..160])
-        } else {
-            t.to_string()
+        match t.char_indices().nth(160) {
+            Some((end, _)) => format!("{}…", &t[..end]),
+            None => t.to_string(),
         }
     });
     match status {
@@ -434,6 +434,14 @@ pub(crate) fn json_get(body: &str, key: &str) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_long_error_body_is_cut_between_characters() {
+        let body = format!("{}ह{}", "x".repeat(159), "y".repeat(50));
+        let msg = humanize_api(500, &body);
+        assert!(msg.ends_with("ह…"), "{msg}");
+        assert_eq!(humanize_api(404, "gone"), "Not found — gone");
+    }
 
     #[test]
     fn parses_base_url_native() {
