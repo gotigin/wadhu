@@ -85,7 +85,7 @@ puts them in, so `run-web.sh` and deploy show the same thing.
   visitor downloads it once per release. `/build-id.txt` says what is live.
 
 - **Fonts cut to the page's own characters** — `scripts/subset-fonts.sh`
-  (deploy only; needs `pyftsubset`, skipped without it) rewrites the staged
+  (deploy only; builds `tools/font-tools` on first use) rewrites the staged
   copies of the two IBM Plex Sans faces to the characters in `src/*.rs`
   plus plain Latin: 355 KB → 90 KB, the same pixels. A character the page
   starts to use is picked up on the next deploy.

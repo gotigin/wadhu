@@ -166,7 +166,7 @@ if grep -q '^# Moved' "$OUT/privacy.md" 2>/dev/null; then
 fi
 test -f "$LEGAL/PRIVACY.md"
 
-PROJECT="$(python3 -c "import json;print(json.load(open('$SITE/.firebaserc'))['projects']['default'])")"
+PROJECT="$(jq -r '.projects.default' "$SITE/.firebaserc")"
 echo "4/4 Deploy Firebase Hosting → ${PROJECT} (one site: / + /privacy …)"
 cd "$SITE"
 # Always pass --project so a leftover `firebase use` elsewhere cannot hijack this deploy.

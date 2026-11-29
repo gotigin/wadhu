@@ -22,6 +22,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "alloc-no-stdlib"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a"
+
+[[package]]
+name = "alloc-stdlib"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
+dependencies = [
+ "alloc-no-stdlib",
+]
+
+[[package]]
 name = "arrayvec"
 version = "0.7.6"
 
@@ -75,6 +90,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5"
 dependencies = [
  "objc2",
+]
+
+[[package]]
+name = "brotli"
+version = "9.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+dependencies = [
+ "alloc-no-stdlib",
+ "alloc-stdlib",
+ "brotli-decompressor",
+]
+
+[[package]]
+name = "brotli-decompressor"
+version = "6.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
+dependencies = [
+ "alloc-no-stdlib",
+ "alloc-stdlib",
 ]
 
 [[package]]
@@ -226,6 +262,12 @@ name = "equivalent"
 version = "1.0.2"
 
 [[package]]
+name = "equivalent"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -245,6 +287,180 @@ dependencies = [
 [[package]]
 name = "foldhash"
 version = "0.2.0"
+
+[[package]]
+name = "font-tools"
+version = "0.1.0"
+dependencies = [
+ "fontoxide",
+]
+
+[[package]]
+name = "fontoxide"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "19a1eaf2c5d1da29a139d4dc671475f762475b29101c5d7b6c736fa83c7c7b7e"
+dependencies = [
+ "fontoxide-misc",
+ "fontoxide-pens",
+ "fontoxide-repack",
+ "fontoxide-subset",
+ "fontoxide-ttlib",
+ "fontoxide-unicodedata",
+ "fontoxide-varlib",
+ "indexmap 2.14.2",
+]
+
+[[package]]
+name = "fontoxide-colorlib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d3c8bf29253eb33123ae2e92db48d9eb9e5b78969c9c0e25adfa2d491dc637c"
+dependencies = [
+ "fontoxide-misc",
+ "fontoxide-ttlib",
+ "indexmap 2.14.2",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-designspacelib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3033d936594cc78ecb223b11a6306023df08dbb9ad9aa8c99d74bf4e8b2bb141"
+dependencies = [
+ "fontoxide-misc",
+ "indexmap 2.14.2",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-encodings"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "66cbacb319f9d9558dc618ef930b82b18b2a393a78966cb50dd8bb34e857efda"
+
+[[package]]
+name = "fontoxide-misc"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d47fa29459e471fd3a501ce0add5756a421e58cee590c9d0a1ffba8dc3703fa"
+dependencies = [
+ "fontoxide-encodings",
+ "indexmap 2.14.2",
+ "log 0.4.35",
+ "roxmltree",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-otllib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ad0737f2ad04025a3bac964ffb2b39070569fd8a7bcd7200c69b88ea702257a"
+dependencies = [
+ "fontoxide-misc",
+ "fontoxide-ttlib",
+ "indexmap 2.14.2",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-pens"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f036483af19cfe391e64d56a9491aed15b7c4ef8950beea06def98434a95602b"
+dependencies = [
+ "fontoxide-misc",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-repack"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6575283c3be96cb7f535f1b47e8be02c34547c81724e1c86b036ad1596476c5e"
+dependencies = [
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-subset"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d4c7ed396e8e6c5f90f6856d5e6120c106543fef5d9afd80abfe306babac0d71"
+dependencies = [
+ "fontoxide-colorlib",
+ "fontoxide-misc",
+ "fontoxide-otllib",
+ "fontoxide-ttlib",
+ "fontoxide-unicodedata",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-ttlib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb53b45290cb6e5aa3b76f104194da8960343865e0d09cfd4f823d5b354b02f0"
+dependencies = [
+ "brotli",
+ "flate2",
+ "fontoxide-encodings",
+ "fontoxide-misc",
+ "fontoxide-pens",
+ "fontoxide-repack",
+ "fontoxide-unicodedata",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+ "zopfli",
+]
+
+[[package]]
+name = "fontoxide-ufolib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "103c46a4de0b1c731d58887738717f1ed37fccbb136036b3f0bfe4e8152d3c4e"
+dependencies = [
+ "flate2",
+ "fontoxide-misc",
+ "fontoxide-pens",
+ "indexmap 2.14.2",
+ "log 0.4.35",
+ "rawzip",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "fontoxide-unicodedata"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e64cf7ab702bdd1b110dd9355b5dd677272c3b6eae859b1f389e5c97bf9233f4"
+
+[[package]]
+name = "fontoxide-varlib"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3cf7c1d1002aa333f6863c657e4548a5923a1449c99abadfdd0b82ee1232069e"
+dependencies = [
+ "fontoxide-colorlib",
+ "fontoxide-designspacelib",
+ "fontoxide-misc",
+ "fontoxide-otllib",
+ "fontoxide-pens",
+ "fontoxide-subset",
+ "fontoxide-ttlib",
+ "fontoxide-ufolib",
+ "indexmap 2.14.2",
+ "log 0.4.35",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "form_urlencoded"
@@ -313,6 +529,12 @@ version = "0.16.1"
 dependencies = [
  "foldhash",
 ]
+
+[[package]]
+name = "hashbrown"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
 name = "hex"
@@ -445,8 +667,18 @@ dependencies = [
 name = "indexmap"
 version = "2.13.0"
 dependencies = [
- "equivalent",
- "hashbrown",
+ "equivalent 1.0.2",
+ "hashbrown 0.16.1",
+]
+
+[[package]]
+name = "indexmap"
+version = "2.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+dependencies = [
+ "equivalent 1.0.3",
+ "hashbrown 0.17.2",
 ]
 
 [[package]]
@@ -904,16 +1136,16 @@ dependencies = [
  "bitflags 2.13.2",
  "cfg-if 1.0.4",
  "cfg_aliases 0.2.1",
- "hashbrown",
+ "hashbrown 0.16.1",
  "hexf-parse",
- "indexmap",
+ "indexmap 2.13.0",
  "makepad-error-log",
  "makepad-half",
  "num-traits",
  "once_cell 1.21.3",
  "rustc-hash",
  "spirv",
- "thiserror",
+ "thiserror 2.0.18",
  "unicode-ident",
 ]
 
@@ -1066,6 +1298,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "rawzip"
+version = "0.5.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ebe3170012078772481d436f07d89252ed3334a1173de1ea99247459a2931313"
+
+[[package]]
 name = "regex"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1106,6 +1344,15 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "roxmltree"
+version = "0.21.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907"
+dependencies = [
+ "memchr 2.8.3",
 ]
 
 [[package]]
@@ -1220,6 +1467,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "serve-dir"
+version = "0.1.0"
+
+[[package]]
 name = "sha2"
 version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1330,7 +1581,16 @@ version = "0.1.0"
 name = "thiserror"
 version = "2.0.18"
 dependencies = [
- "thiserror-impl",
+ "thiserror-impl 2.0.18",
+]
+
+[[package]]
+name = "thiserror"
+version = "2.0.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+dependencies = [
+ "thiserror-impl 2.0.21",
 ]
 
 [[package]]
@@ -1338,6 +1598,17 @@ name = "thiserror-impl"
 version = "2.0.18"
 dependencies = [
  "makepad-micro-proc-macro",
+]
+
+[[package]]
+name = "thiserror-impl"
+version = "2.0.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1941,3 +2212,15 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+
+[[package]]
+name = "zopfli"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f05cd8797d63865425ff89b5c4a48804f35ba0ce8d125800027ad6017d2b5249"
+dependencies = [
+ "bumpalo",
+ "crc32fast",
+ "log 0.4.35",
+ "simd-adler32 0.3.10",
+]

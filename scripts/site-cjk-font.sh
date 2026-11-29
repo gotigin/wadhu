@@ -9,7 +9,7 @@
 # regional shapes. Each is a few hundred KB and loads only when a visitor picks
 # that language (font_cjk_* in ui.rs). `every_translation_draws_with_the_site_fonts`
 # fails when a pack gains a character its face lacks — rerun this script then.
-# Needs pyftsubset and curl.
+# Needs curl and cargo (tools/font-tools).
 #
 # Source: the official notofonts/noto-cjk release Sans2.004 (pinned URL, checked
 # against its SHA-256), downloaded once into ~/.cache/kumkaj-fonts. Never a copy
@@ -22,7 +22,8 @@ DIR="$ROOT/sites/$SITE"
 CJK_URL="https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTC/NotoSansCJK-Regular.ttc"
 CJK_SHA256="b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
 [[ -d "$DIR/translations" ]] || { echo "error: no $DIR/translations" >&2; exit 1; }
-command -v pyftsubset >/dev/null || { echo "error: pyftsubset (fonttools) not installed" >&2; exit 1; }
+cargo build -q --release --manifest-path "$ROOT/Cargo.toml" -p font-tools
+FONT_TOOLS="$ROOT/target/release/font-tools"
 if [[ -n "${NOTO_CJK_TTC:-}" ]]; then
   TTC="$NOTO_CJK_TTC"
 else
@@ -50,7 +51,7 @@ for spec in "zh:SC:2" "zh-Hant:TC:3" "ja:JP:0" "ko:KR:1"; do
     printf '，。、；：？！「」『』（）《》〈〉【】・…—～％０１２３４５６７８９'
   } | LC_ALL=C.UTF-8 grep -o . | LC_ALL=C.UTF-8 sort -u | tr -d '\n' > "$WORK/$tag.txt"
   out="$DIR/resources/fonts/SiteCJK-$tag.otf"
-  pyftsubset "$TTC" --font-number="$index" --text-file="$WORK/$tag.txt" \
+  "$FONT_TOOLS" subset "$TTC" --font-number="$index" --text-file="$WORK/$tag.txt" \
     --layout-features='*' --notdef-outline --output-file="$out"
   echo "SiteCJK-$tag.otf ($code): $(LC_ALL=C.UTF-8 wc -m < "$WORK/$tag.txt") characters, $(( $(stat -c %s "$out") / 1024 )) KB"
 done

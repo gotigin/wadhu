@@ -14,6 +14,7 @@
 # - tools/<app>-dev — thin cargo-alias shims, one per app, never shared.
 [workspace]
 members = [
+    "tools/font-tools",
     "apps/wadhu-sms-client-demo",
     "tools/wadhu-sms-client-demo-dev",
     "crates/wadhu-sms-client",
@@ -32,6 +33,7 @@ members = [
     "tools/template-app-dev",
     "tools/template-app-windows-dev",
     "tools/template-app-android-dev",
+    "tools/serve-dir",
 ]
 # No default-members yet: with no shipping app, `cargo build` at the root
 # builds every member. Add each shipping app here (like Kumkaj) once it exists.

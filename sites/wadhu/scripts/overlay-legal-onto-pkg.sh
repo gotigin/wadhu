@@ -87,34 +87,23 @@ fi
 
 # Upgrade an older WebSite-only JSON-LD (pre-sprint) to Brand + parentOrganization.
 if grep -q '"@type":"WebSite"' "$PKG/index.html"; then
-  python3 - "$PKG/index.html" <<'PY'
-import re, sys
-path = sys.argv[1]
-text = open(path, encoding="utf-8").read()
-new = (
-    '{"@context":"https://schema.org","@type":"Organization","name":"Wadhu",'
-    '"alternateName":"Wadhu — Tools · Apps · More","url":"https://wadhu.com/",'
-    '"logo":"https://wadhu.com/media/wadhu-brand-logo.webp",'
-    '"image":"https://wadhu.com/media/link-preview.jpg",'
-    '"description":"Memon for more. Reusable tools, utils, and apps — Tools · Apps · More.",'
-    '"brand":{"@type":"Brand","name":"Wadhu","slogan":"Tools · Apps · More"},'
-    '"parentOrganization":{"@type":"Organization","name":"Gotigin",'
-    '"legalName":"GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED",'
-    '"url":"https://gotigin.com/","logo":"https://gotigin.com/media/gotigin-brand-logo.png",'
-    '"contactPoint":{"@type":"ContactPoint","email":"support@gotigin.com","contactType":"customer support"}},'
-    '"sameAs":["https://gotigin.com/","https://connect.wadhu.com/"],'
-    '"contactPoint":{"@type":"ContactPoint","email":"support@gotigin.com","contactType":"customer support"}}'
-)
-text2, n = re.subn(
-    r'<script type="application/ld\+json">\{"@context":"https://schema\.org","@type":"WebSite".*?</script>',
-    f'<script type="application/ld+json">{new}</script>',
-    text,
-    count=1,
-    flags=re.S,
-)
-if n:
-    open(path, "w", encoding="utf-8").write(text2)
-PY
+  LD_NEW="$(cat <<'JSON'
+{"@context":"https://schema.org","@type":"Organization","name":"Wadhu","alternateName":"Wadhu — Tools · Apps · More","url":"https://wadhu.com/","logo":"https://wadhu.com/media/wadhu-brand-logo.webp","image":"https://wadhu.com/media/link-preview.jpg","description":"Memon for more. Reusable tools, utils, and apps — Tools · Apps · More.","brand":{"@type":"Brand","name":"Wadhu","slogan":"Tools · Apps · More"},"parentOrganization":{"@type":"Organization","name":"Gotigin","legalName":"GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED","url":"https://gotigin.com/","logo":"https://gotigin.com/media/gotigin-brand-logo.png","contactPoint":{"@type":"ContactPoint","email":"support@gotigin.com","contactType":"customer support"}},"sameAs":["https://gotigin.com/","https://connect.wadhu.com/"],"contactPoint":{"@type":"ContactPoint","email":"support@gotigin.com","contactType":"customer support"}}
+JSON
+)"
+  awk -v new="$LD_NEW" '
+    BEGIN { open = "<script type=\"application/ld+json\">"; mark = open "{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\"" }
+    done { print; next }
+    buf != "" {
+      buf = buf "\n" $0
+      if ((e = index(buf, "</script>")) > 0) { print pre open new "</script>" substr(buf, e + 9); buf = ""; done = 1 }
+      next }
+    { s = index($0, mark)
+      if (s == 0) { print; next }
+      pre = substr($0, 1, s - 1); rest = substr($0, s)
+      if ((e = index(rest, "</script>")) > 0) { print pre open new "</script>" substr(rest, e + 9); done = 1 }
+      else { buf = rest } }
+  ' "$PKG/index.html" > "$PKG/index.html.tmp" && mv "$PKG/index.html.tmp" "$PKG/index.html"
 fi
 
 # The start-up screen (logo, progress ring) replaces cargo-makepad's grey bar.

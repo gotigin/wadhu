@@ -61,5 +61,5 @@ fi
 
 echo "Serving $OUT at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    /i18n/hi.tsv and /i18n/ur.tsv are the Hindi and Urdu packs"
-cd "$OUT"
-exec python3 -m http.server "$PORT" --bind 127.0.0.1
+# (the server below takes the directory itself)
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 127.0.0.1 --port "$PORT"

@@ -1,0 +1,302 @@
+--- a/tools/cargo_makepad/src/android/compile.rs
++++ b/tools/cargo_makepad/src/android/compile.rs
+@@ -1116,6 +1116,8 @@
+         makepad_java_classes_dir.join("MakepadActivity.java"),
+         // First-launch "Compiling shaders" cover (Gotigin bridge of Makepad PR #1432).
+         makepad_java_classes_dir.join("MakepadShaderCompileScreen.java"),
++        // Separate from MakepadActivity so API 26–29 never load WindowInsetsAnimation.
++        makepad_java_classes_dir.join("ImeInsetsAnimationHelper.java"),
+         makepad_java_classes_dir.join("MakepadInputConnection.java"),
+         makepad_java_classes_dir.join("MakepadNetwork.java"),
+         makepad_java_classes_dir.join("MakepadSocketStream.java"),
+@@ -1781,6 +1783,79 @@
+     Ok(())
+ }
+ 
++
++/// Drop files that belong on disk for desktop packaging but are never loaded
++/// from Android assets (launcher uses res/mipmap; in-app mark is WebP /
++/// include_bytes). Also drop makepad_widgets NotoSans* script fonts the stock
++/// theme does not reference — apps ship their own WorldFonts copy.
++fn prune_android_runtime_assets(dst_dir: &Path, crate_name: &str) -> Result<(), String> {
++    let packaging = [
++        "icon.ico",
++        "icon_32.png",
++        "icon_64.png",
++        "icon_128.png",
++        "icon_256.png",
++        "icon_512.png",
++        "icon_1024.png",
++        "wadhu-mark.png",
++        "wadhu-mark-128.png",
++        "wadhu-mark-128.webp",
++        "wadhu-mark-512.webp",
++        "wadhu-mark.avif",
++        "wadhu-mark-128.avif",
++        "wadhu-mark-512.avif",
++        "gotigin-mark.webp",
++    ];
++    for name in packaging {
++        let p = dst_dir.join(name);
++        if p.is_file() {
++            rm(&p)?;
++        }
++    }
++    // Any leftover AVIF companions under resources/
++    if let Ok(entries) = ls(dst_dir) {
++        for path in entries {
++            let is_avif = path
++                .extension()
++                .and_then(|e| e.to_str())
++                .map(|e| e.eq_ignore_ascii_case("avif"))
++                .unwrap_or(false);
++            if is_avif {
++                rm(&dst_dir.join(&path))?;
++            }
++        }
++    }
++    if crate_name == "makepad_widgets" {
++        if let Ok(entries) = ls(dst_dir) {
++            for path in entries {
++                let name = path
++                    .file_name()
++                    .and_then(|n| n.to_str())
++                    .unwrap_or("");
++                // Theme uses IBMPlex / LXGW / emoji / fa-solid / LiberationMono.
++                // App WorldFonts owns the NotoSans* script set under the app crate.
++                // jetbrains_mono is studio/editor-only — not referenced by app UI.
++                if (name.starts_with("NotoSans") && name.ends_with(".ttf"))
++                    || name == "jetbrains_mono_variable.ttf"
++                    || name == "NewCMMath-Regular.otf"
++                {
++                    rm(&dst_dir.join(&path))?;
++                }
++            }
++        }
++    }
++    // latex_math only exists for MathView; apps do not use it. Drop its fonts
++    // (NewCMMath is also under widgets if ever needed).
++    if crate_name == "makepad_latex_math" {
++        if let Ok(entries) = ls(dst_dir) {
++            for path in entries {
++                rm(&dst_dir.join(&path))?;
++            }
++        }
++    }
++    Ok(())
++}
++
+ // resources/ios is iOS-only; resources/android ships as runtime assets minus
+ // the packaging inputs (manifest template, res/) already compiled into the package
+ fn cp_android_runtime_assets(source_dir: &Path, dst_dir: &Path) -> Result<(), String> {
+@@ -1813,6 +1888,7 @@
+     let dst_dir = out_dir.join(format!("assets/makepad/{crate_name}/{asset_subdir}"));
+     mkdir(&dst_dir)?;
+     cp_android_runtime_assets(source_dir, &dst_dir)?;
++    prune_android_runtime_assets(&dst_dir, &crate_name)?;
+     if config.small_fonts && asset_subdir == "resources" {
+         for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
+             let replacement = source_dir.join(replacement_name);
+@@ -2010,6 +2086,7 @@
+     let dst_dir = assets_root.join(format!("makepad/{crate_name}/{asset_subdir}"));
+     mkdir(&dst_dir)?;
+     cp_android_runtime_assets(source_dir, &dst_dir)?;
++    prune_android_runtime_assets(&dst_dir, &crate_name)?;
+     if config.small_fonts && asset_subdir == "resources" {
+         for (target_name, replacement_name) in SMALL_FONT_REPLACEMENTS {
+             let replacement = source_dir.join(replacement_name);
+--- a/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
++++ b/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java
+@@ -941,52 +941,18 @@
+         setBackgroundResource(R.drawable.makepad_launch_background);
+         setOnApplyWindowInsetsListener(this);
+ 
+-        // The IME animation API (API 30+) gives us an authoritative per-frame
+-        // dispatch of the IME inset that does NOT depend on softInputMode or
+-        // on the listener returning the right thing. `onApplyWindowInsets`
+-        // alone is unreliable across Android versions and orientations
+-        // (we've observed it firing in landscape but not portrait, and on
+-        // some OEMs not at all). With this callback attached we are
+-        // guaranteed to hear about every IME show / hide / animation
+-        // progress event.
++        // IME animation API is API 30+. Load the helper by name so API 26–29
++        // never verify/load WindowInsetsAnimation$Callback (a direct class
++        // reference still ClassNotFound's on old ART and left a black SurfaceView).
+         if (android.os.Build.VERSION.SDK_INT >= 30) {
+-            setWindowInsetsAnimationCallback(
+-                new android.view.WindowInsetsAnimation.Callback(
+-                    android.view.WindowInsetsAnimation.Callback.DISPATCH_MODE_CONTINUE_ON_SUBTREE
+-                ) {
+-                    @Override
+-                    public void onPrepare(android.view.WindowInsetsAnimation animation) {
+-                        if ((animation.getTypeMask() & WindowInsets.Type.ime()) != 0) {
+-                            MakepadImeInsets.imeAnimationInProgress = true;
+-                        }
+-                    }
+-
+-                    @Override
+-                    public android.view.WindowInsets onProgress(
+-                        android.view.WindowInsets insets,
+-                        java.util.List<android.view.WindowInsetsAnimation> runningAnimations
+-                    ) {
+-                        MakepadImeInsets.report(ResizingLayout.this, insets, "onProgress");
+-                        return insets;
+-                    }
+-
+-                    @Override
+-                    public void onEnd(android.view.WindowInsetsAnimation animation) {
+-                        if ((animation.getTypeMask() & WindowInsets.Type.ime()) != 0) {
+-                            MakepadImeInsets.imeAnimationInProgress = false;
+-                        }
+-                        // The framework usually delivers a final-state inset
+-                        // through onProgress just before onEnd, but on some
+-                        // OEM devices it skips that last frame. Fetch the
+-                        // current insets directly to make sure native code
+-                        // sees the settled state.
+-                        android.view.WindowInsets insets = getRootWindowInsets();
+-                        if (insets == null) return;
+-                        MakepadImeInsets.report(ResizingLayout.this, insets, "onEnd");
+-                    }
+-                }
+-            );
++            try {
++                Class.forName("dev.makepad.android.ImeInsetsAnimationHelper")
++                    .getMethod("attachIfSupported", View.class)
++                    .invoke(null, this);
++            } catch (Throwable ignored) {
++            }
+         }
++    
+     }
+ 
+     @Override
+@@ -1059,6 +1025,14 @@
+     // native camera preview overlays
+     private FrameLayout mRootLayout;
+     private FrameLayout mSurfaceCoverOverlay;
++    // --- Kumkaj: Makepad PR #1432 compile-screen bridge (drop when upstream lands) ---
++    // Cover waits for the first GL present so Mali never flashes an uninitialized
++    // black SurfaceView. Rust calls showShaderCompileScreen() only when the GL
++    // program cache is cold (empty for this device fingerprint).
++    private boolean mIsCoverWaitingForFirstFrame = false;
++    private MakepadShaderCompileScreen mShaderCompileScreen;
++    private int mAppBackgroundColor = MakepadLaunchBg.FALLBACK_COLOR;
++    // --- end Kumkaj PR #1432 fields ---
+     private ImageView mSurfaceSnapshotBackdrop;
+     private ImageView mSurfaceSnapshotOverlay;
+     private FrameLayout mCameraPreviewOverlay;
+@@ -1084,10 +1058,15 @@
+     }
+ 
+     private boolean isPhysicalTextKeyboard(InputDevice device) {
+-        return device != null
+-            && device.isEnabled()
+-            && !device.isVirtual()
+-            && device.supportsSource(InputDevice.SOURCE_KEYBOARD)
++        // InputDevice.isEnabled() is API 27+. Our shops still run API 26
++        // (Android 8.0); calling it there is a NoSuchMethodError crash at boot.
++        if (device == null || device.isVirtual()) {
++            return false;
++        }
++        if (android.os.Build.VERSION.SDK_INT >= 27 && !device.isEnabled()) {
++            return false;
++        }
++        return device.supportsSource(InputDevice.SOURCE_KEYBOARD)
+             && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+     }
+ 
+@@ -1881,6 +1860,13 @@
+         if (mSurfaceCoverOverlay == null || mSurfaceSnapshotOverlay == null) {
+             return;
+         }
++        // Only clearing on hide keeps showShaderCompileScreen's latch alive if
++        // something re-shows the cover before the first frame (Makepad PR #1432
++        // clears always; on our pin that skipped the snapshot-refresh hide).
++        if (!visible) {
++            mIsCoverWaitingForFirstFrame = false;
++        }
++
+ 
+         boolean wasRecoveryOverlayVisible = mSurfaceRecoveryOverlayVisible;
+         if (visible && !hasRecoverySnapshotAvailable()) {
+@@ -2003,6 +1989,49 @@
+         });
+     }
+ 
++    // --- Kumkaj: Makepad PR #1432 compile-screen methods (drop when upstream lands) ---
++    // Rust: cold GL program cache → show the compile note on the cream cover.
++    public void showShaderCompileScreen() {
++        runOnUiThread(new Runnable() {
++            @Override
++            public void run() {
++                if (!mIsCoverWaitingForFirstFrame || mSurfaceCoverOverlay == null
++                    || mShaderCompileScreen != null) {
++                    return;
++                }
++                mShaderCompileScreen = new MakepadShaderCompileScreen(MakepadActivity.this);
++                mShaderCompileScreen.applyColors(mAppBackgroundColor);
++                mSurfaceCoverOverlay.addView(mShaderCompileScreen, new FrameLayout.LayoutParams(
++                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
++                mShaderCompileScreen.announceForAccessibility(
++                    mShaderCompileScreen.accessibilityAnnouncement(MakepadActivity.this));
++            }
++        });
++    }
++
++    private void removeShaderCompileScreen() {
++        final MakepadShaderCompileScreen compileScreen = mShaderCompileScreen;
++        if (compileScreen == null) {
++            return;
++        }
++        mShaderCompileScreen = null;
++        compileScreen.animate()
++            .alpha(0.0f)
++            .setDuration(SURFACE_COVER_FADE_OUT_MS)
++            .withEndAction(new Runnable() {
++                @Override
++                public void run() {
++                    ViewGroup parent = (ViewGroup) compileScreen.getParent();
++                    if (parent != null) {
++                        parent.removeView(compileScreen);
++                    }
++                }
++            });
++    }
++    // --- end Kumkaj PR #1432 methods ---
++
++
++
+     @SuppressWarnings("deprecation")
+     private void applyFullScreen(boolean fullscreen) {
+         View decorView = getWindow().getDecorView();
+@@ -2171,7 +2200,21 @@
+                     // constructor, which is not guaranteed.
+                     view.requestFocus();
+                     InputMethodManager imm = (InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE);
+-                    imm.showSoftInput(view, 0);
++                    // API 26–29: SHOW_IMPLICIT (0) is ignored after the user
++                    // dismissed the IME — retaps never brought the keyboard
++                    // back on tablets (Huawei AGS2 / API 26). Flag value 2
++                    // (historically SHOW_FORCED) re-opens it. API 30+ prefers
++                    // WindowInsetsController. Docs: DEV.md bug 6d.
++                    if (Build.VERSION.SDK_INT >= 30) {
++                        android.view.WindowInsetsController controller = getWindow().getInsetsController();
++                        if (controller != null) {
++                            controller.show(WindowInsets.Type.ime());
++                        } else if (imm != null) {
++                            imm.showSoftInput(view, 2 /* historically SHOW_FORCED */);
++                        }
++                    } else if (imm != null) {
++                        imm.showSoftInput(view, 2 /* historically SHOW_FORCED */);
++                    }
+                 } else {
+                     // Hiding the IME via the legacy InputMethodManager
+                     // .hideSoftInputFromWindow() is unreliable on modern Android:
+@@ -3606,7 +3649,6 @@
+                     public void onLocationChanged(Location loc) {
+                         sendLocationUpdate(loc);
+                     }
+-                    @Override public void onStatusChanged(String provider, int status, Bundle extras) {}
+                     @Override public void onProviderEnabled(String provider) {}
+                     @Override public void onProviderDisabled(String provider) {}
+                 };

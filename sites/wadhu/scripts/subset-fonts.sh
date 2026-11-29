@@ -15,9 +15,8 @@
 #
 #   ./sites/wadhu/scripts/subset-fonts.sh <staged public dir>
 #
-# Needs pyftsubset (fonttools). Without it the fonts stay whole: the site
-# works the same and a first visit is heavier. Text a visitor types in a
-# script the site's own copy does not use shows empty boxes — add a sample
+# Needs cargo: the cutting is tools/font-tools, built on first use.
+# Text a visitor types in a script the site's own copy does not use shows empty boxes — add a sample
 # of it to the sources if that ever matters.
 # Used by deploy-firebase.sh (run-web.sh keeps the fonts whole).
 set -euo pipefail
@@ -31,10 +30,9 @@ if [[ ! -d "$FONT_DIR" ]]; then
   echo "error: no fonts at $FONT_DIR" >&2
   exit 1
 fi
-if ! command -v pyftsubset >/dev/null 2>&1; then
-  echo "note: pyftsubset (fonttools) is not installed — fonts stay whole"
-  exit 0
-fi
+WS="$(cd "$SITE/../.." && pwd)"
+cargo build -q --release --manifest-path "$WS/Cargo.toml" -p font-tools
+FONT_TOOLS="$WS/target/release/font-tools"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -56,11 +54,11 @@ for font in "$FONT_DIR"/IBMPlexSans-Text.ttf "$FONT_DIR"/IBMPlexSans-SemiBold.tt
     Noto*) ;;                       # a script face: its Latin is never drawn
     *) ranges="$ranges,$LATIN_MORE" ;;
   esac
-  if ! pyftsubset "$font" --output-file="$WORK/$name" \
+  if ! "$FONT_TOOLS" subset "$font" --output-file="$WORK/$name" \
       --text-file="$WORK/chars.txt" --unicodes="$ranges" \
       --layout-features='*' --notdef-outline --no-hinting --obfuscate-names \
       > "$WORK/log.txt" 2>&1; then
-    echo "error: pyftsubset failed on $name" >&2
+    echo "error: font-tools subset failed on $name" >&2
     cat "$WORK/log.txt" >&2
     exit 1
   fi

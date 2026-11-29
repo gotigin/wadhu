@@ -4,7 +4,7 @@
 # symbols). Each app carries its own copy. Safe to re-run.
 #   ./scripts/fetch-ui-fonts.sh apps/<app>   # one app
 #   ./scripts/fetch-ui-fonts.sh                # every app under apps/
-# Uses curl + jq (no Python).
+# Uses curl + jq 
 #
 # fa-solid-900.ttf is required on every desktop package (Windows MSI /
 # Linux): WorldFonts loads icons from self:resources/fonts/ only — not

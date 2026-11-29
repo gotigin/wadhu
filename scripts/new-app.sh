@@ -68,8 +68,8 @@ rsync -a --exclude target/ tools/template-app-windows-dev/ "$TOOL_WINDOWS/"
 mv "$APP/docs/TEMPLATE_APP.md" "$APP/docs/$UPPER.md"
 
 # Fresh MSI upgrade codes per app (never reuse the template's).
-PROD_UUID="$(python3 -c 'import uuid; print("{"+str(uuid.uuid4()).upper()+"}")')"
-DEV_UUID="$(python3 -c 'import uuid; print("{"+str(uuid.uuid4()).upper()+"}")')"
+PROD_UUID="{$(cat /proc/sys/kernel/random/uuid | tr a-f A-F)}"
+DEV_UUID="{$(cat /proc/sys/kernel/random/uuid | tr a-f A-F)}"
 if [[ -f "$APP/scripts/msi.sh" ]]; then
   PROD_UUID="$PROD_UUID" DEV_UUID="$DEV_UUID" PASCAL="$PASCAL" perl -0pi -e '
     s/export WADHU_MSI_NAME=.*/export WADHU_MSI_NAME=$ENV{PASCAL}/;

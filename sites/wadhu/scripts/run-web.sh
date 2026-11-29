@@ -2,7 +2,7 @@
 # Run wadhu.com locally — one tree like deploy (Khaynjo run-web):
 #   1) build debug wasm
 #   2) overlay /privacy /terms /about … beside Makepad home
-#   3) python http.server
+#   3) tools/serve-dir (a small Rust static server)
 #
 # Serves at http://127.0.0.1:8020
 set -euo pipefail
@@ -52,5 +52,5 @@ echo "Serving $PKG at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    One tree: / = Makepad SPA; /privacy /terms /about = same site"
 echo "    /i18n/hi.tsv and /i18n/ur.tsv are the Hindi and Urdu packs"
 echo "    Hard-refresh if an old tab still looks cached."
-cd "$PKG"
-exec python3 -m http.server "$PORT" --bind 127.0.0.1
+# (the server below takes the directory itself)
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$PKG" --bind 127.0.0.1 --port "$PORT"

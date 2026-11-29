@@ -253,3 +253,10 @@ them after the first release** of that app (upgrades find the install by
 those GUIDs). The `[profile.android-dev]` profile is already in
 `Cargo.toml`. Isolated screenshot smoke:
 `./scripts/run-ui-smoke-isolated.sh apps/<app>` (private Xvfb, never `:0`).
+
+## Scripting
+
+No Python. Tooling, gates, previews, packaging and smoke tests are bash (`awk`, `sed`,
+`jq`, `curl`, `patch`, …), a small Rust binary under `tools/` (`tools/serve-dir`
+serves local previews, `tools/font-tools` cuts fonts) or the Node the web tooling
+already ships. Cursor rule: `.cursor/rules/no-python-scripts.mdc`.
