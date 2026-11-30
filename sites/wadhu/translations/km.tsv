@@ -9,39 +9,40 @@ cancellation	ការលុបចោល
 data_deletion	លុប​ទិន្នន័យ
 support	គាំទ្រ
 account	គណនី
+login	ចូល
 email	អ៊ីមែល
 window_title	Wadhu — ឧបករណ៍ · កម្មវិធី · ច្រើន
 tagline	ឧបករណ៍ · កម្មវិធី · ច្រើន
 hero_kicker	WADHU · ដោយ GOTIGIN
-hero_title	Wadhu មាន​ន័យ​ច្រើន.
-hero_lede	ឧបករណ៍​ប្រើ​ឡើង​វិញ, យូធីល​និង​កម្មវិធី — ឧបករណ៍ · កម្មវិធី · ច្រើន.
+hero_title	Wadhu មានន័យ​ច្រើន.
+hero_lede	ឧបករណ៍​ប្រើ​ឡើងវិញ, យូ​ធី​លនិង​កម្មវិធី — ឧបករណ៍ · កម្មវិធី · ច្រើន.
 the_brand	ម៉ាក
-what_title	ឧបករណ៍, យូធីល​និង​កម្មវិធី.
-what_lede	សរសេរ​ម្ដង, ដើម្បី​ផលិតផល Gotigin ផ្សេង​និង​អ្នក​ណា​ក៏​យក​បំណែក​ដែល​ត្រូវ​ការ​បាន.
-what_body	បណ្ណាល័យ, កម្មវិធី​តូច​និង​សេវា​នៅ​ទីនេះ. ផ្នែក​នីមួយៗ​ឈរ​ឯង.
-reuse	ប្រើ​ឡើង​វិញ
+what_title	ឧបករណ៍, យូ​ធី​លនិង​កម្មវិធី.
+what_lede	សរសេរ​ម្ដង, ដើម្បី​ផលិតផល Gotigin ផ្សេង​និង​អ្នកណា​ក៏​យក​បំណែក​ដែល​ត្រូវការ​បាន.
+what_body	បណ្ណាល័យ, កម្មវិធី​តូច​និង​សេវា​នៅ​ទីនេះ. ផ្នែក​នី​មួយៗ​ឈរ​ឯង.
+reuse	ប្រើ​ឡើងវិញ
 reuse_title	យក​បំណែក​មួយ.
-reuse_body	Crate ជា​បណ្ណាល័យ. កម្មវិធី​ជា​កម្មវិធី​ដែល​អ្នក​ដំណើរ​ការ​ក្បែរ​របស់​អ្នក. គេហទំព័រ​ជា​ទំព័រ​ដែល​អ្នក​ចូល. ផ្នែក​មួយ​ផ្លាស់​ប្ដូរ​មិន​បង្ខំ​ផ្នែក​បង​ប្អូន​ឱ្យ​ផ្លាស់​ប្ដូរ.
+reuse_body	Crate ជា​បណ្ណាល័យ. កម្មវិធី​ជា​កម្មវិធី​ដែល​អ្នកដំណើរ​ការ​ក្បែរ​របស់​អ្នក. គេហទំព័រ​ជា​ទំព័រ​ដែល​អ្នក​ចូល. ផ្នែក​មួយ​ផ្លាស់ប្ដូរ​មិន​បង្ខំ​ផ្នែក​បងប្អូន​ឱ្យ​ផ្លាស់ប្ដូរ.
 products	ផលិតផល
 products_title	ក្រោម​ម៉ាក Wadhu
 products_lede	ផលិតផល​ដែល​ចេញ​ក្រោម​ម៉ាក​នេះ.
-sms_gateway_blurb	ច្រក SIM Android មុន. LAN និង Bluetooth នៅ​ឥត​គិត​ថ្លៃ​ជា​រៀង​រហូត.
-sms_relay_blurb	ផ្លូវ​អ៊ីនធឺណិត​ជា​ជម្រើស​ទៅ​ច្រក​ផ្គូផ្គង. ការ​ផ្ញើ​ក្នុង​តំបន់​មិន​ត្រូវ​ការ​វា.
+sms_gateway_blurb	ច្រក SIM Android មុន. LAN និង Bluetooth នៅ​ឥតគិតថ្លៃ​ជា​រៀង​រហូត.
+sms_relay_blurb	ផ្លូវ​អ៊ីនធឺណិត​ជា​ជម្រើស​ទៅ​ច្រក​ផ្គូផ្គង. ការ​ផ្ញើ​ក្នុង​តំបន់​មិន​ត្រូវការ​វា.
 connect_blurb	ស្ពាន WhatsApp Cloud API Tech Provider. អាជីវកម្ម​រក្សា​លេខ​របស់​ខ្លួន. កម្មវិធី​ផ្ញើ​និង​ទទួល​ក្រោយ Embedded Signup.
 open_connect	បើក Wadhu Connect
 names	ឈ្មោះ
 about_title	យើង​ជា​នរណា
 trademark	សញ្ញា​ពាណិជ្ជ
-find_it	Memon មាន​ន័យ «រក​ឃើញ» · អាន go-tee-geen
+find_it	Memon មានន័យ «រក​ឃើញ» · អាន go⁠-⁠tee⁠-⁠geen
 slogan	កន្លែង​ដែល​បច្ចេកវិទ្យា​ជួប​ការ​រក​ឃើញ
 company	ក្រុមហ៊ុន
 director_line	នាយក · mearaj@gmail.com
 brand	ម៉ាក
-more_line	Memon មាន​ន័យ «ច្រើន» · ឧបករណ៍ · កម្មវិធី · ច្រើន
-products_line	ច្រក SIM, រីឡេ​ជា​ជម្រើស, និង​ស្ពាន WhatsApp Cloud API
+more_line	Memon មានន័យ «ច្រើន» · ឧបករណ៍ · កម្មវិធី · ច្រើន
+products_line	ច្រក SIM, រី​ឡេ​ជា​ជម្រើស, និង​ស្ពាន WhatsApp Cloud API
 next	បន្ទាប់
-closing_title	សង់​ជា​មួយ Wadhu.
-closing_body	គណនី wadhu.com សម្រាប់​មុខងារ​ដែល​បង្ហោះ. ឧបករណ៍​ក្នុង​តំបន់​លើ LAN និង Bluetooth នៅ​ឥត​គិត​ថ្លៃ.
+closing_title	សង់​ជាមួយ Wadhu.
+closing_body	គណនី wadhu.com សម្រាប់​មុខងារ​ដែល​បង្ហោះ. ឧបករណ៍​ក្នុង​តំបន់​លើ LAN និង Bluetooth នៅ​ឥតគិតថ្លៃ.
 acct_page_title	គណនី — Wadhu
 acct_lede	ចូល​សម្រាប់​មុខងារ Wadhu ដែល​បង្ហោះ. ឧបករណ៍​ក្នុង​តំបន់​លើ LAN និង Bluetooth នៅ​ប្រើ​បាន​ដោយ​គ្មាន​គណនី.
 acct_continue_with	បន្ត​ជាមួយ​អ៊ីមែល អ្នកផ្ដល់​សេវា ឬ​ទូរស័ព្ទ។
@@ -63,7 +64,10 @@ acct_resend_verify	ផ្ញើ​អ៊ីមែល​ផ្ទៀងផ្ទ�
 acct_sign_out	ចាកចេញ
 acct_home_aria	ផ្ទះ Wadhu
 acct_nav_aria	ចម្បង
-company_privacy	ឯកជនភាព​ក្រុមហ៊ុន
+company_privacy	ឯកជន​ភាព​ក្រុមហ៊ុន
+lang_search_placeholder	ស្វែងរក​ក្នុងចំណោម {n} ភាសា…
+lang_search_label	ស្វែងរក​ភាសា
+lang_no_match	គ្មាន​ភាសា​ណា​ត្រូវ​នឹង​ការស្វែងរក​ទេ
 err_invalid_email	បញ្ចូល​អាសយដ្ឋាន​អ៊ីមែល​ត្រឹមត្រូវ។
 err_weak_password	ប្រើពាក្យ​សម្ងាត់​យ៉ាងតិច 6 តួអក្សរ។
 err_wrong_password	ពាក្យសម្ងាត់​ខុស។
@@ -75,6 +79,7 @@ err_not_allowed	វិធី​ចូល​នោះ​មិនទាន់​�
 err_too_many	ព្យាយាម​ច្រើនដង​ពេក។ សូម​ព្យាយាម​ម្ដងទៀត​នៅពេល​ក្រោយ។
 err_invalid_phone	ប្រើ​លេខទូរស័ព្ទ​ពេញ ជាមួយ​លេខ​កូដ​ប្រទេស (ឧ. +91…)។
 err_bad_code	លេខ​កូដ SMS នោះ​ខុស ឬ​ផុតកំណត់​ហើយ។
+acct_auth_timeout	មិន​អាច​ភ្ជាប់​ទៅ​សេវា​ចូល​បានទេ។ សូម​ពិនិត្យ​ការ​តភ្ជាប់​អ៊ីនធឺណិត រួច​ផ្ទុក​ទំព័រ​នេះ​ឡើងវិញ។
 err_generic	មាន​អ្វីមួយ​ខុសប្រក្រតី។
 acct_no_email	(គ្មាន​អ៊ីមែល)
 acct_email_verified	អ៊ីមែល​បាន​ផ្ទៀងផ្ទាត់

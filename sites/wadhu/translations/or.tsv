@@ -9,6 +9,7 @@ cancellation	ବାତିଲ ନୀତି
 data_deletion	ଡାଟା ଲିଭାଇବା
 support	ସହଯୋଗ
 account	ଆକାଉଣ୍ଟ
+login	ଲଗ ଇନ
 email	ଇମେଲ୍
 window_title	Wadhu — ଉପକରଣ · ଆପ · ଅଧିକ
 tagline	ଉପକରଣ · ଆପ · ଅଧିକ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ଖୋଲନ୍ତୁ
 names	ନାମ
 about_title	ଆମେ କିଏ
 trademark	ଟ୍ରେଡମାର୍କ
-find_it	Memon ଅର୍ଥ «ଖୋଜି ବାହାର କରନ୍ତୁ» · ଉଚ୍ଚାରଣ go-tee-geen
+find_it	Memon ଅର୍ଥ «ଖୋଜି ବାହାର କରନ୍ତୁ» · ଉଚ୍ଚାରଣ go⁠-⁠tee⁠-⁠geen
 slogan	ଯେଉଁଠି ପ୍ରଯୁକ୍ତି ଆବିଷ୍କାର ସହ ମିଳେ
 company	କମ୍ପାନୀ
 director_line	ନିର୍ଦ୍ଦେଶକ · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ସାଇନ ଆଉଟ
 acct_home_aria	Wadhu ଘର
 acct_nav_aria	ମୁଖ୍ୟ
 company_privacy	କମ୍ପାନୀ ଗୋପନୀୟତା
+lang_search_placeholder	{n} ଭାଷାରେ ଖୋଜନ୍ତୁ…
+lang_search_label	ଭାଷା ଖୋଜନ୍ତୁ
+lang_no_match	କିଛି ମେଳ ଖାଉନାହିଁ
 err_invalid_email	ଠିକ୍ ଇମେଲ ଠିକଣା ଦିଅନ୍ତୁ।
 err_weak_password	ଅତି କମରେ 6 ଅକ୍ଷରର ପାସୱାର୍ଡ ବ୍ୟବହାର କରନ୍ତୁ।
 err_wrong_password	ଭୁଲ ପାସୱାର୍ଡ।
@@ -75,6 +79,7 @@ err_not_allowed	ସେହି ସାଇନ-ଇନ ପଦ୍ଧତି ଏଯାଏ
 err_too_many	ବହୁତ ଥର ଚେଷ୍ଟା ହେଲା। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 err_invalid_phone	ଦେଶ କୋଡ ସହ ପୂରା ଫୋନ ନମ୍ବର ଦିଅନ୍ତୁ (ଯେପରି +91…)।
 err_bad_code	ସେହି SMS କୋଡ ଭୁଲ ବା ଅବଧି ସରିଯାଇଛି।
+acct_auth_timeout	ସାଇନ-ଇନ ସେବା ସହିତ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୃଷ୍ଠାଟି ରିଫ୍ରେସ କରନ୍ତୁ।
 err_generic	କିଛି ଭୁଲ ହେଲା।
 acct_no_email	(ଇମେଲ ନାହିଁ)
 acct_email_verified	ଇମେଲ ଯାଞ୍ଚ ହେଲା

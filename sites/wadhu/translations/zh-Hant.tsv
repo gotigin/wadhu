@@ -9,6 +9,7 @@ cancellation	取消政策
 data_deletion	資料刪除
 support	支援
 account	帳戶
+login	登入
 email	電子郵件
 window_title	Wadhu — 工具 · 應用 · 更多
 tagline	工具 · 應用 · 更多
@@ -18,7 +19,7 @@ hero_lede	可重用的工具、實用程式和應用 — 工具 · 應用 · 更
 the_brand	品牌
 what_title	工具、實用程式和應用。
 what_lede	寫一次，讓 Gotigin 的其他產品以及任何人都正好取走需要的那一塊。
-what_body	庫、小程式和服務都在這裡。每一塊都独立成立。
+what_body	庫、小程式和服務都在這裡。每一塊都獨立成立。
 reuse	重用
 reuse_title	取走一塊。
 reuse_body	crate 是庫。應用是放在你自己的程式旁邊執行的程式。站點是你開啟的頁面。一塊改變，從不會強迫另一塊跟著改。
@@ -30,14 +31,14 @@ sms_relay_blurb	通往已配對閘道的可選網際網路路徑。本機發送�
 connect_blurb	WhatsApp Cloud API 的 Tech Provider 橋。商家保留自己的號碼；應用在 Embedded Signup 之後收發。
 open_connect	開啟 Wadhu Connect
 names	名稱
-about_title	我們是谁
+about_title	我們是誰
 trademark	商標
-find_it	Memon 语意為「找到它」· 读作 go-tee-geen
+find_it	Memon 語意為「找到它」· 讀作 go⁠-⁠tee⁠-⁠geen
 slogan	技術與發現相遇之處
 company	公司
 director_line	董事 · mearaj@gmail.com
 brand	品牌
-more_line	Memon 语意為「更多」· 工具 · 應用 · 更多
+more_line	Memon 語意為「更多」· 工具 · 應用 · 更多
 products_line	SIM 閘道、可選中繼，以及通往 WhatsApp Cloud API 的橋
 next	下一步
 closing_title	用 Wadhu 來做。
@@ -64,6 +65,9 @@ acct_sign_out	登出
 acct_home_aria	Wadhu 首頁
 acct_nav_aria	主導覽
 company_privacy	公司隱私
+lang_search_placeholder	搜尋 {n} 種語言…
+lang_search_label	搜尋語言
+lang_no_match	沒有符合的結果
 err_invalid_email	請輸入有效的電子郵件地址。
 err_weak_password	密碼至少需要 6 個字元。
 err_wrong_password	密碼錯誤。
@@ -75,6 +79,7 @@ err_not_allowed	該登入方式尚未啟用。
 err_too_many	嘗試次數過多，請稍後再試。
 err_invalid_phone	請輸入含國碼的完整電話號碼（例如 +91…）。
 err_bad_code	該簡訊驗證碼錯誤或已過期。
+acct_auth_timeout	無法連線至登入服務。請檢查網路連線並重新整理頁面。
 err_generic	發生了一些問題。
 acct_no_email	（沒有電子郵件）
 acct_email_verified	電子郵件已驗證

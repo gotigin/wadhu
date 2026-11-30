@@ -10,7 +10,8 @@
 //! `tests::every_ui_string_is_keyed_or_skipped` fails when `ui.rs` gains
 //! copy that is neither here nor in `UI_SKIP` (names, numbers, ids).
 //!
-//! Legal page bodies stay English. Account chrome is `data-i18n` / `T()`.
+//! Legal page bodies stay English; their chrome (top bar, links under the
+//! text) and the account page are `data-i18n` / `T()`.
 //!
 //! **New or changed English:** edit `EN`, run
 //! `./scripts/scaffold-site-translations.sh wadhu` (adds the key to every
@@ -35,6 +36,7 @@ pub const EN: &[(&str, &str)] = &[
     ("data_deletion", "Data deletion"),
     ("support", "Support"),
     ("account", "Account"),
+    ("login", "Login"),
     ("email", "Email"),
     ("window_title", "Wadhu — Tools · Apps · More"),
     ("tagline", "Tools · Apps · More"),
@@ -58,7 +60,7 @@ pub const EN: &[(&str, &str)] = &[
     ("names", "NAMES"),
     ("about_title", "Who we are"),
     ("trademark", "TRADEMARK"),
-    ("find_it", "Memon for “find it” · pronounced go-tee-geen"),
+    ("find_it", "Memon for “find it” · pronounced go⁠-⁠tee⁠-⁠geen"),
     ("slogan", "Where Technology Meets Discovery"),
     ("company", "COMPANY"),
     ("director_line", "Director · mearaj@gmail.com"),
@@ -90,6 +92,10 @@ pub const EN: &[(&str, &str)] = &[
     ("acct_home_aria", "Wadhu home"),
     ("acct_nav_aria", "Primary"),
     ("company_privacy", "Company privacy"),
+    // The language picker (sites/_shared/chrome/lang-nav.js WORDS_EN).
+    ("lang_search_placeholder", "Search {n} languages…"),
+    ("lang_search_label", "Search languages"),
+    ("lang_no_match", "No match"),
     ("err_invalid_email", "Enter a valid email address."),
     ("err_weak_password", "Use a password with at least 6 characters."),
     ("err_wrong_password", "Wrong password."),
@@ -101,6 +107,7 @@ pub const EN: &[(&str, &str)] = &[
     ("err_too_many", "Too many attempts. Try again later."),
     ("err_invalid_phone", "Use a full phone number with country code (e.g. +91…)."),
     ("err_bad_code", "That SMS code is wrong or expired."),
+    ("acct_auth_timeout", "Could not reach sign-in services. Check your connection and refresh."),
     ("err_generic", "Something went wrong."),
     ("acct_no_email", "(no email)"),
     ("acct_email_verified", "Email verified"),
@@ -214,13 +221,22 @@ mod tests {
         checks::every_ui_string_is_keyed_or_skipped(include_str!("ui.rs"), &key_for, UI_SKIP);
     }
 
-    /// Account page (`data-i18n`) and the account script (`T("key", "English")`).
-    /// Legal bodies stay English and are not in this list.
+    /// Account page and legal-page chrome (`data-i18n`), and the account
+    /// script (`T("key", "English")`). Legal bodies stay English (no marks).
     #[test]
     fn html_and_script_copy_match_en() {
         checks::html_and_script_copy_match_en(
             DIR,
-            &["static/account/index.html"],
+            &[
+                "static/account/index.html",
+                "legal-template.html",
+                "static/privacy/index.html",
+                "static/terms/index.html",
+                "static/cancellation/index.html",
+                "static/data-deletion/index.html",
+                "static/support/index.html",
+                "static/about/index.html",
+            ],
             &["client/account-app.js"],
             &en,
         );

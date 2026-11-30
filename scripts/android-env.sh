@@ -50,6 +50,10 @@ ensure_makepad_full() {
     --exclude 'target/' \
     --exclude 'node_modules/' \
     "$src/" "$dest/"
+  # cargo-makepad is built from this tree by every site preview/deploy and the
+  # Android scripts; migrate its deprecated std numeric APIs so those builds
+  # print no warnings (idempotent; same fixer setup-makepad.sh runs on vendor/makepad).
+  bash "$ROOT/scripts/fix-makepad-rust-deprecations.sh" "$dest"
   printf '%s\n' "$MAKEPAD_REV" >"$stamp"
   if [[ "$src" == /tmp/* || "$src" == "${TMPDIR:-/tmp}"/* ]]; then
     rm -rf "$(dirname "$src")"

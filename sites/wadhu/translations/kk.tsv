@@ -9,6 +9,7 @@ cancellation	Бас тарту
 data_deletion	Деректерді жою
 support	Қолдау
 account	Аккаунт
+login	Кіру
 email	Электрондық пошта
 window_title	Wadhu — Құралдар · Қолданбалар · Көбірек
 tagline	Құралдар · Қолданбалар · Көбірек
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ашу
 names	АТАУЛАР
 about_title	Біз кімбіз
 trademark	САУДА БЕЛГІСІ
-find_it	Memon тілінде «оны тап» · айтылуы go-tee-geen
+find_it	Memon тілінде «оны тап» · айтылуы go⁠-⁠tee⁠-⁠geen
 slogan	Технология жаңалықпен тоғысатын жер
 company	КОМПАНИЯ
 director_line	Директор · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Шығу
 acct_home_aria	Wadhu басты беті
 acct_nav_aria	Негізгі
 company_privacy	Компания құпиялылығы
+lang_search_placeholder	{n} тілден іздеу…
+lang_search_label	Тілдерді іздеу
+lang_no_match	Сәйкес нәтиже жоқ
 err_invalid_email	Дұрыс электрондық пошта мекенжайын енгізіңіз.
 err_weak_password	Кемінде 6 таңбалы құпиясөз қолданыңыз.
 err_wrong_password	Құпиясөз қате.
@@ -75,6 +79,7 @@ err_not_allowed	Бұл кіру тәсілі әлі қосылмаған.
 err_too_many	Әрекет тым көп. Кейінірек қайталаңыз.
 err_invalid_phone	Ел кодымен толық телефон нөмірін қолданыңыз (мыс. +91…).
 err_bad_code	Бұл SMS коды қате немесе мерзімі өткен.
+acct_auth_timeout	Кіру қызметтеріне қосылу мүмкін болмады. Интернет байланысын тексеріп, бетті жаңартыңыз.
 err_generic	Бірдеңе дұрыс болмады.
 acct_no_email	(электрондық пошта жоқ)
 acct_email_verified	Пошта расталды

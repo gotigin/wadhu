@@ -9,6 +9,7 @@ cancellation	Ýatyrmak
 data_deletion	Maglumatlary pozmak
 support	Goldaw
 account	Akkaunt
+login	Giriş
 email	E-poçta
 window_title	Wadhu — Gurallar · Programmalar · Köpräk
 tagline	Gurallar · Programmalar · Köpräk
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect açmak
 names	ATLAR
 about_title	Biz kim
 trademark	SÖWDA BELGISI
-find_it	Memon dilinde «ony tap» · aýdylyşy go-tee-geen
+find_it	Memon dilinde «ony tap» · aýdylyşy go⁠-⁠tee⁠-⁠geen
 slogan	Tehnologiýa açyş bilen duşýan ýer
 company	KOMPANIÝA
 director_line	Direktor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Çykmak
 acct_home_aria	Wadhu baş sahypasy
 acct_nav_aria	Esasy
 company_privacy	Kompaniýanyň gizlinligi
+lang_search_placeholder	{n} dilden gözläň…
+lang_search_label	Dil gözlegi
+lang_no_match	Laýyk gelýän netije ýok
 err_invalid_email	Dogry e-poçta salgysyny giriziň.
 err_weak_password	Azyndan 6 nyşanly parol ulanyň.
 err_wrong_password	Parol nädogry.
@@ -75,6 +79,7 @@ err_not_allowed	Bu giriş usuly entek açylmadyk.
 err_too_many	Synanyşyklar gaty köp. Soňrak gaýtadan synanyşyň.
 err_invalid_phone	Ýurt kody bilen doly telefon belgisini ulanyň (meselem +91…).
 err_bad_code	Bu SMS kody nädogry ýa-da möhleti geçen.
+acct_auth_timeout	Giriş hyzmatlaryna birigip bolmady. Internet birikmäňizi barlaň we sahypany täzeläň.
 err_generic	Bir zat ýalňyş boldy.
 acct_no_email	(e-poçta ýok)
 acct_email_verified	E-poçta tassyklandy

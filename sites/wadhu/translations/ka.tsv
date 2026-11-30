@@ -9,6 +9,7 @@ cancellation	გაუქმება
 data_deletion	მონაცემების წაშლა
 support	მხარდაჭერა
 account	ანგარიში
+login	შესვლა
 email	ელფოსტა
 window_title	Wadhu — ხელსაწყოები · აპები · მეტი
 tagline	ხელსაწყოები · აპები · მეტი
@@ -32,7 +33,7 @@ open_connect	გახსენით Wadhu Connect
 names	სახელები
 about_title	ვინ ვართ ჩვენ
 trademark	სავაჭრო ნიშანი
-find_it	Memon ნიშნავს «იპოვე» · წარმოთქმა go-tee-geen
+find_it	Memon ნიშნავს «იპოვე» · წარმოთქმა go⁠-⁠tee⁠-⁠geen
 slogan	სადაც ტექნოლოგია აღმოჩენას ხვდება
 company	კომპანია
 director_line	დირექტორი · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	გასვლა
 acct_home_aria	Wadhu მთავარი
 acct_nav_aria	ძირითადი
 company_privacy	კომპანიის კონფიდენციალურობა
+lang_search_placeholder	ძიება {n} ენაში…
+lang_search_label	ენების ძიება
+lang_no_match	შესაბამისი ვერ მოიძებნა
 err_invalid_email	შეიყვანეთ სწორი ელფოსტის მისამართი.
 err_weak_password	გამოიყენეთ მინიმუმ 6 სიმბოლოიანი პაროლი.
 err_wrong_password	პაროლი არასწორია.
@@ -75,6 +79,7 @@ err_not_allowed	შესვლის ეს მეთოდი ჯერ ჩა
 err_too_many	ძალიან ბევრი მცდელობა. სცადეთ მოგვიანებით.
 err_invalid_phone	გამოიყენეთ სრული ტელეფონის ნომერი ქვეყნის კოდით (მაგ. +91…).
 err_bad_code	SMS კოდი არასწორია ან ვადა გაუვიდა.
+acct_auth_timeout	შესვლის სერვისებთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და განაახლეთ გვერდი.
 err_generic	რაღაც შეცდომა მოხდა.
 acct_no_email	(ელფოსტა არ არის)
 acct_email_verified	ელფოსტა დადასტურებულია

@@ -9,6 +9,7 @@ cancellation	Pagkansela
 data_deletion	Pagbura ng data
 support	Suporta
 account	Akawnt
+login	Mag-log in
 email	E-mail
 window_title	Wadhu — Mga kasangkapan · Mga app · Higit
 tagline	Mga kasangkapan · Mga app · Higit
@@ -32,7 +33,7 @@ open_connect	Buksan ang Wadhu Connect
 names	MGA PANGALAN
 about_title	Sino kami
 trademark	TATAR
-find_it	Memon para sa «hanapin ito» · bigkas go-tee-geen
+find_it	Memon para sa «hanapin ito» · bigkas go⁠-⁠tee⁠-⁠geen
 slogan	Kung saan nagtatagpo ang teknolohiya at ang pagtuklas
 company	KUMPANYA
 director_line	Direktor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Mag-sign out
 acct_home_aria	Tahanan ng Wadhu
 acct_nav_aria	Pangunahin
 company_privacy	Privacy ng kumpanya
+lang_search_placeholder	Maghanap sa {n} wika…
+lang_search_label	Maghanap ng wika
+lang_no_match	Walang tumutugma
 err_invalid_email	Maglagay ng wastong e-mail address.
 err_weak_password	Gumamit ng kontrasenyas na may hindi bababa sa 6 na karakter.
 err_wrong_password	Mali ang kontrasenyas.
@@ -75,6 +79,7 @@ err_not_allowed	Hindi pa naka-enable ang paraang iyon ng pag-sign in.
 err_too_many	Masyadong maraming pagsubok. Subukang muli mamaya.
 err_invalid_phone	Gumamit ng buong numero ng telepono na may code ng bansa (hal. +91…).
 err_bad_code	Mali o expired na ang SMS code na iyon.
+acct_auth_timeout	Hindi makakonekta sa mga serbisyo ng pag-sign in. Tingnan ang koneksyon mo sa internet at i-refresh ang pahina.
 err_generic	May nangyaring mali.
 acct_no_email	(walang e-mail)
 acct_email_verified	Na-verify ang e-mail

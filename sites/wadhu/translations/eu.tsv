@@ -9,6 +9,7 @@ cancellation	Ezeztapena
 data_deletion	Datuen ezabatzea
 support	Euskarria
 account	Kontua
+login	Hasi saioa
 email	Posta elektronikoa
 window_title	Wadhu — Tresnak · Aplikazioak · Gehiago
 tagline	Tresnak · Aplikazioak · Gehiago
@@ -32,7 +33,7 @@ open_connect	Ireki Wadhu Connect
 names	IZENAK
 about_title	Nor garen
 trademark	MARKA ERREGISTRATUA
-find_it	Memoneraz «aurkitu» · ahoskatzen da go-tee-geen
+find_it	Memoneraz «aurkitu» · ahoskatzen da go⁠-⁠tee⁠-⁠geen
 slogan	Teknologia aurkikuntzarekin elkartzen den tokia
 company	ENPRESA
 director_line	Zuzendaria · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Amaitu saioa
 acct_home_aria	Wadhu hasiera
 acct_nav_aria	Nagusia
 company_privacy	Enpresaren pribatutasuna
+lang_search_placeholder	Bilatu {n} hizkuntzen artean…
+lang_search_label	Bilatu hizkuntzak
+lang_no_match	Ez dago bat datorrenik
 err_invalid_email	Idatzi baliozko helbide elektroniko bat.
 err_weak_password	Erabili gutxienez 6 karaktereko pasahitz bat.
 err_wrong_password	Pasahitz okerra.
@@ -75,6 +79,7 @@ err_not_allowed	Saioa hasteko metodo hori ez dago gaituta oraindik.
 err_too_many	Saiakera gehiegi. Saiatu berriro geroago.
 err_invalid_phone	Erabili telefono-zenbaki osoa herrialde-kodearekin (adib. +91…).
 err_bad_code	SMS kode hori okerra da edo iraungi da.
+acct_auth_timeout	Ezin izan da saioa hasteko zerbitzuekin konektatu. Egiaztatu Interneteko konexioa eta freskatu orria.
 err_generic	Zerbait gaizki atera da.
 acct_no_email	(posta elektronikorik ez)
 acct_email_verified	Posta egiaztatuta

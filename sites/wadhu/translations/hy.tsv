@@ -9,6 +9,7 @@ cancellation	Չեղարկում
 data_deletion	Տվյալների ջնջում
 support	Աջակցություն
 account	Հաշիվ
+login	Մուտք
 email	Էլ. փոստ
 window_title	Wadhu — Գործիքներ · Հավելվածներ · Ավելին
 tagline	Գործիքներ · Հավելվածներ · Ավելին
@@ -32,7 +33,7 @@ open_connect	Բացել Wadhu Connect
 names	ԱՆՈՒՆՆԵՐ
 about_title	Ով ենք մենք
 trademark	ԱՊՐԱՆՔԱՅԻՆ ՆՇԱՆ
-find_it	Memon՝ «գտիր այն» բառի համար · արտասանություն go-tee-geen
+find_it	Memon՝ «գտիր այն» բառի համար · արտասանություն go⁠-⁠tee⁠-⁠geen
 slogan	Որտեղ տեխնոլոգիան հանդիպում է հայտնագործությանը
 company	ԸՆԿԵՐՈՒԹՅՈՒՆ
 director_line	Տնօրեն · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Ելք
 acct_home_aria	Wadhu գլխավոր
 acct_nav_aria	Հիմնական
 company_privacy	Ընկերության գաղտնիություն
+lang_search_placeholder	Որոնել {n} լեզուների մեջ…
+lang_search_label	Լեզուների որոնում
+lang_no_match	Համապատասխանություն չկա
 err_invalid_email	Մուտքագրեք վավեր էլ. փոստի հասցե։
 err_weak_password	Օգտագործեք առնվազն 6 նիշից բաղկացած գաղտնաբառ։
 err_wrong_password	Սխալ գաղտնաբառ։
@@ -75,6 +79,7 @@ err_not_allowed	Մուտքի այդ եղանակը դեռ միացված չէ։
 err_too_many	Չափազանց շատ փորձեր։ Փորձեք ավելի ուշ։
 err_invalid_phone	Օգտագործեք հեռախոսի ամբողջական համարը՝ երկրի կոդով (օրինակ՝ +91…)։
 err_bad_code	SMS կոդը սխալ է կամ ժամկետանց։
+acct_auth_timeout	Չհաջողվեց կապ հաստատել մուտքի ծառայությունների հետ։ Ստուգեք ինտերնետային կապը և թարմացրեք էջը։
 err_generic	Ինչ-որ բան սխալ ընթացավ։
 acct_no_email	(էլ. փոստ չկա)
 acct_email_verified	Էլ. փոստը հաստատված է

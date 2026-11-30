@@ -9,6 +9,7 @@ cancellation	Joojinta
 data_deletion	Tirtiridda xogta
 support	Taageero
 account	Akoon
+login	Soo gal
 email	Iimayl
 window_title	Wadhu — Qalab · App · Dheeraad
 tagline	Qalab · App · Dheeraad
@@ -32,7 +33,7 @@ open_connect	Fur Wadhu Connect
 names	MAGACYO
 about_title	Aanu nahay
 trademark	SUMMAD GANACSI
-find_it	Memon oo macnaheedu yahay «hel» · loo dhawaaqo go-tee-geen
+find_it	Memon oo macnaheedu yahay «hel» · loo dhawaaqo go⁠-⁠tee⁠-⁠geen
 slogan	Meesha tignoolajiyadu ay la kulanto daahfurka
 company	SHIRKAD
 director_line	Agaasime · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Ka bax
 acct_home_aria	Guriga Wadhu
 acct_nav_aria	Aasaasi
 company_privacy	Asturnaanta shirkadda
+lang_search_placeholder	Ka raadi {n} luqadood…
+lang_search_label	Raadi luqadaha
+lang_no_match	Ma jiro wax u dhigma
 err_invalid_email	Geli ciwaan iimayl oo sax ah.
 err_weak_password	Isticmaal furaha sirta oo ugu yaraan 6 xaraf leh.
 err_wrong_password	Furaha sirta waa khalad.
@@ -75,6 +79,7 @@ err_not_allowed	Habkaas soo galitaanku weli lama shidin.
 err_too_many	Isku dayo aad u badan. Mar kale isku day hadhow.
 err_invalid_phone	Isticmaal lambarka taleefanka oo dhammaystiran oo leh koodhka waddanka (tusaale +91…).
 err_bad_code	Koodhkaas SMS waa khalad ama wuu dhacay.
+acct_auth_timeout	Lama gaari karin adeegyada soo galitaanka. Hubi xiriirka internetkaaga, kadibna cusboonaysii bogga.
 err_generic	Wax baa khaldamay.
 acct_no_email	(iimayl ma jiro)
 acct_email_verified	Iimaylka waa la xaqiijiyay

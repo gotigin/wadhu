@@ -9,6 +9,7 @@ cancellation	రద్దు విధానం
 data_deletion	డేటా తొలగింపు
 support	మద్దతు
 account	ఖాతా
+login	లాగిన్
 email	ఇమెయిల్
 window_title	Wadhu — పనిముట్లు · యాప్‌లు · ఇంకా
 tagline	పనిముట్లు · యాప్‌లు · ఇంకా
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect తెరవండి
 names	పేర్లు
 about_title	మేము ఎవరం
 trademark	ట్రేడ్‌మార్క్
-find_it	Memon‌లో «దాన్ని కనుగొను» · ఉచ్చారణ go-tee-geen
+find_it	Memon‌లో «దాన్ని కనుగొను» · ఉచ్చారణ go⁠-⁠tee⁠-⁠geen
 slogan	సాంకేతికత ఆవిష్కరణను కలిసే చోటు
 company	కంపెనీ
 director_line	డైరెక్టర్ · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	సైన్ అవుట్
 acct_home_aria	Wadhu హోమ్
 acct_nav_aria	ప్రధాన
 company_privacy	కంపెనీ గోప్యత
+lang_search_placeholder	{n} భాషల్లో వెతకండి…
+lang_search_label	భాషలను వెతకండి
+lang_no_match	ఏదీ సరిపోలలేదు
 err_invalid_email	సరైన ఇమెయిల్ చిరునామా ఇవ్వండి.
 err_weak_password	కనీసం 6 అక్షరాల పాస్‌వర్డ్ వాడండి.
 err_wrong_password	పాస్‌వర్డ్ తప్పు.
@@ -75,6 +79,7 @@ err_not_allowed	ఈ సైన్-ఇన్ పద్ధతి ఇంకా ఆ�
 err_too_many	చాలా ప్రయత్నాలు జరిగాయి. తర్వాత మళ్లీ ప్రయత్నించండి.
 err_invalid_phone	దేశ కోడ్‌తో పూర్తి ఫోన్ నంబర్ ఇవ్వండి (ఉదా. +91…).
 err_bad_code	ఆ SMS కోడ్ తప్పు లేదా గడువు ముగిసింది.
+acct_auth_timeout	సైన్-ఇన్ సేవలను చేరుకోవడం సాధ్యపడలేదు. మీ ఇంటర్నెట్ తనిఖీ చేసి, పేజీని రిఫ్రెష్ చేయండి.
 err_generic	ఏదో తప్పు జరిగింది.
 acct_no_email	(ఇమెయిల్ లేదు)
 acct_email_verified	ఇమెయిల్ ధృవీకరించబడింది

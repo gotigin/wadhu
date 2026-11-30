@@ -9,6 +9,7 @@ cancellation	الإلغاء
 data_deletion	حذف البيانات
 support	الدعم
 account	الحساب
+login	تسجيل الدخول
 email	البريد الإلكتروني
 window_title	Wadhu — أدوات · تطبيقات · المزيد
 tagline	أدوات · تطبيقات · المزيد
@@ -32,7 +33,7 @@ open_connect	افتح Wadhu Connect
 names	الأسماء
 about_title	من نحن
 trademark	علامة تجارية
-find_it	Memon لـ«اعثر عليه» · يُلفظ go-tee-geen
+find_it	Memon لـ«اعثر عليه» · يُلفظ go⁠-⁠tee⁠-⁠geen
 slogan	حيث تلتقي التقنية بالاكتشاف
 company	الشركة
 director_line	مدير · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	تسجيل الخروج
 acct_home_aria	رئيسية Wadhu
 acct_nav_aria	رئيسي
 company_privacy	خصوصية الشركة
+lang_search_placeholder	ابحث في {n} لغة…
+lang_search_label	البحث في اللغات
+lang_no_match	لا يوجد تطابق
 err_invalid_email	أدخل بريدًا إلكترونيًا صالحًا.
 err_weak_password	استخدم كلمة مرور من 6 أحرف على الأقل.
 err_wrong_password	كلمة المرور خاطئة.
@@ -75,6 +79,7 @@ err_not_allowed	طريقة تسجيل الدخول هذه غير مفعّلة ب
 err_too_many	محاولات كثيرة جدًا. حاول لاحقًا.
 err_invalid_phone	استخدم رقم هاتف كاملًا مع رمز الدولة (مثل +91…).
 err_bad_code	رمز SMS هذا خاطئ أو منتهي الصلاحية.
+acct_auth_timeout	تعذّر الوصول إلى خدمات تسجيل الدخول. تحقّق من اتصالك بالإنترنت وحدّث الصفحة.
 err_generic	حدث خطأ ما.
 acct_no_email	(لا بريد)
 acct_email_verified	تم التحقق من البريد

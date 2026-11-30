@@ -9,6 +9,7 @@ cancellation	रद्द करे के नियम
 data_deletion	डेटा मेटावल
 support	सहयोग
 account	खाता
+login	लॉगिन
 email	ईमेल
 window_title	Wadhu — औजार · ऐप · बेसी
 tagline	औजार · ऐप · बेसी
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect खोलऽ
 names	नाम सब
 about_title	हमनी के हई
 trademark	ट्रेडमार्क
-find_it	Memon मतलब «एकरा खोजऽ» · उच्चारण go-tee-geen
+find_it	Memon मतलब «एकरा खोजऽ» · उच्चारण go⁠-⁠tee⁠-⁠geen
 slogan	जहाँ तकनीक खोज से मिलऽ हई
 company	कंपनी
 director_line	निदेशक · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	साइन आउट
 acct_home_aria	Wadhu घर
 acct_nav_aria	मुख्य
 company_privacy	कंपनी के गोपनीयता
+lang_search_placeholder	{n} भाषा में खोजऽ…
+lang_search_label	भाषा खोजऽ
+lang_no_match	कुछ नञ् मिलल
 err_invalid_email	सही ईमेल पता लिखऽ।
 err_weak_password	कम से कम 6 अक्षर के पासवर्ड रखऽ।
 err_wrong_password	गलत पासवर्ड।
@@ -75,6 +79,7 @@ err_not_allowed	ई साइन-इन तरीका अभी चालू �
 err_too_many	बहुते कोसिस हो गेल। बाद में फिन कोसिस करऽ।
 err_invalid_phone	देस के कोड के साथे पूरा फ़ोन नंबर लिखऽ (जइसे +91…)।
 err_bad_code	ई SMS कोड गलत हे या एकर समय खतम हो गेल।
+acct_auth_timeout	साइन-इन सेवा से संपर्क न हो सकल। अपन इंटरनेट संपर्क जांचऽ आउ पन्ना ताजा करऽ।
 err_generic	कुछ गड़बड़ हो गेल।
 acct_no_email	(ईमेल नइ हई)
 acct_email_verified	ईमेल पक्का हो गेल

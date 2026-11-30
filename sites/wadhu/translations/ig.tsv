@@ -9,6 +9,7 @@ cancellation	Nkagbu
 data_deletion	Ihichapụ data
 support	Nkwado
 account	Akaụntụ
+login	Banye
 email	Ozi-e
 window_title	Wadhu — Ngwaọrụ · Ngwa · Karịa
 tagline	Ngwaọrụ · Ngwa · Karịa
@@ -32,7 +33,7 @@ open_connect	Mepee Wadhu Connect
 names	AHA
 about_title	Anyị bụ ndị
 trademark	AKARA AHỊA
-find_it	Memon maka «chọta ya» · a na-akpọ ya go-tee-geen
+find_it	Memon maka «chọta ya» · a na-akpọ ya go⁠-⁠tee⁠-⁠geen
 slogan	Ebe teknụzụ na nchọpụta na-ezute
 company	ỤLỌ ỌRỤ
 director_line	Onye isi · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Pụọ
 acct_home_aria	Ụlọ Wadhu
 acct_nav_aria	Isi
 company_privacy	Nzuzo ụlọ ọrụ
+lang_search_placeholder	Chọọ n’ime asụsụ {n}…
+lang_search_label	Chọọ asụsụ
+lang_no_match	Ọ dịghị ihe dabara
 err_invalid_email	Tinye adreesị ozi-e ziri ezi.
 err_weak_password	Jiri okwuntughe nwere opekata mpe mkpụrụedemede 6.
 err_wrong_password	Okwuntughe ezighị ezi.
@@ -75,6 +79,7 @@ err_not_allowed	A gbanyebeghị ụzọ ịbanye ahụ.
 err_too_many	Ị nwaala ọtụtụ ugboro. Nwaa ọzọ emechaa.
 err_invalid_phone	Jiri nọmba ekwentị zuru oke ya na koodu mba (dịka +91…).
 err_bad_code	Koodu SMS ahụ ezighị ezi ma ọ bụ agwụla.
+acct_auth_timeout	Anyị enweghị ike iru ọrụ ịbanye. Lelee njikọ ịntanetị gị, wee mee ka ibe a dị ọhụrụ.
 err_generic	Ihe ezighị ezi mere.
 acct_no_email	(enweghị ozi-e)
 acct_email_verified	E kwadoro ozi-e

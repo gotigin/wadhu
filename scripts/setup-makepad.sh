@@ -2,12 +2,14 @@
 # Populate vendor/makepad from upstream Makepad 2 and apply Wadhu's patches
 # (patches/makepad/). Every Wadhu app, crate and site builds against this tree.
 #
-# MAKEPAD_REV and the patch list are kept identical to the other Gotigin
+# MAKEPAD_REV and the patches are kept the same as in the other Gotigin
 # workspaces (e.g. Kumkaj) on purpose: a Wadhu crate consumed by another
 # workspace is compiled against THAT workspace's Makepad, so both trees must
-# agree for "it builds in Wadhu" to mean "it builds there". Bump the rev or
-# change a patch deliberately, in every Gotigin workspace, and record it in
-# docs/DEV.md § Makepad 2.
+# agree for "it builds in Wadhu" to mean "it builds there". The text and
+# web (wasm) patches are Kumkaj's files byte for byte, in Kumkaj's order;
+# some platform patches are one workspace's only (docs/DEV.md § Makepad 2).
+# Bump the rev or change a patch deliberately, in every Gotigin workspace,
+# and record it in docs/DEV.md § Makepad 2.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VENDOR="$ROOT/vendor/makepad"
@@ -122,6 +124,20 @@ PATCHES=(
   button_pub_draw_text              # Button.draw_text public (host recolour / sticky nav)
   # One text-selection model: View { selection_root; select_from_gaps } on the page.
   text_selection
+  # Text rows and site (wasm) text, after text_selection, which also edits
+  # layouter.rs. These are Kumkaj's patch files byte for byte, in Kumkaj's
+  # order (docs/DEV.md § Makepad 2). The right-to-left ones are opt-in (only
+  # a paragraph that starts with U+200F changes), so the apps' copy and user
+  # data keep their direction.
+  line_break_uax14                  # wrap at UAX #14 break opportunities (+ tailorings) instead of word bounds
+  rtl_paragraph_direction           # a paragraph starting with U+200F (or U+061C) is laid out right to left
+  web_to_wasm_block_skip            # wasm: JS→wasm buffers with 2+ messages (tab hide/show, link open) read each block from its stored end (was to_wasm.rs:181 panic)
+  sdf_hairline_glyph_no_box         # SDF of a glyph with no fully covered pixel (thin 。 ring at some sizes) is a real field, not a gray box
+  text_atlas_pressure               # CJK at DPR 3+: no MSDF slots on no-thread wasm, a declined MSDF upgrade never resets the atlas, a frame that overflows an empty atlas shrinks glyph resolution (was garbled text)
+  rtl_row_hanging_space             # RTL rows: later pieces of a row (the hanging space) go on its left, a Latin-only row keeps RTL levels; full rows meet the right margin, none clipped at the left
+  line_break_complex_runs_whole     # Thai/Lao/Khmer/Burmese without U+200B: a run stays whole between spaces (0.5 kg แรก no longer wraps as แร / ก); over-long runs still break by grapheme
+  row_hanging_space_align           # a wrapped row's hanging spaces are left out of its alignment (right end LTR, left end RTL): right/centred rows end at their edge or sit exactly centred
+  web_manifest_dir_no_host_path     # wasm: script_mod!/script! keep env!("CARGO_MANIFEST_DIR") on native only; wasm32 gets a host-free stand-in (/makepad/<dir>, /workspace/<dir>, /crate/<name>) that keeps the layout resource paths are matched against, and crate_resource_unmapped no longer prints abs_path (was 4 /home/… strings per site .wasm and in its console)
 )
 for name in "${PATCHES[@]}"; do
   patch -p1 --forward --fuzz=0 --no-backup-if-mismatch --quiet -d "$VENDOR" \

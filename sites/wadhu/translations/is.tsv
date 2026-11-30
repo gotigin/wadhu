@@ -9,6 +9,7 @@ cancellation	Afpöntun
 data_deletion	Eyðing gagna
 support	Aðstoð
 account	Aðgangur
+login	Innskráning
 email	Netfang
 window_title	Wadhu — Verkfæri · Forrit · Meira
 tagline	Verkfæri · Forrit · Meira
@@ -32,7 +33,7 @@ open_connect	Opna Wadhu Connect
 names	NÖFN
 about_title	Hver við erum
 trademark	VÖRUMERKI
-find_it	Memon fyrir „finndu það“ · borið fram go-tee-geen
+find_it	Memon fyrir „finndu það“ · borið fram go⁠-⁠tee⁠-⁠geen
 slogan	Þar sem tækni mætir uppgötvun
 company	FYRIRTÆKI
 director_line	Stjórnandi · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Skrá út
 acct_home_aria	Wadhu heim
 acct_nav_aria	Aðal
 company_privacy	Persónuvernd fyrirtækis
+lang_search_placeholder	Leita í {n} tungumálum…
+lang_search_label	Leita að tungumáli
+lang_no_match	Ekkert passar
 err_invalid_email	Sláðu inn gilt netfang.
 err_weak_password	Notaðu lykilorð með minnst 6 stöfum.
 err_wrong_password	Rangt lykilorð.
@@ -75,6 +79,7 @@ err_not_allowed	Þessi innskráningarleið er ekki virk enn.
 err_too_many	Of margar tilraunir. Reyndu aftur síðar.
 err_invalid_phone	Notaðu fullt símanúmer með landsnúmeri (t.d. +91…).
 err_bad_code	Þessi SMS-kóði er rangur eða útrunninn.
+acct_auth_timeout	Ekki náðist samband við innskráningarþjónustuna. Athugaðu nettenginguna og endurhladdu síðuna.
 err_generic	Eitthvað fór úrskeiðis.
 acct_no_email	(ekkert netfang)
 acct_email_verified	Netfang staðfest

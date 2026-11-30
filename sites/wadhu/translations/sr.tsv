@@ -9,6 +9,7 @@ cancellation	Отказивање
 data_deletion	Брисање података
 support	Подршка
 account	Мој налог
+login	Пријава
 email	Е-пошта
 window_title	Wadhu — Алати · Апликације · Више
 tagline	Алати · Апликације · Више
@@ -32,7 +33,7 @@ open_connect	Отвори Wadhu Connect
 names	ИМЕНА
 about_title	Ко смо
 trademark	ЖИГ
-find_it	Memon за „нађи то“ · изговара се go-tee-geen
+find_it	Memon за „нађи то“ · изговара се go⁠-⁠tee⁠-⁠geen
 slogan	Где се технологија среће с открићем
 company	КОМПАНИЈА
 director_line	Директор · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Одјави се
 acct_home_aria	Почетна Wadhu
 acct_nav_aria	Примарно
 company_privacy	Приватност компаније
+lang_search_placeholder	Претражите {n} језика…
+lang_search_label	Претрага језика
+lang_no_match	Нема подударања
 err_invalid_email	Унесите исправну адресу е-поште.
 err_weak_password	Употребите лозинку од најмање 6 знакова.
 err_wrong_password	Погрешна лозинка.
@@ -75,6 +79,7 @@ err_not_allowed	Тај начин пријаве још није укључен.
 err_too_many	Превише покушаја. Покушајте касније.
 err_invalid_phone	Употребите цео број телефона са позивним бројем земље (нпр. +91…).
 err_bad_code	Тај SMS код је погрешан или је истекао.
+acct_auth_timeout	Није могуће повезати се са услугама за пријаву. Проверите везу и освежите страницу.
 err_generic	Нешто је пошло наопако.
 acct_no_email	(нема е-поште)
 acct_email_verified	Е-пошта потврђена

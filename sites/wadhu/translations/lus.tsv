@@ -9,6 +9,7 @@ cancellation	Tihbo dan
 data_deletion	Data paihbo
 support	Inkawp
 account	Akaunt
+login	Lut rawh
 email	E-mail
 window_title	Wadhu — Hmanraw · App · Tam zawk
 tagline	Hmanraw · App · Tam zawk
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect hawng rawh
 names	HMING TE
 about_title	Keini nge kan ni
 trademark	THIL NEIH
-find_it	Memon chuan «zawng rawh» a ti · go-tee-geen tiin a aw
+find_it	Memon chuan «zawng rawh» a ti · go⁠-⁠tee⁠-⁠geen tiin a aw
 slogan	Technology leh hmuhchhuah inhmuhna
 company	PAWL
 director_line	Hotu · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Chhuak rawh
 acct_home_aria	Wadhu in
 acct_nav_aria	Pawimawh
 company_privacy	Company thuruk
+lang_search_placeholder	Ṭawng {n} zawng rawh…
+lang_search_label	Ṭawng zawng rawh
+lang_no_match	Hmuh tur a awm lo
 err_invalid_email	E-mail address dik ziak rawh.
 err_weak_password	Hawrawp 6 tal awmna thuruk hmang rawh.
 err_wrong_password	Thuruk a dik lo.
@@ -75,6 +79,7 @@ err_not_allowed	He luh kawng hi tun thleng hian a ṭan lo.
 err_too_many	Tum tam lutuk. A hnuah tum leh rawh.
 err_invalid_phone	Ram code nen fon number pum hmang rawh (entirnan +91…).
 err_bad_code	SMS code chu a dik lo emaw a hun a tawp tawh.
+acct_auth_timeout	Luhna rawngbawlna nen kan inzawm thei lo. I internet inzawmna en la, phek hi tihthar leh rawh.
 err_generic	Engemaw a dik lo.
 acct_no_email	(e-mail a awm lo)
 acct_email_verified	E-mail finfiah a ni

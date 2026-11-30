@@ -9,35 +9,36 @@ cancellation	रद्दीकरण धोरण
 data_deletion	डेटा हटवणे
 support	सहाय्य
 account	खाते
+login	लॉग इन
 email	ईमेल
-window_title	Wadhu — साधने · अॅप · अधिक
-tagline	साधने · अॅप · अधिक
+window_title	Wadhu — साधने · ॲप · अधिक
+tagline	साधने · ॲप · अधिक
 hero_kicker	WADHU · GOTIGIN कडून
 hero_title	Wadhu म्हणजे अधिक.
-hero_lede	पुन्हा वापरली जाणारी साधने, युटिल आणि अॅप — साधने · अॅप · अधिक.
+hero_lede	पुन्हा वापरली जाणारी साधने, युटिल आणि ॲप — साधने · ॲप · अधिक.
 the_brand	ब्रँड
-what_title	साधने, युटिल आणि अॅप.
+what_title	साधने, युटिल आणि ॲप.
 what_lede	एकदा लिहिले, म्हणून Gotigin ची इतर उत्पादने आणि कोणीही नेमका हवा तो तुकडा घेऊ शकतो.
 what_body	लायब्ररी, छोटे प्रोग्राम आणि सेवा येथे आहेत. प्रत्येक भाग स्वतः उभा राहतो.
 reuse	पुनर्वापर
 reuse_title	एक तुकडा घ्या.
-reuse_body	crate म्हणजे लायब्ररी. अॅप तो प्रोग्राम जो तुम्ही तुमच्या प्रोग्रामशेजारी चालवता. साइट ते पान जे तुम्ही उघडता. एक भाग बदलला की शेजारी भाग बदलावा लागत नाही.
+reuse_body	crate म्हणजे लायब्ररी. ॲप तो प्रोग्राम जो तुम्ही तुमच्या प्रोग्रामशेजारी चालवता. साइट ते पान जे तुम्ही उघडता. एक भाग बदलला की शेजारी भाग बदलावा लागत नाही.
 products	उत्पादने
 products_title	Wadhu ब्रँडखाली
 products_lede	या ब्रँडखाली येणारी उत्पादने.
 sms_gateway_blurb	आधी Android SIM गेटवे. LAN आणि Bluetooth कायम मोफत.
 sms_relay_blurb	जोडलेल्या गेटवेपर्यंत ऐच्छिक इंटरनेट मार्ग. स्थानिक पाठवण्यासाठी तो नको.
-connect_blurb	WhatsApp Cloud API चा Tech Provider पूल. व्यवसाय आपला क्रमांक ठेवतात; अॅप Embedded Signup नंतर पाठवतात आणि घेतात.
+connect_blurb	WhatsApp Cloud API चा Tech Provider पूल. व्यवसाय आपला क्रमांक ठेवतात; ॲप Embedded Signup नंतर पाठवतात आणि घेतात.
 open_connect	Wadhu Connect उघडा
 names	नावे
 about_title	आम्ही कोण
 trademark	ट्रेडमार्क
-find_it	Memon मध्ये «ते शोधा» · उच्चार go-tee-geen
+find_it	Memon मध्ये «ते शोधा» · उच्चार go⁠-⁠tee⁠-⁠geen
 slogan	जिथे तंत्रज्ञान शोधाला भेटते
 company	कंपनी
 director_line	संचालक · mearaj@gmail.com
 brand	ब्रँड
-more_line	Memon मध्ये «अधिक» · साधने · अॅप · अधिक
+more_line	Memon मध्ये «अधिक» · साधने · ॲप · अधिक
 products_line	SIM गेटवे, ऐच्छिक रिले आणि WhatsApp Cloud API चा पूल
 next	पुढे
 closing_title	Wadhu सोबत बांधा.
@@ -64,6 +65,9 @@ acct_sign_out	साइन आउट
 acct_home_aria	Wadhu मुख्य
 acct_nav_aria	प्राथमिक
 company_privacy	कंपनीची गोपनीयता
+lang_search_placeholder	{n} भाषांमध्ये शोधा…
+lang_search_label	भाषा शोधा
+lang_no_match	काहीही जुळत नाही
 err_invalid_email	वैध ईमेल पत्ता द्या.
 err_weak_password	किमान 6 अक्षरांचा पासवर्ड वापरा.
 err_wrong_password	पासवर्ड चुकीचा आहे.
@@ -75,6 +79,7 @@ err_not_allowed	ही साइन-इन पद्धत अजून सु�
 err_too_many	खूप प्रयत्न झाले. नंतर पुन्हा प्रयत्न करा.
 err_invalid_phone	देश कोडसह संपूर्ण फोन नंबर द्या (उदा. +91…).
 err_bad_code	तो SMS कोड चुकीचा आहे किंवा त्याची मुदत संपली आहे.
+acct_auth_timeout	साइन-इन सेवांशी संपर्क होऊ शकला नाही. तुमचे इंटरनेट तपासा आणि पेज रिफ्रेश करा.
 err_generic	काहीतरी चुकले.
 acct_no_email	(ईमेल नाही)
 acct_email_verified	ईमेलची पडताळणी झाली

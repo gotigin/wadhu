@@ -9,6 +9,7 @@ cancellation	Anulimi
 data_deletion	Fshirja e të dhënave
 support	Mbështetje
 account	Llogaria
+login	Hyr
 email	Posta elektronike
 window_title	Wadhu — Mjete · Aplikacione · Më shumë
 tagline	Mjete · Aplikacione · Më shumë
@@ -32,7 +33,7 @@ open_connect	Hap Wadhu Connect
 names	EMRAT
 about_title	Kush jemi
 trademark	MARKË TREGTARE
-find_it	Memonisht për «gjeje» · shqiptohet go-tee-geen
+find_it	Memonisht për «gjeje» · shqiptohet go⁠-⁠tee⁠-⁠geen
 slogan	Ku teknologjia takon zbulimin
 company	KOMPANIA
 director_line	Drejtor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Dil
 acct_home_aria	Kreu i Wadhu
 acct_nav_aria	Kryesore
 company_privacy	Privatësia e kompanisë
+lang_search_placeholder	Kërko në {n} gjuhë…
+lang_search_label	Kërkimi i gjuhëve
+lang_no_match	Asnjë gjuhë nuk përputhet
 err_invalid_email	Fut një adresë email të vlefshme.
 err_weak_password	Përdor një fjalëkalim me të paktën 6 karaktere.
 err_wrong_password	Fjalëkalim i gabuar.
@@ -75,6 +79,7 @@ err_not_allowed	Kjo mënyrë hyrjeje nuk është aktivizuar ende.
 err_too_many	Shumë përpjekje. Provo përsëri më vonë.
 err_invalid_phone	Përdor numrin e plotë të telefonit me kodin e vendit (p.sh. +91…).
 err_bad_code	Ky kod SMS është i gabuar ose ka skaduar.
+acct_auth_timeout	Nuk u arrit lidhja me shërbimet e hyrjes. Kontrollo lidhjen me internetin dhe rifresko faqen.
 err_generic	Diçka shkoi keq.
 acct_no_email	(pa postë elektronike)
 acct_email_verified	Email-i u verifikua

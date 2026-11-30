@@ -9,6 +9,7 @@ cancellation	Бекоркунӣ
 data_deletion	Нест кардани додаҳо
 support	Дастгирӣ
 account	Аккаунт
+login	Воридшавӣ
 email	Почтаи электронӣ
 window_title	Wadhu — Асбобҳо · Барномаҳо · Бештар
 tagline	Асбобҳо · Барномаҳо · Бештар
@@ -32,7 +33,7 @@ open_connect	Кушодани Wadhu Connect
 names	НОМҲО
 about_title	Мо кистем
 trademark	НИШОНИ ТИҶОРАТӢ
-find_it	Memon барои «ёбаш» · талаффуз go-tee-geen
+find_it	Memon барои «ёбаш» · талаффуз go⁠-⁠tee⁠-⁠geen
 slogan	Ҷое, ки технология бо кашфиёт вомехӯрад
 company	ШИРКАТ
 director_line	Директор · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Баромадан
 acct_home_aria	Асосии Wadhu
 acct_nav_aria	Асосӣ
 company_privacy	Махфияти ширкат
+lang_search_placeholder	Ҷустуҷӯ дар {n} забон…
+lang_search_label	Ҷустуҷӯи забонҳо
+lang_no_match	Натиҷаи мувофиқ нест
 err_invalid_email	Суроғаи дурусти почтаи электрониро ворид кунед.
 err_weak_password	Паролеро истифода баред, ки на камтар аз 6 аломат дошта бошад.
 err_wrong_password	Парол нодуруст аст.
@@ -75,6 +79,7 @@ err_not_allowed	Ин усули воридшавӣ ҳоло фаъол нашу�
 err_too_many	Кӯшишҳо аз ҳад зиёданд. Баъдтар боз кӯшиш кунед.
 err_invalid_phone	Рақами пурраи телефонро бо рамзи кишвар истифода баред (масалан +91…).
 err_bad_code	Ин рамзи SMS нодуруст аст ё мӯҳлаташ гузаштааст.
+acct_auth_timeout	Ба хадамоти воридшавӣ пайваст шудан нашуд. Пайвасти интернетро санҷед ва саҳифаро нав кунед.
 err_generic	Хатое рух дод.
 acct_no_email	(почтаи электронӣ нест)
 acct_email_verified	Почта тасдиқ шуд

@@ -8,7 +8,8 @@
  *   `/i18n/<code>.tsv` (no web-sys on the wasm side);
  * - dispatches "gotigin:lang" ({ lang, meta }): site-i18n.js repaints the
  *   HTML pages (account, shop) from the same packs.
- * A link that already carries `#l=hi` wins over the stored choice.
+ * A link that already carries `#l=hi` wins over the stored choice; a first
+ * visit with neither follows the browser's languages (`hi-IN` → hi).
  * Canonical file: sites/_shared/chrome/lang-nav.js. The served copy is
  * sites/wadhu/static/js/lang-nav.js — keep the two the same.
  */
@@ -46,7 +47,10 @@
     for (var i = 0; i < parts.length; i++) {
       var m = /^l=(.+)$/i.exec(parts[i].trim());
       if (!m) continue;
-      var raw = decodeURIComponent(m[1]);
+      var raw = m[1];
+      try {
+        raw = decodeURIComponent(raw);
+      } catch (_) {} // a broken escape (`#l=%E0`) matches no language
       var hit = LANGS.find(function (l) { return l.code.toLowerCase() === raw.toLowerCase(); });
       if (hit) return hit.code;
     }
@@ -73,13 +77,55 @@
     } catch (_) {}
   }
 
+  /** Catalogue language for a BCP 47 tag (`hi-IN` → hi, `pt-BR` → pt-BR,
+   *  `zh-TW` → zh-Hant), or null. */
+  function catalogueCode(tag) {
+    var lower = String(tag || "").replace(/_/g, "-").toLowerCase();
+    if (!lower) return null;
+    var exact = LANGS.find(function (l) { return l.code.toLowerCase() === lower; });
+    if (exact) return exact.code;
+    var parts = lower.split("-");
+    if (parts[0] === "zh" && known("zh-Hant") &&
+        (parts.indexOf("hant") !== -1 || /^(tw|hk|mo)$/.test(parts[parts.length - 1]))) {
+      return "zh-Hant";
+    }
+    var primary = LANGS.find(function (l) { return l.code.toLowerCase() === parts[0]; });
+    return primary ? primary.code : null;
+  }
+
+  /**
+   * First catalogue language among the browser's own (navigator.languages),
+   * as on the Kumkaj sites: a phone set to Hindi otherwise got the English
+   * page and had to find the language chip first.
+   */
+  function browserLang() {
+    try {
+      var list = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language];
+      for (var i = 0; i < list.length; i++) {
+        var hit = catalogueCode(list[i]);
+        if (hit) return hit;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  // The language this page last applied: English has no `l=` in the hash,
+  // and where localStorage is blocked the browser's language must not take
+  // an explicit English choice back.
+  var chosen = null;
+
   function current() {
     var fromHash = hashLang();
     if (fromHash) return fromHash;
+    if (chosen) return chosen;
     try {
       var v = localStorage.getItem(KEY);
       if (v && LANGS.some(function (l) { return l.code === v; })) return v;
     } catch (_) {}
+    var fromBrowser = browserLang();
+    if (fromBrowser) return fromBrowser;
     var html = (document.documentElement.lang || "en").replace("_", "-");
     if (LANGS.some(function (l) { return l.code === html; })) return html;
     var primary = html.split("-")[0];
@@ -95,6 +141,7 @@
     var meta = metaFor(code);
     document.documentElement.lang = meta.code;
     document.documentElement.dir = isRtl(meta.code) ? "rtl" : "ltr";
+    chosen = meta.code;
     try {
       localStorage.setItem(KEY, meta.code);
     } catch (_) {}
@@ -256,6 +303,90 @@
     ev.stopPropagation();
   }
 
+  // ---- The picker's own words --------------------------------------------
+  // English below; sites/wadhu/src/locale.rs EN carries the same keys and
+  // translations/<code>.tsv their words, staged as /i18n/<code>.tsv — the
+  // file the page itself reads. The Makepad home has no site-i18n.js, so the
+  // picker fetches the pack when it opens (the wasm's own fetch of that file
+  // is in the HTTP cache by then); on the HTML pages it asks site-i18n.js.
+  var WORDS_EN = {
+    lang_search_placeholder: "Search {n} languages…",
+    lang_search_label: "Search languages",
+    lang_no_match: "No match"
+  };
+  var words = {}; // table language → { key: text } (the keys above)
+
+  /** Languages that read another one's pack (as site-i18n.js / the wasm). */
+  function tableOf(code) {
+    switch (code) {
+      case "pt-BR": return "pt";
+      case "es-MX": return "es";
+      case "yue": return "zh-Hant";
+      case "gom": return "kok";
+      default: return code;
+    }
+  }
+
+  function pickWords(pack) {
+    var out = {};
+    Object.keys(WORDS_EN).forEach(function (k) {
+      var v = pack && pack[k];
+      // A scaffold row ("@@EN@@ …") is not a translation.
+      if (typeof v === "string" && v && v.indexOf("@@EN@@") !== 0) out[k] = v;
+    });
+    return out;
+  }
+
+  function parseWords(text) {
+    var pack = {};
+    if (!text || /^\s*</.test(text)) return pack; // an HTML fallback page is not a pack
+    text.split("\n").forEach(function (line) {
+      var tab = line.indexOf("\t");
+      if (tab < 1) return;
+      var key = line.slice(0, tab).trim();
+      if (WORDS_EN.hasOwnProperty(key)) pack[key] = line.slice(tab + 1).replace(/\r$/, "");
+    });
+    return pickWords(pack);
+  }
+
+  /** Load `code`'s words, then `done()` (also on failure: English stays). */
+  function loadWords(code, done) {
+    var table = tableOf(code);
+    if (code === "en" || words[table]) {
+      done();
+      return;
+    }
+    var keep = function (pack) {
+      words[table] = pack;
+      done();
+    };
+    try {
+      var i18n = window.__SITE_I18N__;
+      if (i18n && typeof i18n.load === "function") {
+        i18n.load(code).then(function (pack) { keep(pickWords(pack)); }, done);
+        return;
+      }
+      fetch("/i18n/" + encodeURIComponent(table) + ".tsv", { cache: "default" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (text) { keep(parseWords(text)); })
+        .catch(done);
+    } catch (_) {
+      done();
+    }
+  }
+
+  /** The picker's `key` text in `code` (English until its pack is here). */
+  function word(key, code) {
+    var pack = code === "en" ? null : words[tableOf(code)];
+    var own = pack && pack[key];
+    var text = (own || WORDS_EN[key]).replace("{n}", String(LANGS.length));
+    // English (no pack yet, or a pack row still in English) on a
+    // right-to-left page: isolate it, or its trailing "…" is
+    // drawn at the left end ("…Search 115 languages").
+    if ((!own || own === WORDS_EN[key]) && isRtl(code)) text = "\u2066" + text + "\u2069";
+    return text;
+  }
+
   function paint(root) {
     root.textContent = "";
     root.className = "site-lang-chrome";
@@ -268,7 +399,8 @@
     btn.setAttribute("aria-haspopup", "listbox");
     btn.setAttribute("aria-expanded", "false");
     btn.textContent = meta.code.toUpperCase();
-    btn.title = meta.label + " — " + meta.en + " (" + LANGS.length + " languages)";
+    // Native name and English name; the count is in the search placeholder.
+    btn.title = meta.label === meta.en ? meta.label : meta.label + " — " + meta.en;
 
     var pop = document.createElement("div");
     pop.className = "site-lang-pop";
@@ -280,8 +412,10 @@
     search.autocomplete = "off";
     search.autocapitalize = "off";
     search.spellcheck = false;
-    search.placeholder = "Search " + LANGS.length + " languages…";
-    search.setAttribute("aria-label", "Search languages");
+    // The placeholder is in the page language, but an English page may keep
+    // its <body> left-to-right (gotigin.com's legal pages): there an Arabic
+    // placeholder drew its "…" at the start. The field follows the language.
+    search.dir = isRtl(code) ? "rtl" : "ltr";
     pop.appendChild(search);
 
     var menu = document.createElement("ul");
@@ -305,9 +439,13 @@
         var native = document.createElement("span");
         native.className = "site-lang-native";
         native.textContent = l.label;
+        // Each name in its own direction: "Chinese (Traditional)" on a
+        // right-to-left page otherwise reads "(Chinese (Traditional".
+        native.dir = "auto";
         var en = document.createElement("span");
         en.className = "site-lang-en";
         en.textContent = l.en;
+        en.dir = "auto";
         li.appendChild(native);
         li.appendChild(en);
         if (l.code === code) li.setAttribute("aria-selected", "true");
@@ -328,7 +466,8 @@
       if (!n) {
         var empty = document.createElement("li");
         empty.className = "site-lang-empty";
-        empty.textContent = "No match";
+        empty.dir = isRtl(code) ? "rtl" : "ltr";
+        empty.textContent = word("lang_no_match", code);
         menu.appendChild(empty);
       }
     }
@@ -362,6 +501,16 @@
         closeAllPops();
       }
     });
+
+    /** Placeholder, label and empty state in the shown language. */
+    function setWords() {
+      search.placeholder = word("lang_search_placeholder", code);
+      search.setAttribute("aria-label", word("lang_search_label", code));
+      var empty = menu.querySelector(".site-lang-empty");
+      if (empty) empty.textContent = word("lang_no_match", code);
+    }
+    setWords();
+    loadWords(code, setWords);
 
     root.appendChild(btn);
     root.appendChild(pop);
@@ -407,7 +556,7 @@
           return;
         }
         // Focus was elsewhere (usually .cx_webgl_textinput): insert ourselves.
-        if (ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        if (ev.key && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
           search.value += ev.key;
           try {
             search.dispatchEvent(new Event("input", { bubbles: true }));

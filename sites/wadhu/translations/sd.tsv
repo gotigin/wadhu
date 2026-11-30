@@ -9,6 +9,7 @@ cancellation	منسوخي
 data_deletion	ڊيٽا ختم ڪرڻ
 support	سهائتا
 account	کاتو
+login	لاگ ان
 email	اي ميل
 window_title	Wadhu — اوزار · ايپس · وڌيڪ
 tagline	اوزار · ايپس · وڌيڪ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect کوليو
 names	نالا
 about_title	اسين ڪير آهيون
 trademark	واپاري نشان
-find_it	Memon جو مطلب «ڳوليو» · اچار go-tee-geen
+find_it	Memon جو مطلب «ڳوليو» · اچار go⁠-⁠tee⁠-⁠geen
 slogan	جتي ٽيڪنالاجي دريافت سان ملي ٿي
 company	ڪمپني
 director_line	ڊائريڪٽر · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	سائن آئوٽ
 acct_home_aria	Wadhu گهر
 acct_nav_aria	مکيه
 company_privacy	ڪمپني جي رازداري
+lang_search_placeholder	{n} ٻولين ۾ ڳوليو…
+lang_search_label	ٻوليون ڳوليو
+lang_no_match	ڪا ٻولي نه ملي
 err_invalid_email	صحيح اي ميل پتو لکو.
 err_weak_password	گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ استعمال ڪريو.
 err_wrong_password	غلط پاسورڊ.
@@ -75,6 +79,7 @@ err_not_allowed	هي سائن ان طريقو اڃا فعال ناهي.
 err_too_many	تمام گهڻيون ڪوششون. پوءِ ٻيهر ڪوشش ڪريو.
 err_invalid_phone	ملڪ جي ڪوڊ سان پورو فون نمبر استعمال ڪريو (مثال طور +91…).
 err_bad_code	اهو SMS ڪوڊ غلط آهي يا ان جي مدت ختم ٿي وئي.
+acct_auth_timeout	سائن ان جي خدمتن سان رابطو نه ٿي سگهيو. پنهنجو انٽرنيٽ جانچيو ۽ صفحو تازو ڪريو.
 err_generic	ڪجهه غلط ٿي ويو.
 acct_no_email	(اي ميل ناهي)
 acct_email_verified	اي ميل تصديق ٿيل

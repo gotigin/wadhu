@@ -9,6 +9,7 @@ cancellation	Pembatalan
 data_deletion	Pemadaman data
 support	Sokongan
 account	Akaun
+login	Log masuk
 email	E-mel
 window_title	Wadhu — Alat · aplikasi · lagi
 tagline	Alat · aplikasi · lagi
@@ -32,7 +33,7 @@ open_connect	Buka Wadhu Connect
 names	NAMA
 about_title	Siapa kami
 trademark	CAP DAGANGAN
-find_it	Memon untuk «cari» · disebut go-tee-geen
+find_it	Memon untuk «cari» · disebut go⁠-⁠tee⁠-⁠geen
 slogan	Tempat teknologi bertemu penemuan
 company	SYARIKAT
 director_line	Pengarah · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Log keluar
 acct_home_aria	Laman Wadhu
 acct_nav_aria	Utama
 company_privacy	Privasi syarikat
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tiada yang sepadan
 err_invalid_email	Masukkan alamat e-mel yang sah.
 err_weak_password	Gunakan kata laluan sekurang-kurangnya 6 aksara.
 err_wrong_password	Kata laluan salah.
@@ -75,6 +79,7 @@ err_not_allowed	Cara log masuk itu belum didayakan.
 err_too_many	Terlalu banyak percubaan. Cuba lagi kemudian.
 err_invalid_phone	Gunakan nombor telefon penuh dengan kod negara (cth. +91…).
 err_bad_code	Kod SMS itu salah atau telah tamat tempoh.
+acct_auth_timeout	Tidak dapat menghubungi perkhidmatan log masuk. Semak sambungan Internet anda dan muat semula halaman.
 err_generic	Sesuatu tidak kena.
 acct_no_email	(tiada e-mel)
 acct_email_verified	E-mel disahkan

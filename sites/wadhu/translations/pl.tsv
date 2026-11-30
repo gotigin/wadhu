@@ -9,6 +9,7 @@ cancellation	Rezygnacja
 data_deletion	Usuwanie danych
 support	Wsparcie
 account	Konto
+login	Logowanie
 email	E-mail
 window_title	Wadhu — Narzędzia · aplikacje · więcej
 tagline	Narzędzia · aplikacje · więcej
@@ -32,7 +33,7 @@ open_connect	Otwórz Wadhu Connect
 names	NAZWY
 about_title	Kim jesteśmy
 trademark	ZNAK TOWAROWY
-find_it	Memon dla „znajdź to” · wymawia się go-tee-geen
+find_it	Memon dla „znajdź to” · wymawia się go⁠-⁠tee⁠-⁠geen
 slogan	Gdzie technologia spotyka odkrycie
 company	FIRMA
 director_line	Dyrektor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Wyloguj się
 acct_home_aria	Strona główna Wadhu
 acct_nav_aria	Główne
 company_privacy	Prywatność firmy
+lang_search_placeholder	Szukaj wśród {n} języków…
+lang_search_label	Wyszukiwanie języków
+lang_no_match	Żaden język nie pasuje
 err_invalid_email	Wpisz prawidłowy adres e-mail.
 err_weak_password	Użyj hasła o długości co najmniej 6 znaków.
 err_wrong_password	Błędne hasło.
@@ -75,6 +79,7 @@ err_not_allowed	Ta metoda logowania nie jest jeszcze włączona.
 err_too_many	Zbyt wiele prób. Spróbuj później.
 err_invalid_phone	Użyj pełnego numeru telefonu z kodem kraju (np. +91…).
 err_bad_code	Ten kod SMS jest błędny lub wygasł.
+acct_auth_timeout	Nie udało się połączyć z usługami logowania. Sprawdź połączenie z internetem i odśwież stronę.
 err_generic	Coś poszło nie tak.
 acct_no_email	(brak e-maila)
 acct_email_verified	E-mail zweryfikowany

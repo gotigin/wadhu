@@ -104,7 +104,18 @@ pub struct App {
     /// widget shows which `locale::EN` key.
     #[rust]
     lang: SiteLang,
+    /// Width bound `fit_top_bar` last gave the tagline (logical px).
+    #[rust]
+    tag_room: f64,
+    /// Frames left in which `fit_top_bar` measures again.
+    #[rust]
+    fit_frames: u16,
 }
+
+/// Frames `fit_top_bar` keeps measuring after the language or the window
+/// changes: widths are known only after a draw, and a script face arrives a
+/// few frames after a language switch (it changes the Menu label's width).
+const FIT_FRAMES: u16 = 60;
 
 
 /// Font files that draw a script's copy (crate-relative) — the `Ui*`
@@ -334,10 +345,73 @@ impl App {
         self.lang.style_widget(&toggle, font.as_ref(), rtl);
         self.paint_nav_toggle(cx);
         self.paint_lang_chip(cx);
+        // The row of product names follows the page's side, like the copy
+        // around it, in a right-to-left language (as on gotigin.com).
+        if let Some(mut row) = self.ui.view(cx, ids!(product_names)).borrow_mut() {
+            row.layout.align.x = if rtl { 1.0 } else { 0.0 };
+        }
         self.ui
             .window(cx, ids!(main_window))
             .set_title(cx, &self.tr("window_title"));
+        self.refit_top_bar(cx);
         self.ui.redraw(cx);
+    }
+
+    /// Measure the top bar again on the next frames (`fit_top_bar`).
+    fn refit_top_bar(&mut self, cx: &mut Cx) {
+        self.fit_frames = FIT_FRAMES;
+        cx.new_next_frame();
+    }
+
+    /// Keep the tagline under "Wadhu" inside the room the top bar leaves it:
+    /// the bar's width less the Menu button (or, with the chips inline, less
+    /// nothing but the gap). A long translated tagline (hy, el, bg, ky, qu,
+    /// rw, ml, ta) otherwise widened the brand lockup and pushed Menu past
+    /// the right edge. When it is wider than that room it gets exactly that
+    /// width and wraps to a second line (`brand_tag`, two lines at most).
+    fn fit_top_bar(&mut self, cx: &mut Cx) {
+        if self.fit_frames == 0 {
+            return;
+        }
+        self.fit_frames -= 1;
+        let chrome = self.ui.view(cx, ids!(top_chrome));
+        let bar = chrome.area().rect(cx);
+        let spacing = chrome.borrow().map_or(0.0, |v| v.layout.spacing);
+        let lockup_x = self.ui.widget(cx, ids!(brand_lockup)).area().rect(cx).pos.x;
+        let toggle = self.ui.widget(cx, ids!(nav_toggle));
+        // Spacer then Menu, each after a gap; with the chips inline only the
+        // spacer's gap is left in this row.
+        let reserved = if toggle.visible() {
+            toggle.area().rect(cx).size.x + 2.0 * spacing
+        } else {
+            spacing
+        };
+        let room = (bar.pos.x + bar.size.x - reserved - lockup_x).floor();
+        let tag = self.ui.label(cx, ids!(brand_tag));
+        let need = tag
+            .borrow()
+            .map_or(0.0, |t| site_i18n::text_width(cx, &t.draw_text, &t.text()));
+        // 0 = its own width (`Fit`).
+        let width = if bar.size.x >= 1.0 && room >= 1.0 && need > room {
+            room
+        } else {
+            0.0
+        };
+        if (width - self.tag_room).abs() >= 1.0 {
+            self.tag_room = width;
+            if let Some(mut t) = tag.borrow_mut() {
+                t.walk.width = if width > 0.0 {
+                    Size::Fixed(width)
+                } else {
+                    Size::fit()
+                };
+            }
+            // Lays the top bar out again with the new width.
+            tag.redraw(cx);
+        }
+        if self.fit_frames > 0 {
+            cx.new_next_frame();
+        }
     }
 
     fn site_url(cx: &Cx, path: &str) -> String {
@@ -372,6 +446,7 @@ impl App {
             return;
         }
         self.laid_out = Some(key);
+        self.refit_top_bar(cx);
 
         let min_side = tier.side_pad();
         let side = min_side.max((layout_w - tier.max_content()) / 2.0);
@@ -570,6 +645,9 @@ impl AppMain for App {
             Event::Startup | Event::WindowGeomChange(_) => self.apply_responsive(cx),
             // hashchange (`#l=`, `#lang`) arrives as Signal on web.
             Event::Signal => self.sync_lang(cx),
+            // Measure what the last draw placed. Not on Draw itself: a redraw
+            // asked for while the frame is being drawn is dropped.
+            Event::NextFrame(_) => self.fit_top_bar(cx),
             _ => {}
         }
     }

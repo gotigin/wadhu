@@ -126,7 +126,15 @@ Wadhu mark). An app's `dev.sh` exports its own icons once
   made only in `vendor/` is lost on the next setup.
 - The rev and patch set are **the same as the other Gotigin workspaces**
   (Kumkaj), so a Wadhu crate compiles the same here and inside a consumer.
-  Change them deliberately in every workspace, and note it here.
+  Change them deliberately in every workspace, and note it here. Exactly:
+  the rev is the same; the text and web (wasm) patches are Kumkaj's files
+  byte for byte, in Kumkaj's order, so `draw/`, `libs/sdfer`,
+  `libs/wasm_bridge` and `platform/src/os/web` come out identical in both
+  trees; some platform patches belong to one workspace only (Kumkaj's
+  `android_ime_*`, `keyboard_view_*`, Wayland / X11 / Win32 touch and SSD,
+  `d3d11_warp_fallback`, `windows_end_session`, `widget_tree_*` and a few
+  more; Wadhu's `android_sms`, `android_sms_bt`), and a few shared Android
+  ones are regenerated for each tree's own context.
 - Patches apply with `--fuzz=0`: a hunk whose context no longer matches
   **fails** instead of landing in the wrong place. (On 2026-11-08 four
   patches inherited from Kumkaj were regenerated here: three needed fuzz,
@@ -141,6 +149,48 @@ Wadhu mark). An app's `dev.sh` exports its own icons once
   Do **not** invent per-widget selection. The old piecemeal
   `text_flow_selection` / `text_flow_touch_scroll` patches were removed from
   the apply list in favour of that one model.
+- **Text rows and site text (2026-11-29/30, wadhu.com and gotigin.com, whose
+  `vendor/makepad` is a symlink to this one):** added after `text_selection`,
+  in this order, all Kumkaj's files byte for byte (Kumkaj docs/DEV.md
+  § Line breaking and direction has the detail):
+  - `line_break_uax14` — wrap at UAX #14 break opportunities: punctuation of
+    every script stays with its word, no-break spaces hold, U+200B breaks.
+  - `rtl_paragraph_direction` — a paragraph that starts with U+200F (or
+    U+061C) is laid out right to left (opt-in: the sites mark their RTL
+    copy; app copy and user data keep the left-to-right base).
+  - `web_to_wasm_block_skip` — a JS→wasm buffer with two or more messages
+    (tab hide/show, an external link opening a new tab) is read from each
+    block's stored absolute end; it panicked at `to_wasm.rs:181` ("len is 5
+    but the index is 5").
+  - `sdf_hairline_glyph_no_box` — a glyph with no fully covered pixel (`。`
+    at device pixel ratio 1.5) gets a real distance field, not a grey box.
+  - `text_atlas_pressure` — CJK at device pixel ratio 3+: SDF-only outlines
+    on wasm without threads (no MSDF worker), a declined MSDF upgrade never
+    resets the atlas, a frame that overflows a fresh atlas shrinks the glyph
+    raster resolution (zh-Hant / yue text was garbled).
+  - `rtl_row_hanging_space` — in a right-to-left paragraph later pieces of a
+    row go on its left (the hanging space ends the row there) and a
+    Latin-only piece keeps right-to-left levels.
+  - `line_break_complex_runs_whole` — Thai / Lao / Khmer / Burmese without
+    U+200B stays whole between spaces; only a run wider than a row breaks
+    between grapheme clusters.
+  - `row_hanging_space_align` — this workspace's patch, now direction-aware
+    and also in Kumkaj: a wrapped row's trailing hanging spaces (right end
+    left to right, left end right to left) are left out of its alignment,
+    so right-aligned rows end at their edge and centred rows are exactly
+    centred in both directions; left-aligned left-to-right text and the
+    last row of a paragraph (caret after a typed space) are unchanged.
+    Tests: `cargo test -p makepad-draw --lib text::layouter`.
+
+  Regenerated in the same pass: `android_shader_compile_screen` (written
+  against Kumkaj's Android context, its `android_jni.rs` hunk failed on a
+  fresh tree here; regenerated from a real before/after tree, same code) and
+  `web_mobile_layout_width` (the committed file was malformed at line 34, so
+  a fresh setup stopped; it is now Kumkaj's file byte for byte, which applies
+  at fuzz 0 and builds the same `web.js`). The live `vendor/makepad` had been
+  built before either broke, so only a fresh setup showed it: after changing
+  the list, rebuild into a scratch root and `diff -rq` it against
+  `vendor/makepad`.
 
 ### Changing a patch (never hand-edit hunks)
 
@@ -253,6 +303,27 @@ them after the first release** of that app (upgrades find the install by
 those GUIDs). The `[profile.android-dev]` profile is already in
 `Cargo.toml`. Isolated screenshot smoke:
 `./scripts/run-ui-smoke-isolated.sh apps/<app>` (private Xvfb, never `:0`).
+
+**wadhu.com wasm** (`sites/wadhu/scripts/preview-web.sh`,
+`deploy-firebase.sh`) passes `-Z trim-paths --config
+'profile.release.trim-paths="object"'` after `build` (cargo-makepad sets
+`RUSTFLAGS` itself; arguments after `build` reach cargo unchanged), so panic
+locations and `file!()` read `/rustc/<hash>/library/…`,
+`/cargo/registry/<id>/<crate>-<version>/…` or a workspace-relative path,
+never `$HOME/.rustup` or `$HOME/.cargo`. Check:
+`grep -aoE '/home/[a-z0-9_]+/[^/]*/' sites/wadhu/public/*.wasm | sort | uniq -c`
+— nothing (2026-11-30; gotigin.com builds from this vendor tree too). The
+last four strings (wadhu-site, makepad-platform, -draw, -widgets) were
+Makepad's `script_mod!` storing `env!("CARGO_MANIFEST_DIR")`, which no
+compiler flag remaps; patch `web_manifest_dir_no_host_path` (last in
+`PATCHES`, Kumkaj's file byte for byte) keeps that value on native only and
+gives a wasm32 build `/makepad/<dir in the Makepad tree>`,
+`/workspace/<dir in the workspace>` or `/crate/<package>`. The web loader
+only matches resource paths against these to build `/<crate>/<path>` URLs,
+so every URL is what it was; the `crate_resource_unmapped` console line no
+longer prints `abs_path`. Changing the setting recompiles everything once
+(std included). The native packages above are built without it and keep
+full source paths.
 
 ## Scripting
 

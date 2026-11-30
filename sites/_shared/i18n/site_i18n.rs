@@ -128,6 +128,41 @@ pub fn rtl_marks(text: &str) -> String {
     out
 }
 
+/// Markdown copy with its soft line breaks written as spaces, so each
+/// paragraph reaches the text flow as one run.
+///
+/// Markdown draws a soft break (a single `\n` inside a paragraph) as a space
+/// between two text runs. A right-aligned (RTL) text flow aligns each run on
+/// its own, so the second run lands on top of the first (seen 2026-11-29:
+/// kumkaj.com's Arabic hero heading). One run per paragraph wraps and aligns
+/// as a whole. Blank lines, block markers (`+ `, `# `, `> `, `1. `) and hard
+/// breaks (two trailing spaces or `\`) keep their line.
+pub fn join_soft_breaks(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut prev: Option<&str> = None;
+    for line in text.split('\n') {
+        if let Some(p) = prev {
+            let soft = !p.trim().is_empty()
+                && !line.trim().is_empty()
+                && !p.ends_with("  ")
+                && !p.ends_with('\\')
+                && block_marker_len(line) == 0
+                && !line.trim_start().starts_with(['`', '|', '~']);
+            if soft {
+                out.truncate(out.trim_end().len());
+                out.push(' ');
+                out.push_str(line.trim_start());
+                prev = Some(line);
+                continue;
+            }
+            out.push('\n');
+        }
+        out.push_str(line);
+        prev = Some(line);
+    }
+    out
+}
+
 /// Bytes of `line` taken by Markdown block markers (`# `, `> `, `- `, `+ `,
 /// `* `, `1. `, `1) `) with their indentation, nested ones included; 0 when
 /// the line starts with none.
@@ -573,13 +608,24 @@ impl SiteLang {
                 .keys
                 .entry(uid)
                 .or_insert_with(|| key_of(&w.text()));
-            let Some(key) = key else { return };
+            let Some(key) = key else {
+                // Unkeyed copy (`UI_SKIP`: product names, the company line)
+                // keeps its words and face but follows the page's side, so a
+                // Latin title in a right-to-left page lines up with the copy
+                // around it.
+                this.style(w, uid, None, rtl);
+                return;
+            };
             let english = en_of(key);
             let want = pack
                 .as_ref()
                 .and_then(|p| p.get(key).cloned())
                 .unwrap_or_else(|| english.to_string());
-            let want = if rtl { rtl_marks(&want) } else { want };
+            let want = match (rtl, w.borrow::<Markdown>().is_some()) {
+                (true, true) => rtl_marks(&join_soft_breaks(&want)),
+                (true, false) => rtl_marks(&want),
+                (false, _) => want,
+            };
             if w.text() != want {
                 w.set_text(cx, &want);
             }
@@ -775,19 +821,25 @@ pub fn fit_markdown(cx: &mut Cx, w: &WidgetRef, avail: f64, fit: Fit, sizes: &mu
     let saved = md.draw_text.text_style.clone();
     md.draw_text.text_style = md.text_style_normal.clone();
     md.draw_text.text_style.font_size = base;
-    let need = match fit {
-        Fit::Line => text_width(cx, &md.draw_text, &text),
+    // What has to fit: the whole text, or its widest word.
+    let (need, probe) = match fit {
+        Fit::Line => (text_width(cx, &md.draw_text, &text), text.as_str()),
         Fit::Words => text
             .split(|c: char| c.is_whitespace() || c == '\u{200B}')
             .filter(|word| !word.is_empty())
-            .map(|word| text_width(cx, &md.draw_text, word))
-            .fold(0.0, f64::max),
-        Fit::Restore => 0.0,
+            .map(|word| (text_width(cx, &md.draw_text, word), word))
+            .fold((0.0, ""), |widest, word| if word.0 > widest.0 { word } else { widest }),
+        Fit::Restore => (0.0, ""),
     };
+    let mut size = fit_size(base, need, avail);
+    if !probe.is_empty() {
+        size = keep_whole(cx, &mut md.draw_text, probe, avail, size, base * FIT_MIN_SCALE);
+    }
     md.draw_text.text_style = saved;
-    let size = fit_size(base, need, avail);
     sizes.insert(uid, (base, size));
-    if (size - current).abs() < 0.01 {
+    // Exact: the size is worked out the same way every frame, and a
+    // `keep_whole` step is far below any tolerance.
+    if size == current {
         return false;
     }
     md.font_size = size;
@@ -797,6 +849,39 @@ pub fn fit_markdown(cx: &mut Cx, w: &WidgetRef, avail: f64, fit: Fit, sizes: &mu
     md.text_style_italic.font_size = size;
     md.text_style_bold_italic.font_size = size;
     true
+}
+
+/// `size`, or the largest size below it (down to `floor`) at which the text
+/// layouter keeps `probe` whole in a row `avail` px wide.
+///
+/// `fit_size` makes the widest word exactly `avail` wide, and there the
+/// layouter's own comparison decides: it adds up the word's advances in
+/// another order than `text_width` (the shaped run's width in ems times the
+/// size, against the sum of each glyph's width in px), and when its sum came
+/// out a hair over the row (354.00003 px against 354) it broke the word before
+/// its last letter (Kazakh 'құрылғыларыңызд' / 'а') or before its comma (a
+/// Tamil row starting ', அனுப்புங்கள்,'). So ask the layouter, the way the
+/// page draws (wrapping at `avail`), and step the size down by the smallest
+/// steps that settle the tie.
+fn keep_whole(cx: &mut Cx, draw_text: &mut DrawText, probe: &str, avail: f64, size: f32, floor: f32) -> f32 {
+    // One row per line of the probe: only a wrap inside a line is a break.
+    let lines = probe.split('\n').count();
+    let mut size = size;
+    let mut step = 1u32;
+    loop {
+        draw_text.text_style.font_size = size;
+        let rows = draw_text
+            .layout(cx, 0.0, 0.0, Some(avail as f32), true, Align::default(), probe)
+            .rows
+            .len();
+        if rows <= lines || size <= floor {
+            return size;
+        }
+        // The next f32 sizes down (1, 2, 4 … steps): a rounding tie clears
+        // after a few; a probe wider than the row ends at the floor.
+        size = f32::from_bits(size.to_bits().saturating_sub(step)).max(floor);
+        step = step.saturating_mul(2);
+    }
 }
 
 /// Fit a Button so its whole width fits `avail` px; its padding is what it
@@ -955,6 +1040,22 @@ mod rtl_mark_tests {
         assert_eq!(rtl_marks("-5 °C"), format!("{R}-5 °C"));
         assert_eq!(rtl_marks("*نیا* مینو"), format!("{R}*نیا* مینو"));
         assert_eq!(rtl_marks("1,240 ₹"), format!("{R}1,240 ₹"));
+    }
+
+    #[test]
+    fn markdown_soft_breaks_become_one_run() {
+        // One paragraph, one run, one mark.
+        assert_eq!(
+            rtl_marks(&join_soft_breaks("انقطع الإنترنت.\nوالكاونتر لم يتوقف.")),
+            format!("{R}انقطع الإنترنت. والكاونتر لم يتوقف.")
+        );
+        // Paragraph breaks, block markers and hard breaks keep their line.
+        assert_eq!(join_soft_breaks("ایک\n\nدو"), "ایک\n\nدو");
+        assert_eq!(join_soft_breaks("ایک\n+ دو\n+ تین"), "ایک\n+ دو\n+ تین");
+        assert_eq!(join_soft_breaks("ایک  \nدو"), "ایک  \nدو");
+        assert_eq!(join_soft_breaks("ایک\\\nدو"), "ایک\\\nدو");
+        assert_eq!(join_soft_breaks("ایک\nدو\nتین"), "ایک دو تین");
+        assert_eq!(join_soft_breaks(""), "");
     }
 }
 
@@ -1275,8 +1376,13 @@ pub mod checks {
             let text = std::fs::read_to_string(dir.join(file))
                 .unwrap_or_else(|e| panic!("{file}: {e}"));
             let mut rest = text.as_str();
-            while let Some(at) = rest.find("T(\"") {
-                rest = &rest[at + 3..];
+            // `T("key", "English")`, also written over several lines
+            // (`T(\n  "key",\n  "English"\n)`): a key the scan skipped
+            // shipped untranslated in every pack.
+            while let Some(at) = rest.find("T(") {
+                rest = &rest[at + 2..];
+                let Some(after_paren) = rest.trim_start().strip_prefix('"') else { continue };
+                rest = after_paren;
                 let Some((key, after)) = rest.split_once('"') else { break };
                 let after = after.trim_start();
                 let Some(after) = after.strip_prefix(',') else { continue };

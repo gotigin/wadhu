@@ -9,6 +9,7 @@ cancellation	निरसन-नीतिः
 data_deletion	दत्तांशअपमार्जनम्
 support	समर्थनम्
 account	खाता
+login	प्रवेशः
 email	ईपत्रम्
 window_title	Wadhu — उपकरणानि · अनुप्रयोगाः · अधिकम्
 tagline	उपकरणानि · अनुप्रयोगाः · अधिकम्
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect उद्घाट्यताम्
 names	नामानि
 about_title	वयं के स्मः
 trademark	व्यापारचिह्नम्
-find_it	Memon इति «अन्विष्यताम्» · उच्चारणम् go-tee-geen
+find_it	Memon इति «अन्विष्यताम्» · उच्चारणम् go⁠-⁠tee⁠-⁠geen
 slogan	यत्र तन्त्रज्ञानम् अन्वेषणेन मिलति
 company	कम्पनी
 director_line	निर्देशकः · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	निर्गमनम्
 acct_home_aria	Wadhu गृहम्
 acct_nav_aria	मुख्यम्
 company_privacy	कम्पन्याः गोपनीयता
+lang_search_placeholder	{n} भाषासु अन्विष्यन्तु…
+lang_search_label	भाषाः अन्विष्यन्तु
+lang_no_match	किमपि अनुरूपं नास्ति
 err_invalid_email	शुद्धम् ईपत्र-सङ्केतं लिखन्तु।
 err_weak_password	न्यूनातिन्यूनं 6 अक्षराणां गुप्तशब्दं प्रयुञ्जताम्।
 err_wrong_password	अशुद्धः गुप्तशब्दः।
@@ -75,6 +79,7 @@ err_not_allowed	अयं प्रवेशविधिः अद्याप�
 err_too_many	अत्यधिकाः प्रयत्नाः। पश्चात् पुनः प्रयतन्ताम्।
 err_invalid_phone	देशसङ्केतेन सह पूर्णां दूरभाषसङ्ख्यां लिखन्तु (यथा +91…)।
 err_bad_code	सः SMS सङ्केतः अशुद्धः कालातीतः वा।
+acct_auth_timeout	प्रवेश-सेवाभिः सह सम्पर्कः न अभवत्। अन्तर्जाल-सम्पर्कं परीक्ष्य पृष्ठं नवीकुर्वन्तु।
 err_generic	कश्चित् दोषः अभवत्।
 acct_no_email	(ईपत्रं नास्ति)
 acct_email_verified	ईपत्रं सत्यापितम्

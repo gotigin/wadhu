@@ -9,6 +9,7 @@ cancellation	Ləğvetmə
 data_deletion	Verilənlərin silinməsi
 support	Dəstək
 account	Hesab
+login	Giriş
 email	E-poçt
 window_title	Wadhu — Alətlər · Tətbiqlər · Daha çox
 tagline	Alətlər · Tətbiqlər · Daha çox
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect açın
 names	ADLAR
 about_title	Biz kimik
 trademark	ƏMTƏƏ NİŞANI
-find_it	Memonca «onu tap» · tələffüz go-tee-geen
+find_it	Memonca «onu tap» · tələffüz go⁠-⁠tee⁠-⁠geen
 slogan	Texnologiyanın kəşflə qovuşduğu yer
 company	ŞİRKƏT
 director_line	Direktor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Çıxış
 acct_home_aria	Wadhu ana səhifəsi
 acct_nav_aria	Əsas
 company_privacy	Şirkət məxfiliyi
+lang_search_placeholder	{n} dildə axtarın…
+lang_search_label	Dil axtarın
+lang_no_match	Uyğun dil yoxdur
 err_invalid_email	Düzgün e-poçt ünvanı daxil edin.
 err_weak_password	Ən azı 6 simvollu parol istifadə edin.
 err_wrong_password	Parol səhvdir.
@@ -75,6 +79,7 @@ err_not_allowed	Bu giriş üsulu hələ aktiv deyil.
 err_too_many	Həddən çox cəhd. Sonra yenidən cəhd edin.
 err_invalid_phone	Ölkə kodu ilə tam telefon nömrəsi istifadə edin (məs. +91…).
 err_bad_code	Bu SMS kodu səhvdir və ya vaxtı keçib.
+acct_auth_timeout	Giriş xidmətlərinə qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın və səhifəni yeniləyin.
 err_generic	Nəsə səhv getdi.
 acct_no_email	(e-poçt yoxdur)
 acct_email_verified	E-poçt təsdiqlənib

@@ -9,6 +9,7 @@ cancellation	Opzegging
 data_deletion	Gegevens verwijderen
 support	Ondersteuning
 account	Mijn account
+login	Inloggen
 email	E-mail
 window_title	Wadhu — Gereedschap · apps · meer
 tagline	Gereedschap · apps · meer
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect openen
 names	NAMEN
 about_title	Wie we zijn
 trademark	HANDELSMERK
-find_it	Memon voor „vind het” · uitgesproken als go-tee-geen
+find_it	Memon voor „vind het” · uitgesproken als go⁠-⁠tee⁠-⁠geen
 slogan	Waar technologie ontdekking ontmoet
 company	BEDRIJF
 director_line	Directeur · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Uitloggen
 acct_home_aria	Startpagina van Wadhu
 acct_nav_aria	Primair
 company_privacy	Privacy van het bedrijf
+lang_search_placeholder	Zoek in {n} talen…
+lang_search_label	Talen zoeken
+lang_no_match	Geen passende taal
 err_invalid_email	Voer een geldig e-mailadres in.
 err_weak_password	Gebruik een wachtwoord van minstens 6 tekens.
 err_wrong_password	Verkeerd wachtwoord.
@@ -75,6 +79,7 @@ err_not_allowed	Deze inlogmethode is nog niet ingeschakeld.
 err_too_many	Te veel pogingen. Probeer het later opnieuw.
 err_invalid_phone	Gebruik een volledig telefoonnummer met landcode (bv. +91…).
 err_bad_code	Die sms-code is onjuist of verlopen.
+acct_auth_timeout	De inlogdiensten zijn niet bereikbaar. Controleer je verbinding en vernieuw de pagina.
 err_generic	Er ging iets mis.
 acct_no_email	(geen e-mail)
 acct_email_verified	E-mail geverifieerd

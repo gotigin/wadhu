@@ -9,6 +9,7 @@ cancellation	ስረዛ
 data_deletion	የውሂብ ስረዛ
 support	ድጋፍ
 account	መለያ
+login	ይግቡ
 email	ኢሜይል
 window_title	Wadhu — መሣሪያዎች · መተግበሪያዎች · ተጨማሪ
 tagline	መሣሪያዎች · መተግበሪያዎች · ተጨማሪ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ክፈት
 names	ስሞች
 about_title	እኛ ማን ነን
 trademark	የንግድ ምልክት
-find_it	Memon ማለት «አግኘው» ነው · አጠራር go-tee-geen
+find_it	Memon ማለት «አግኘው» ነው · አጠራር go⁠-⁠tee⁠-⁠geen
 slogan	ቴክኖሎጂ ግኝትን የሚገናኝበት ቦታ
 company	ኩባንያ
 director_line	ዳይሬክተር · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ውጣ
 acct_home_aria	የ Wadhu መነሻ
 acct_nav_aria	ዋና
 company_privacy	የኩባንያ ግላዊነት
+lang_search_placeholder	ከ{n} ቋንቋዎች መካከል ይፈልጉ…
+lang_search_label	ቋንቋዎችን ይፈልጉ
+lang_no_match	የሚዛመድ የለም
 err_invalid_email	ትክክለኛ የኢሜይል አድራሻ ያስገቡ።
 err_weak_password	ቢያንስ 6 ቁምፊዎች ያሉት የይለፍ ቃል ይጠቀሙ።
 err_wrong_password	የተሳሳተ የይለፍ ቃል።
@@ -75,6 +79,7 @@ err_not_allowed	ያ የመግቢያ ዘዴ ገና አልነቃም።
 err_too_many	በጣም ብዙ ሙከራዎች። ቆይተው እንደገና ይሞክሩ።
 err_invalid_phone	ሙሉ ስልክ ቁጥር ከሀገር ኮድ ጋር ይጠቀሙ (ለምሳሌ +91…)።
 err_bad_code	ያ የSMS ኮድ የተሳሳተ ነው ወይም ጊዜው አልፎበታል።
+acct_auth_timeout	ወደ መግቢያ አገልግሎቶች መድረስ አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና ገጹን ያድሱ።
 err_generic	የሆነ ችግር ተፈጥሯል።
 acct_no_email	(ኢሜይል የለም)
 acct_email_verified	ኢሜይል ተረጋግጧል

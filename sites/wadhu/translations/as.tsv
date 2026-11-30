@@ -9,6 +9,7 @@ cancellation	বাতিল নীতি
 data_deletion	ডাটা মচি পেলোৱা
 support	সহযোগ
 account	একাউণ্ট
+login	লগ ইন
 email	ইমেইল
 window_title	Wadhu — সঁজুলি · এপ · অধিক
 tagline	সঁজুলি · এপ · অধিক
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect খোলক
 names	নাম
 about_title	আমি কোন
 trademark	ট্ৰেডমাৰ্ক
-find_it	Memon মানে «বিচাৰি উলিয়াওক» · উচ্চাৰণ go-tee-geen
+find_it	Memon মানে «বিচাৰি উলিয়াওক» · উচ্চাৰণ go⁠-⁠tee⁠-⁠geen
 slogan	য'ত প্ৰযুক্তিয়ে আৱিষ্কাৰ লগ পায়
 company	কোম্পানী
 director_line	পৰিচালক · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ছাইন আউট
 acct_home_aria	Wadhu ঘৰ
 acct_nav_aria	মুখ্য
 company_privacy	কোম্পানীৰ গোপনীয়তা
+lang_search_placeholder	{n}টা ভাষাত বিচাৰক…
+lang_search_label	ভাষা বিচাৰক
+lang_no_match	একো নিমিলিল
 err_invalid_email	সঠিক ইমেইল ঠিকনা দিয়ক।
 err_weak_password	অন্ততঃ 6টা আখৰৰ পাছৱৰ্ড ব্যৱহাৰ কৰক।
 err_wrong_password	ভুল পাছৱৰ্ড।
@@ -75,6 +79,7 @@ err_not_allowed	এই ছাইন-ইন উপায় এতিয়াও
 err_too_many	বহুত বেছি চেষ্টা। পিছত আকৌ চেষ্টা কৰক।
 err_invalid_phone	দেশৰ ক’ডৰ সৈতে সম্পূৰ্ণ ফোন নম্বৰ দিয়ক (যেনে +91…)।
 err_bad_code	সেই SMS ক’ড ভুল বা ম্যাদ উকলিছে।
+acct_auth_timeout	ছাইন-ইন সেৱাসমূহৰ সৈতে সংযোগ কৰিব পৰা নগ’ল। আপোনাৰ ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পৃষ্ঠাটো পুনৰ লোড কৰক।
 err_generic	কিবা এটা ভুল হ’ল।
 acct_no_email	(ইমেইল নাই)
 acct_email_verified	ইমেইল সত্যাপিত

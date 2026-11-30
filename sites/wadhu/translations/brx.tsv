@@ -9,6 +9,7 @@ cancellation	केन्सेल नियम
 data_deletion	डाटा खोमा
 support	हेफाजाब
 account	एकाउन्ट
+login	लगइन
 email	ईमेल
 window_title	Wadhu — आलादा · एप · गोबां
 tagline	आलादा · एप · गोबां
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect खुलि
 names	मुंफोर
 about_title	जों सोर
 trademark	ट्रेडमार्क
-find_it	Memon बुङो «नागिरना दि» · खोनार go-tee-geen
+find_it	Memon बुङो «नागिरना दि» · खोनार go⁠-⁠tee⁠-⁠geen
 slogan	जायगायाव टेक्नोलजि आरो खोज फोनांजाब
 company	कम्पानि
 director_line	दिथाइगिरि · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	साइन आउट
 acct_home_aria	Wadhu न'
 acct_nav_aria	गाहाय
 company_privacy	कम्पानिनि गुमुर
+lang_search_placeholder	{n} रावआव नागिर…
+lang_search_label	राव नागिर
+lang_no_match	जेबो मिलायाखै
 err_invalid_email	थार ईमेल ठिकाना लिर।
 err_weak_password	खमसेयावबो 6 हांखो गोनां पासवार्ड बाहाय।
 err_wrong_password	भुल पासवार्ड।
@@ -75,6 +79,7 @@ err_not_allowed	बे साइन इन राहाया दासिम �
 err_too_many	जोबोद बांसिन नाजानाय। उनाव फिन नाजा।
 err_invalid_phone	हादरनि कड लोगोसे आबुं फोन नम्बर बाहाय (बिदिन्थि +91…)।
 err_bad_code	बे SMS कडआ भुल एबा सम जोबबाय।
+acct_auth_timeout	साइन इन सेवाफोरजों सोमोन्दो दाजाबनो हायाखै। नोंनि इन्टारनेट सोमोन्दोखौ नायफिन आरो बिलाइखौ गोदान खालाम।
 err_generic	माबा भुल जाबाय।
 acct_no_email	(इमेल गैया)
 acct_email_verified	ईमेल थार जाबाय

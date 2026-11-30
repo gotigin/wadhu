@@ -9,6 +9,7 @@ cancellation	Kanċellazzjoni
 data_deletion	Tħassir tad-data
 support	Appoġġ
 account	Kont
+login	Idħol
 email	Imejl
 window_title	Wadhu — Għodda · Apps · Aktar
 tagline	Għodda · Apps · Aktar
@@ -17,33 +18,33 @@ hero_title	Wadhu tfisser aktar.
 hero_lede	Għodda, utilitajiet u apps li jerġgħu jintużaw — Għodda · Apps · Aktar.
 the_brand	IL-MARKA
 what_title	Għodda, utilitajiet u apps.
-what_lede	Miktub darba, biex prodotti oħra ta' Gotigin u kullħadd ieħor jieħdu eżatt il-biċċa li jeħtieġu.
+what_lede	Miktub darba, biex prodotti oħra ta’ Gotigin u kullħadd ieħor jieħdu eżatt il-biċċa li jeħtieġu.
 what_body	Libreriji, programmi żgħar u servizzi jinsabu hawn. Kull parti tiegħaf waħedha.
 reuse	UŻU MILL-ĠDID
 reuse_title	Ħu biċċa waħda.
-reuse_body	Crate hija librerija. App hija programm li tħaddem ħdejn tiegħek. Sit hija paġna li żżur. Bidla f'parti qatt ma ġġiegħel oħra tinbidel.
+reuse_body	Crate hija librerija. App hija programm li tħaddem ħdejn tiegħek. Sit hija paġna li żżur. Bidla f’parti qatt ma ġġiegħel oħra tinbidel.
 products	PRODOTTI
 products_title	Taħt il-marka Wadhu
 products_lede	Prodotti li joħorġu taħt din il-marka.
-sms_gateway_blurb	Gateway SIM, Android l-ewwel. LAN u Bluetooth jibqgħu b'xejn għal dejjem.
+sms_gateway_blurb	Gateway SIM, Android l-ewwel. LAN u Bluetooth jibqgħu b’xejn għal dejjem.
 sms_relay_blurb	Triq tal-internet fakultattiva lejn gateway imqabbad. Il-bgħit lokali ma jeħtiġhiex.
-connect_blurb	Pont ta' WhatsApp Cloud API Tech Provider. In-negozji jżommu n-numru tagħhom; l-apps jibagħtu u jirċievu wara Embedded Signup.
+connect_blurb	Pont ta’ WhatsApp Cloud API Tech Provider. In-negozji jżommu n-numru tagħhom; l-apps jibagħtu u jirċievu wara Embedded Signup.
 open_connect	Iftaħ Wadhu Connect
 names	ISMIJIET
 about_title	Min aħna
 trademark	MARKA
-find_it	Memon għal «sibha» · titkellem go-tee-geen
-slogan	Fejn it-teknoloġija tiltaqa' mal-iskoperta
+find_it	Memon għal «sibha» · titkellem go⁠-⁠tee⁠-⁠geen
+slogan	Fejn it-teknoloġija tiltaqa’ mal-iskoperta
 company	KUMPANIJA
 director_line	Direttur · mearaj@gmail.com
 brand	MARKA
 more_line	Memon għal «aktar» · Għodda · Apps · Aktar
 products_line	Gateway SIM, relay fakultattiv u pont lejn WhatsApp Cloud API
 next	LI JMISS
-closing_title	Ibni ma' Wadhu.
-closing_body	Kont ta' wadhu.com huwa għal karatteristiċi ospitati. Għodda lokali fuq LAN u Bluetooth jibqgħu b'xejn.
+closing_title	Ibni ma’ Wadhu.
+closing_body	Kont ta’ wadhu.com huwa għal karatteristiċi ospitati. Għodda lokali fuq LAN u Bluetooth jibqgħu b’xejn.
 acct_page_title	Kont — Wadhu
-acct_lede	Idħol għall-karatteristiċi ospitati ta' Wadhu. Għodda lokali fuq LAN u Bluetooth jibqgħu jintużaw mingħajr kont.
+acct_lede	Idħol għall-karatteristiċi ospitati ta’ Wadhu. Għodda lokali fuq LAN u Bluetooth jibqgħu jintużaw mingħajr kont.
 acct_continue_with	Kompli bl-imejl, b’fornitur jew bit-telefon.
 acct_name_optional	Isem (mhux obbligatorju)
 acct_password	Kelma tal-passaġġ
@@ -61,9 +62,12 @@ acct_signed_in_as	Dħalt bħala
 acct_status_label	Stat
 acct_resend_verify	Erġa’ ibgħat l-imejl tal-verifika
 acct_sign_out	Oħroġ
-acct_home_aria	Bidu ta' Wadhu
+acct_home_aria	Bidu ta’ Wadhu
 acct_nav_aria	Primarju
 company_privacy	Privatezza tal-kumpanija
+lang_search_placeholder	Fittex fost {n}-il lingwa…
+lang_search_label	Fittex il-lingwi
+lang_no_match	Xejn ma jaqbel
 err_invalid_email	Daħħal indirizz tal-imejl validu.
 err_weak_password	Uża kelma tal-passaġġ ta’ mill-inqas 6 karattri.
 err_wrong_password	Kelma tal-passaġġ ħażina.
@@ -75,6 +79,7 @@ err_not_allowed	Dak il-metodu ta’ dħul għadu mhux attivat.
 err_too_many	Wisq tentattivi. Erġa’ pprova aktar tard.
 err_invalid_phone	Uża n-numru tat-telefon sħiħ bil-kodiċi tal-pajjiż (eż. +91…).
 err_bad_code	Dak il-kodiċi SMS huwa ħażin jew skada.
+acct_auth_timeout	Ma setgħux jintlaħqu s-servizzi tad-dħul. Iċċekkja l-konnessjoni tal-internet tiegħek u aġġorna l-paġna.
 err_generic	Xi ħaġa marret ħażin.
 acct_no_email	(l-ebda imejl)
 acct_email_verified	Imejl ivverifikat

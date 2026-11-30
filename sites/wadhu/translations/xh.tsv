@@ -9,6 +9,7 @@ cancellation	Ukurhoxisa
 data_deletion	Ukucima idatha
 support	Inkxaso
 account	I-akhawunti
+login	Ngena
 email	I-imeyile
 window_title	Wadhu — Izixhobo · Ii-app · Kuninzi
 tagline	Izixhobo · Ii-app · Kuninzi
@@ -32,7 +33,7 @@ open_connect	Vula i-Wadhu Connect
 names	AMAGAMA
 about_title	Singobani
 trademark	UPHAWU LORHWEBO
-find_it	I-Memon yokuba «yifumane» · kuthethwa go-tee-geen
+find_it	I-Memon yokuba «yifumane» · kuthethwa go⁠-⁠tee⁠-⁠geen
 slogan	Apho ubugcisa buhlangana nokufumanisa
 company	INKAMPANI
 director_line	Umlawuli · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Phuma
 acct_home_aria	Ikhaya le-Wadhu
 acct_nav_aria	Eyona nto
 company_privacy	Ubumfihlo benkampani
+lang_search_placeholder	Khangela iilwimi ezili-{n}…
+lang_search_label	Khangela iilwimi
+lang_no_match	Akukho nto ihambelanayo
 err_invalid_email	Faka idilesi ye-imeyile esebenzayo.
 err_weak_password	Sebenzisa igama lokugqitha elinoonobumba aba-6 ubuncinane.
 err_wrong_password	Igama lokugqitha elingachanekanga.
@@ -75,6 +79,7 @@ err_not_allowed	Loo ndlela yokungena ayikavulwa okwangoku.
 err_too_many	Iinzame ezininzi kakhulu. Zama kwakhona kamva.
 err_invalid_phone	Sebenzisa inombolo yefowuni epheleleyo enekhowudi yelizwe (umz. +91…).
 err_bad_code	Loo khowudi ye-SMS ayichanekanga okanye iphelelwe lixesha.
+acct_auth_timeout	Akukwazekanga ukufikelela kwiinkonzo zokungena. Khangela uqhagamshelo lwakho lwe-intanethi uze uhlaziye iphepha.
 err_generic	Kukho into engahambanga kakuhle.
 acct_no_email	(akukho i-imeyile)
 acct_email_verified	I-imeyile iqinisekisiwe

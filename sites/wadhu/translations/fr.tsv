@@ -9,6 +9,7 @@ cancellation	Résiliation
 data_deletion	Suppression des données
 support	Assistance
 account	Compte
+login	Connexion
 email	E-mail
 window_title	Wadhu — Outils · applis · plus
 tagline	Outils · applis · plus
@@ -32,7 +33,7 @@ open_connect	Ouvrir Wadhu Connect
 names	NOMS
 about_title	Qui nous sommes
 trademark	MARQUE DÉPOSÉE
-find_it	Memon pour « le trouver » · prononcé go-tee-geen
+find_it	Memon pour « le trouver » · prononcé go⁠-⁠tee⁠-⁠geen
 slogan	Là où la technologie rencontre la découverte
 company	SOCIÉTÉ
 director_line	Directeur · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Se déconnecter
 acct_home_aria	Accueil de Wadhu
 acct_nav_aria	Principal
 company_privacy	Confidentialité de la société
+lang_search_placeholder	Rechercher parmi {n} langues…
+lang_search_label	Rechercher une langue
+lang_no_match	Aucune langue ne correspond
 err_invalid_email	Saisissez une adresse e-mail valide.
 err_weak_password	Utilisez un mot de passe d'au moins 6 caractères.
 err_wrong_password	Mot de passe incorrect.
@@ -75,6 +79,7 @@ err_not_allowed	Cette méthode de connexion n'est pas encore activée.
 err_too_many	Trop de tentatives. Réessayez plus tard.
 err_invalid_phone	Utilisez un numéro de téléphone complet avec l'indicatif du pays (p. ex. +91…).
 err_bad_code	Ce code SMS est incorrect ou a expiré.
+acct_auth_timeout	Impossible de joindre les services de connexion. Vérifiez votre connexion internet et actualisez la page.
 err_generic	Une erreur s'est produite.
 acct_no_email	(pas d'e-mail)
 acct_email_verified	E-mail vérifié

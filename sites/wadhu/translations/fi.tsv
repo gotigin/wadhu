@@ -9,6 +9,7 @@ cancellation	Peruutus
 data_deletion	Tietojen poisto
 support	Tuki
 account	Tili
+login	Kirjaudu
 email	Sähköposti
 window_title	Wadhu — Työkalut · sovellukset · lisää
 tagline	Työkalut · sovellukset · lisää
@@ -32,7 +33,7 @@ open_connect	Avaa Wadhu Connect
 names	NIMET
 about_title	Keitä olemme
 trademark	TAVARAMERKKI
-find_it	Memon ilmaukselle ”löydä se” · äännetään go-tee-geen
+find_it	Memon ilmaukselle ”löydä se” · äännetään go⁠-⁠tee⁠-⁠geen
 slogan	Siellä missä teknologia kohtaa löytämisen
 company	YHTIÖ
 director_line	Johtaja · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Kirjaudu ulos
 acct_home_aria	Wadhun etusivu
 acct_nav_aria	Ensisijainen
 company_privacy	Yhtiön tietosuoja
+lang_search_placeholder	Hae {n} kielestä…
+lang_search_label	Kielihaku
+lang_no_match	Mikään kieli ei vastaa hakua
 err_invalid_email	Anna kelvollinen sähköpostiosoite.
 err_weak_password	Käytä vähintään 6 merkin salasanaa.
 err_wrong_password	Väärä salasana.
@@ -75,6 +79,7 @@ err_not_allowed	Tätä kirjautumistapaa ei ole vielä otettu käyttöön.
 err_too_many	Liian monta yritystä. Yritä myöhemmin uudelleen.
 err_invalid_phone	Käytä koko puhelinnumeroa maatunnuksen kanssa (esim. +91…).
 err_bad_code	Tekstiviestikoodi on väärä tai vanhentunut.
+acct_auth_timeout	Kirjautumispalveluihin ei saatu yhteyttä. Tarkista nettiyhteys ja päivitä sivu.
 err_generic	Jokin meni pieleen.
 acct_no_email	(ei sähköpostia)
 acct_email_verified	Sähköposti vahvistettu

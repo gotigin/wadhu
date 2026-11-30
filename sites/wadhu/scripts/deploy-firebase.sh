@@ -50,8 +50,13 @@ fi
 echo "2/4 Build Makepad wasm (wadhu-site, release)"
 (
   cd "$ROOT"
+  # -Z trim-paths: panic locations and file!() say /rustc/<hash>/library/…,
+  # /cargo/registry/<id>/<crate>-<version>/… or a workspace-relative path,
+  # never $HOME/.rustup or $HOME/.cargo (cargo-makepad sets RUSTFLAGS itself;
+  # arguments after `build` reach cargo as they are).
   cargo run -q --manifest-path vendor/makepad-full/tools/cargo_makepad/Cargo.toml -- \
-    wasm --no-threads --strip --brotli build -p wadhu-site --release
+    wasm --no-threads --strip --brotli build -p wadhu-site --release \
+    -Z trim-paths --config 'profile.release.trim-paths="object"'
 )
 if [[ ! -f "$WASM_PKG/index.html" || ! -f "$WASM_PKG/wadhu-site.wasm" ]]; then
   echo "error: wasm package incomplete at $WASM_PKG" >&2

@@ -9,6 +9,7 @@ cancellation	لغوه کول
 data_deletion	د معلوماتو ړنګول
 support	ملاتړ
 account	حساب
+login	ننوتل
 email	برېښنالیک
 window_title	Wadhu — وسایل · اپلیکیشنونه · نور
 tagline	وسایل · اپلیکیشنونه · نور
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect پرانیزئ
 names	نومونه
 about_title	موږ څوک یو
 trademark	سوداګریزه نښه
-find_it	Memon د «ومومئ یې» لپاره · تلفظ go-tee-geen
+find_it	Memon د «ومومئ یې» لپاره · تلفظ go⁠-⁠tee⁠-⁠geen
 slogan	چیرې چې ټکنالوژي له موندنې سره یوځای کېږي
 company	شرکت
 director_line	مدیر · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	وتل
 acct_home_aria	د Wadhu کور
 acct_nav_aria	اصلي
 company_privacy	د شرکت محرمیت
+lang_search_placeholder	په {n} ژبو کې ولټوئ…
+lang_search_label	ژبې ولټوئ
+lang_no_match	هېڅ ژبه سمون نه خوري
 err_invalid_email	یوه سمه برېښنالیک پته ولیکئ.
 err_weak_password	لږ تر لږه 6 توري رمز وکاروئ.
 err_wrong_password	رمز غلط دی.
@@ -75,6 +79,7 @@ err_not_allowed	د ننوتلو هغه لار لا فعاله شوې نه ده.
 err_too_many	ډېرې هڅې. وروسته بیا هڅه وکړئ.
 err_invalid_phone	د هېواد له کوډ سره بشپړه د تلیفون شمېره وکاروئ (لکه +91…).
 err_bad_code	هغه SMS کوډ غلط یا پای ته رسېدلی دی.
+acct_auth_timeout	د ننوتلو خدمتونو ته لاسرسی ونه شو. خپل انټرنېټ وګورئ او پاڼه تازه کړئ.
 err_generic	یوه ستونزه رامنځته شوه.
 acct_no_email	(برېښنالیک نشته)
 acct_email_verified	برېښنالیک تایید شو

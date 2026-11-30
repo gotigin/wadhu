@@ -9,6 +9,7 @@ cancellation	Цуцлалт
 data_deletion	Өгөгдөл устгах
 support	Дэмжлэг
 account	Бүртгэл
+login	Нэвтрэх
 email	И-мэйл
 window_title	Wadhu — Хэрэгсэл · Апп · Илүү
 tagline	Хэрэгсэл · Апп · Илүү
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect нээх
 names	НЭРС
 about_title	Бид хэн бэ
 trademark	ХУДАЛДААНЫ ТЭМДЭГ
-find_it	Memon хэлээр «ол» · дуудлага go-tee-geen
+find_it	Memon хэлээр «ол» · дуудлага go⁠-⁠tee⁠-⁠geen
 slogan	Технологи нээлтийг угтах газар
 company	КОМПАНИ
 director_line	Захирал · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Гарах
 acct_home_aria	Wadhu нүүр
 acct_nav_aria	Үндсэн
 company_privacy	Компанийн нууцлал
+lang_search_placeholder	{n} хэлнээс хайх…
+lang_search_label	Хэл хайх
+lang_no_match	Тохирох зүйл алга
 err_invalid_email	Зөв и-мэйл хаяг оруулна уу.
 err_weak_password	Хамгийн багадаа 6 тэмдэгттэй нууц үг ашиглана уу.
 err_wrong_password	Нууц үг буруу.
@@ -75,6 +79,7 @@ err_not_allowed	Энэ нэвтрэх арга одоогоор идэвхжээ
 err_too_many	Хэт олон оролдлого. Дараа дахин оролдоно уу.
 err_invalid_phone	Улсын кодтой бүтэн утасны дугаар ашиглана уу (ж.нь +91…).
 err_bad_code	Энэ SMS код буруу эсвэл хугацаа нь дууссан.
+acct_auth_timeout	Нэвтрэх үйлчилгээнд холбогдож чадсангүй. Интернэт холболтоо шалгаад хуудсаа дахин ачаална уу.
 err_generic	Ямар нэг алдаа гарлаа.
 acct_no_email	(и-мэйл байхгүй)
 acct_email_verified	И-мэйл баталгаажсан

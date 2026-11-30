@@ -9,6 +9,7 @@ cancellation	Tühistamine
 data_deletion	Andmete kustutamine
 support	Tugi
 account	Konto
+login	Logi sisse
 email	E-post
 window_title	Wadhu — Tööriistad · Rakendused · Rohkem
 tagline	Tööriistad · Rakendused · Rohkem
@@ -32,7 +33,7 @@ open_connect	Ava Wadhu Connect
 names	NIMED
 about_title	Kes me oleme
 trademark	KAUBAMÄRK
-find_it	Memoni keeles „leia see“ · hääldus go-tee-geen
+find_it	Memoni keeles „leia see“ · hääldus go⁠-⁠tee⁠-⁠geen
 slogan	Kus tehnoloogia kohtub avastusega
 company	ETTEVÕTE
 director_line	Direktor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Logi välja
 acct_home_aria	Wadhu avaleht
 acct_nav_aria	Esmane
 company_privacy	Ettevõtte privaatsus
+lang_search_placeholder	Otsi {n} keele seast…
+lang_search_label	Keelte otsing
+lang_no_match	Ükski keel ei vasta
 err_invalid_email	Sisesta kehtiv e-posti aadress.
 err_weak_password	Kasuta vähemalt 6 märgiga parooli.
 err_wrong_password	Vale parool.
@@ -75,6 +79,7 @@ err_not_allowed	See sisselogimisviis pole veel lubatud.
 err_too_many	Liiga palju katseid. Proovi hiljem uuesti.
 err_invalid_phone	Kasuta täielikku telefoninumbrit koos riigikoodiga (nt +91…).
 err_bad_code	See SMS-kood on vale või aegunud.
+acct_auth_timeout	Sisselogimisteenustega ei õnnestunud ühendust saada. Kontrolli internetiühendust ja värskenda lehte.
 err_generic	Midagi läks valesti.
 acct_no_email	(e-posti pole)
 acct_email_verified	E-post kinnitatud

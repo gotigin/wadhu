@@ -9,6 +9,7 @@ cancellation	Cealú
 data_deletion	Scriosadh sonraí
 support	Tacaíocht
 account	Cuntas
+login	Logáil isteach
 email	Ríomhphost
 window_title	Wadhu — Uirlisí · Aipeanna · Tuilleadh
 tagline	Uirlisí · Aipeanna · Tuilleadh
@@ -32,7 +33,7 @@ open_connect	Oscail Wadhu Connect
 names	AINMNEACHA
 about_title	Cé sinne
 trademark	TRÁDMHARCA
-find_it	Memon ar «aimsigh é» · fuaimnítear go-tee-geen
+find_it	Memon ar «aimsigh é» · fuaimnítear go⁠-⁠tee⁠-⁠geen
 slogan	Áit a mbuaileann an teicneolaíocht leis an bhfionnachtain
 company	CUIDEACHTA
 director_line	Stiúrthóir · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Logáil amach
 acct_home_aria	Baile Wadhu
 acct_nav_aria	Príomhúil
 company_privacy	Príobháideachas na cuideachta
+lang_search_placeholder	Cuardaigh {n} teanga…
+lang_search_label	Cuardaigh teangacha
+lang_no_match	Níl aon mheaitseáil
 err_invalid_email	Cuir isteach seoladh ríomhphoist bailí.
 err_weak_password	Úsáid pasfhocal ina bhfuil 6 charachtar ar a laghad.
 err_wrong_password	Pasfhocal mícheart.
@@ -75,6 +79,7 @@ err_not_allowed	Níl an modh logála isteach sin cumasaithe fós.
 err_too_many	An iomarca iarrachtaí. Bain triail eile as ar ball.
 err_invalid_phone	Úsáid uimhir fóin iomlán le cód tíre (m.sh. +91…).
 err_bad_code	Tá an cód SMS sin mícheart nó imithe in éag.
+acct_auth_timeout	Níorbh fhéidir teagmháil a dhéanamh leis na seirbhísí logála isteach. Seiceáil do nasc idirlín agus athnuaigh an leathanach.
 err_generic	Chuaigh rud éigin amú.
 acct_no_email	(gan ríomhphost)
 acct_email_verified	Ríomhphost fíoraithe

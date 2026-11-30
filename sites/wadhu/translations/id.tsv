@@ -9,6 +9,7 @@ cancellation	Pembatalan
 data_deletion	Penghapusan data
 support	Dukungan
 account	Akun
+login	Masuk
 email	Alamat email
 window_title	Wadhu — Alat · aplikasi · lebih
 tagline	Alat · aplikasi · lebih
@@ -32,7 +33,7 @@ open_connect	Buka Wadhu Connect
 names	NAMA
 about_title	Siapa kami
 trademark	MEREK DAGANG
-find_it	Memon untuk «temukan» · diucapkan go-tee-geen
+find_it	Memon untuk «temukan» · diucapkan go⁠-⁠tee⁠-⁠geen
 slogan	Tempat teknologi bertemu penemuan
 company	PERUSAHAAN
 director_line	Direktur · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Keluar
 acct_home_aria	Beranda Wadhu
 acct_nav_aria	Utama
 company_privacy	Privasi perusahaan
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tidak ada yang cocok
 err_invalid_email	Masukkan alamat email yang valid.
 err_weak_password	Gunakan kata sandi minimal 6 karakter.
 err_wrong_password	Kata sandi salah.
@@ -75,6 +79,7 @@ err_not_allowed	Cara masuk itu belum diaktifkan.
 err_too_many	Terlalu banyak percobaan. Coba lagi nanti.
 err_invalid_phone	Gunakan nomor telepon lengkap dengan kode negara (mis. +91…).
 err_bad_code	Kode SMS itu salah atau kedaluwarsa.
+acct_auth_timeout	Tidak dapat menghubungi layanan masuk. Periksa koneksi internet Anda lalu muat ulang halaman.
 err_generic	Terjadi kesalahan.
 acct_no_email	(tidak ada email)
 acct_email_verified	Email terverifikasi

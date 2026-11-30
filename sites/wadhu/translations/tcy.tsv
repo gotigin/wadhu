@@ -9,6 +9,7 @@ cancellation	ರದ್ದತಿ ನೀತಿ
 data_deletion	ಡೇಟಾ ದೆತ್ತ್ ಪಾಡುನ
 support	ಬೆಂಬಲ
 account	ಖಾತೆ
+login	ಲಾಗಿನ್
 email	ಇಮೇಲ್
 window_title	Wadhu — ಸಾಧನ · ಆ್ಯಪ್ · ಜಾಸ್ತಿ
 tagline	ಸಾಧನ · ಆ್ಯಪ್ · ಜಾಸ್ತಿ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ತೆರೆಯಲೆ
 names	ಪುದರ್
 about_title	ಎಂಕುಲು ಏರ್
 trademark	ಟ್ರೇಡ್‌ಮಾರ್ಕ್
-find_it	Memon ಅಂದ್ «ನಾಡ್» · ಉಚ್ಚಾರ go-tee-geen
+find_it	Memon ಅಂದ್ «ನಾಡ್» · ಉಚ್ಚಾರ go⁠-⁠tee⁠-⁠geen
 slogan	ತಾಂತ್ರಿಕತೆ ಶೋಧನೆನ್ ಸೇರುನ ಜಾಗೆ
 company	ಕಂಪನಿ
 director_line	ನಿರ್ದೇಶಕ · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ಸೈನ್ ಔಟ್
 acct_home_aria	Wadhu ಇಲ್ಲ್
 acct_nav_aria	ಮುಖ್ಯ
 company_privacy	ಕಂಪನಿದ ಗೌಪ್ಯತೆ
+lang_search_placeholder	{n} ಬಾಸೆಲೆಡ್ ನಾಡ್ಲೆ…
+lang_search_label	ಬಾಸೆಲೆನ್ ನಾಡ್ಲೆ
+lang_no_match	ಒವ್ವೇ ಬಾಸೆ ಸರಿ ಆಪುಜಿ
 err_invalid_email	ಸರಿಯಾಯಿನ ಇಮೇಲ್ ವಿಳಾಸ ಬರೆಲೆ.
 err_weak_password	ಕನಿಷ್ಠ 6 ಅಕ್ಷರೊದ ಗುಪ್ತಪದ ಬಳಸಲೆ.
 err_wrong_password	ತಪ್ಪು ಗುಪ್ತಪದ.
@@ -75,6 +79,7 @@ err_not_allowed	ಈ ಸೈನ್-ಇನ್ ವಿಧಾನ ಇಂಚಿಪ್ಪ
 err_too_many	ಮಸ್ತ್ ಪ್ರಯತ್ನ ಆಂಡ್. ಬುಕ್ಕ ಕುಡ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.
 err_invalid_phone	ದೇಶೊದ ಕೋಡ್‌ದೊಟ್ಟುಗು ಮಾತ ಫೋನ್ ನಂಬರ್ ಬಳಸಲೆ (ಉದಾ. +91…).
 err_bad_code	ಆ SMS ಕೋಡ್ ತಪ್ಪು ಅತ್ತಂಡ ಅವಧಿ ಮುಗಿಂಡ್.
+acct_auth_timeout	ಸೈನ್-ಇನ್ ಸೇವೆಲೆನ ಸಂಪರ್ಕ ತಿಕ್ಕಿಜಿ. ಇರೆನ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕೊನು ಒರ ತೂಲೆ, ಬುಕ್ಕ ಪುಟೊನು ಪೊಸ ಮಲ್ಪುಲೆ.
 err_generic	ದಾದೋ ತಪ್ಪಾಂಡ್.
 acct_no_email	(ಇಮೇಲ್ ಇಜ್ಜಿ)
 acct_email_verified	ಇಮೇಲ್ ಪರಿಶೀಲನೆ ಆಂಡ್

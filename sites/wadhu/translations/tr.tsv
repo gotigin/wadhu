@@ -9,6 +9,7 @@ cancellation	İptal
 data_deletion	Veri silme
 support	Destek
 account	Hesap
+login	Giriş
 email	E-posta
 window_title	Wadhu — Araçlar · uygulamalar · daha
 tagline	Araçlar · uygulamalar · daha
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect’i aç
 names	ADLAR
 about_title	Biz kimiz
 trademark	TİCARİ MARKA
-find_it	Memon dilinde «onu bul» · söylenişi go-tee-geen
+find_it	Memon dilinde «onu bul» · söylenişi go⁠-⁠tee⁠-⁠geen
 slogan	Teknolojinin keşifle buluştuğu yer
 company	ŞİRKET
 director_line	Yönetici · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Çıkış yap
 acct_home_aria	Wadhu ana sayfası
 acct_nav_aria	Birincil
 company_privacy	Şirket gizliliği
+lang_search_placeholder	{n} dilde arayın…
+lang_search_label	Dil arayın
+lang_no_match	Eşleşme yok
 err_invalid_email	Geçerli bir e-posta adresi girin.
 err_weak_password	En az 6 karakterli bir parola kullanın.
 err_wrong_password	Parola yanlış.
@@ -75,6 +79,7 @@ err_not_allowed	Bu giriş yöntemi henüz etkin değil.
 err_too_many	Çok fazla deneme. Daha sonra yeniden deneyin.
 err_invalid_phone	Ülke koduyla birlikte tam telefon numarası kullanın (ör. +91…).
 err_bad_code	Bu SMS kodu yanlış ya da süresi dolmuş.
+acct_auth_timeout	Giriş hizmetlerine ulaşılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.
 err_generic	Bir şeyler ters gitti.
 acct_no_email	(e-posta yok)
 acct_email_verified	E-posta doğrulandı

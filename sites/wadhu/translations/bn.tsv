@@ -9,6 +9,7 @@ cancellation	বাতিলের নীতি
 data_deletion	ডেটা মুছে ফেলা
 support	সহায়তা
 account	অ্যাকাউন্ট
+login	লগ ইন
 email	ইমেইল
 window_title	Wadhu — সরঞ্জাম · অ্যাপ · আরও
 tagline	সরঞ্জাম · অ্যাপ · আরও
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect খুলুন
 names	নাম
 about_title	আমরা কারা
 trademark	ট্রেডমার্ক
-find_it	Memon-এ «এটি খুঁজুন» · উচ্চারণ go-tee-geen
+find_it	Memon-এ «এটি খুঁজুন» · উচ্চারণ go⁠-⁠tee⁠-⁠geen
 slogan	যেখানে প্রযুক্তি আবিষ্কারের সঙ্গে মেলে
 company	কোম্পানি
 director_line	পরিচালক · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	সাইন আউট
 acct_home_aria	Wadhu হোম
 acct_nav_aria	প্রধান
 company_privacy	কোম্পানির গোপনীয়তা
+lang_search_placeholder	{n}টি ভাষায় খুঁজুন…
+lang_search_label	ভাষা খুঁজুন
+lang_no_match	কিছু মেলেনি
 err_invalid_email	সঠিক ইমেইল ঠিকানা দিন।
 err_weak_password	কমপক্ষে 6 অক্ষরের পাসওয়ার্ড দিন।
 err_wrong_password	পাসওয়ার্ড ভুল।
@@ -75,6 +79,7 @@ err_not_allowed	সাইন-ইনের এই উপায় এখনো �
 err_too_many	অনেকবার চেষ্টা হয়েছে। পরে আবার চেষ্টা করুন।
 err_invalid_phone	দেশের কোডসহ পুরো ফোন নম্বর দিন (যেমন +91…)।
 err_bad_code	এই SMS কোড ভুল বা মেয়াদ শেষ।
+acct_auth_timeout	সাইন-ইনের পরিষেবার সঙ্গে যোগাযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।
 err_generic	কিছু একটা ভুল হয়েছে।
 acct_no_email	(ইমেইল নেই)
 acct_email_verified	ইমেইল যাচাই হয়েছে

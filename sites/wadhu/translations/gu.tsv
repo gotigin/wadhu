@@ -9,6 +9,7 @@ cancellation	રદ કરવાની નીતિ
 data_deletion	ડેટા કાઢી નાખવો
 support	સહાય
 account	ખાતું
+login	લૉગ ઇન
 email	ઈમેલ
 window_title	Wadhu — સાધનો · ઍપ · વધુ
 tagline	સાધનો · ઍપ · વધુ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ખોલો
 names	નામ
 about_title	અમે કોણ
 trademark	ટ્રેડમાર્ક
-find_it	Memon માં «તે શોધો» · ઉચ્ચાર go-tee-geen
+find_it	Memon માં «તે શોધો» · ઉચ્ચાર go⁠-⁠tee⁠-⁠geen
 slogan	જ્યાં ટેક્નોલોજી શોધને મળે છે
 company	કંપની
 director_line	ડિરેક્ટર · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	સાઇન આઉટ
 acct_home_aria	Wadhu હોમ
 acct_nav_aria	મુખ્ય
 company_privacy	કંપનીની ગોપનીયતા
+lang_search_placeholder	{n} ભાષાઓમાં શોધો…
+lang_search_label	ભાષાઓ શોધો
+lang_no_match	કંઈ મળતું નથી
 err_invalid_email	માન્ય ઈમેલ સરનામું લખો.
 err_weak_password	ઓછામાં ઓછા 6 અક્ષરનો પાસવર્ડ વાપરો.
 err_wrong_password	ખોટો પાસવર્ડ.
@@ -75,6 +79,7 @@ err_not_allowed	આ સાઇન-ઇન રીત હજી ચાલુ નથ�
 err_too_many	બહુ વધારે પ્રયત્નો. પછીથી ફરી પ્રયત્ન કરો.
 err_invalid_phone	દેશ કોડ સાથે આખો ફોન નંબર લખો (જેમ કે +91…).
 err_bad_code	એ SMS કોડ ખોટો છે અથવા તેની મુદત પૂરી થઈ છે.
+acct_auth_timeout	સાઇન-ઇન સેવાઓનો સંપર્ક થઈ શક્યો નહીં. તમારું ઇન્ટરનેટ તપાસો અને પેજ રિફ્રેશ કરો.
 err_generic	કંઈક ખોટું થયું.
 acct_no_email	(ઈમેલ નથી)
 acct_email_verified	ઈમેલની ચકાસણી થઈ

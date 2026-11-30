@@ -9,6 +9,7 @@ cancellation	Zrušení
 data_deletion	Výmaz dat
 support	Podpora
 account	Můj účet
+login	Přihlášení
 email	E-mail
 window_title	Wadhu — Nástroje · aplikace · víc
 tagline	Nástroje · aplikace · víc
@@ -32,7 +33,7 @@ open_connect	Otevřít Wadhu Connect
 names	NÁZVY
 about_title	Kdo jsme
 trademark	OCHRANNÁ ZNÁMKA
-find_it	Memon pro „najdi to“ · vyslovuje se go-tee-geen
+find_it	Memon pro „najdi to“ · vyslovuje se go⁠-⁠tee⁠-⁠geen
 slogan	Tam, kde se technologie setkává s objevem
 company	SPOLEČNOST
 director_line	Jednatel · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Odhlásit se
 acct_home_aria	Domů Wadhu
 acct_nav_aria	Hlavní
 company_privacy	Soukromí společnosti
+lang_search_placeholder	Hledejte mezi {n} jazyky…
+lang_search_label	Hledání jazyků
+lang_no_match	Neodpovídá žádný jazyk
 err_invalid_email	Zadejte platnou e-mailovou adresu.
 err_weak_password	Použijte heslo s alespoň 6 znaky.
 err_wrong_password	Nesprávné heslo.
@@ -75,6 +79,7 @@ err_not_allowed	Tento způsob přihlášení zatím není zapnutý.
 err_too_many	Příliš mnoho pokusů. Zkuste to později.
 err_invalid_phone	Použijte celé telefonní číslo s předvolbou země (např. +91…).
 err_bad_code	Tento kód z SMS je nesprávný nebo vypršel.
+acct_auth_timeout	Nepodařilo se spojit se službami přihlášení. Zkontrolujte připojení k internetu a obnovte stránku.
 err_generic	Něco se pokazilo.
 acct_no_email	(žádný e-mail)
 acct_email_verified	E-mail ověřen

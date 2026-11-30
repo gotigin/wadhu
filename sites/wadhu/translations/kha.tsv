@@ -9,6 +9,7 @@ cancellation	Ka jingpynsangeh
 data_deletion	Pynjot data
 support	Jingiarap
 account	Ka account
+login	Rung
 email	Ka email
 window_title	Wadhu — Ki tiar · Ki app · Shuh shuh
 tagline	Ki tiar · Ki app · Shuh shuh
@@ -32,7 +33,7 @@ open_connect	Plie Wadhu Connect
 names	KI KYRTENG
 about_title	Uei ngi
 trademark	KA MAR
-find_it	Memon na ka bynta «iap shem» · la kren go-tee-geen
+find_it	Memon na ka bynta «iap shem» · la kren go⁠-⁠tee⁠-⁠geen
 slogan	Haba ka teknologi i iakynduh bad ka jingshem
 company	KA KOMPANI
 director_line	U director · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Mih
 acct_home_aria	Ka iing Wadhu
 acct_nav_aria	Ka ba kongsan
 company_privacy	Ka privacy ka kompani
+lang_search_placeholder	Wad ha {n} ki ktien…
+lang_search_label	Wad ia ki ktien
+lang_no_match	Ym don ba iadei
 err_invalid_email	Thoh ia ka address email ba dei.
 err_weak_password	Pyndonkam ia ka ktien rieh ba don 6 ki dak lane kham bun.
 err_wrong_password	Ka ktien rieh ka bakla.
@@ -75,6 +79,7 @@ err_not_allowed	Kata ka lad ban rung kam pat sdang.
 err_too_many	Bun palat ki jingpyrshang. Pyrshang biang hadien.
 err_invalid_phone	Pyndonkam ia u nombar phone baroh bad u code ri (kum +91…).
 err_bad_code	Uta u code SMS u bakla lane u la kut ka por.
+acct_auth_timeout	Ym lah ban kynduh ia ki jingshakri jingrung. Khmih ia ka internet jong phi bad pynthymmai ia kane ka sla.
 err_generic	Don ei ei kaba la bakla.
 acct_no_email	(ym don email)
 acct_email_verified	La pynshisha ia ka email

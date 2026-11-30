@@ -47,6 +47,19 @@ present() {
     -V canonical="$canonical" \
     -V preview_v="$PREVIEW_V" \
     -o "$out_dir/index.html"
+  # Company registration numbers and phone numbers stay on one line
+  # (css/legal.css .legal-id): a phone broke CIN / GSTIN mid-number in the
+  # tables and "UDYAM-" / "GJ-…" at its hyphens. Udyam, CIN (L/U + 20),
+  # GSTIN (15), PAN (10; \b keeps it from matching inside a GSTIN), and
+  # "+91 99677 17702"-style numbers in text (never inside an attribute: those
+  # carry no spaces).
+  sed -E -i \
+    -e 's#\b(UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{7})\b#<span class="legal-id">\1</span>#g' \
+    -e 's#\b([LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6})\b#<span class="legal-id">\1</span>#g' \
+    -e 's#\b([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])\b#<span class="legal-id">\1</span>#g' \
+    -e 's#\b([A-Z]{5}[0-9]{4}[A-Z])\b#<span class="legal-id">\1</span>#g' \
+    -e 's#(^|[> ])(\+[0-9]{1,3}( [0-9]{2,5}){2,4})\b#\1<span class="legal-id">\2</span>#g' \
+    "$out_dir/index.html"
   cp "$md" "$SITE/static/${slug}.md"
   if [[ -d "$SITE/public" ]]; then
     mkdir -p "$SITE/public/$slug"

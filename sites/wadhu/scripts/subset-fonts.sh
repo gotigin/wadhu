@@ -7,7 +7,9 @@
 #   - every character that appears in sites/wadhu/src/*.rs (all the site's copy,
 #     tables and symbols live there), and
 #   - plain Latin for anything typed or computed: Basic Latin everywhere, and
-#     in the Latin faces also Latin-1, Latin Extended-A, general punctuation,
+#     in the Latin faces also Latin-1, Latin Extended-A and -B, IPA (ə), spacing modifier
+#     letters, combining marks, Latin Extended Additional (Vietnamese ệ,
+#     Azerbaijani ə, Romanian ș, Uzbek ʻ live there), general punctuation,
 #     currency signs and the four arrows.
 # Shaping tables are kept for the glyphs that stay, so conjuncts and joined
 # forms still work. Names are replaced with placeholders (some of these
@@ -24,7 +26,7 @@ set -euo pipefail
 OUT="${1:?usage: subset-fonts.sh <staged public dir>}"
 SITE="$(cd "$(dirname "$0")/.." && pwd)"
 FONT_DIR="$OUT/makepad_widgets/resources"
-LATIN_MORE='U+00A0-00FF,U+0100-017F,U+2010-2027,U+2030-203A,U+20A0-20BF,U+2190-2193'
+LATIN_MORE='U+00A0-00FF,U+0100-036F,U+1E00-1EFF,U+2010-2027,U+2030-203A,U+20A0-20BF,U+2190-2193'
 
 if [[ ! -d "$FONT_DIR" ]]; then
   echo "error: no fonts at $FONT_DIR" >&2

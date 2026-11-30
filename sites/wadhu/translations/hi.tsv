@@ -9,6 +9,7 @@ cancellation	रद्दीकरण
 data_deletion	डेटा हटाना
 support	सहायता
 account	खाता
+login	लॉग इन
 email	ईमेल
 window_title	Wadhu — टूल · ऐप · और भी
 tagline	टूल · ऐप · और भी
@@ -64,6 +65,9 @@ acct_sign_out	साइन आउट
 acct_home_aria	Wadhu होम
 acct_nav_aria	मुख्य
 company_privacy	कंपनी की गोपनीयता
+lang_search_placeholder	{n} भाषाओं में खोजें…
+lang_search_label	भाषाएँ खोजें
+lang_no_match	कोई मेल नहीं मिला
 err_invalid_email	मान्य ईमेल पता लिखें।
 err_weak_password	कम से कम 6 अक्षरों का पासवर्ड रखें।
 err_wrong_password	गलत पासवर्ड।
@@ -75,6 +79,7 @@ err_not_allowed	यह साइन-इन तरीका अभी चाल�
 err_too_many	बहुत अधिक प्रयास। बाद में फिर कोशिश करें।
 err_invalid_phone	देश कोड के साथ पूरा फोन नंबर लिखें (जैसे +91…)।
 err_bad_code	वह SMS कोड गलत है या खत्म हो चुका है।
+acct_auth_timeout	साइन-इन सेवाओं से संपर्क नहीं हो सका। अपना इंटरनेट जाँचें और पेज ताज़ा करें।
 err_generic	कुछ गड़बड़ हो गई।
 acct_no_email	(ईमेल नहीं)
 acct_email_verified	ईमेल सत्यापित है

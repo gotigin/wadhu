@@ -9,6 +9,7 @@ cancellation	Cancel·lació
 data_deletion	Supressió de dades
 support	Assistència
 account	Compte
+login	Inicia la sessió
 email	Correu electrònic
 window_title	Wadhu — Eines · Aplicacions · Més
 tagline	Eines · Aplicacions · Més
@@ -32,7 +33,7 @@ open_connect	Obre Wadhu Connect
 names	NOMS
 about_title	Qui som
 trademark	MARCA REGISTRADA
-find_it	Memon per a «troba-ho» · es pronuncia go-tee-geen
+find_it	Memon per a «troba-ho» · es pronuncia go⁠-⁠tee⁠-⁠geen
 slogan	On la tecnologia es troba amb el descobriment
 company	EMPRESA
 director_line	Director · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Tanca la sessió
 acct_home_aria	Inici de Wadhu
 acct_nav_aria	Principal
 company_privacy	Privadesa de l'empresa
+lang_search_placeholder	Cerca entre {n} llengües…
+lang_search_label	Cerca llengües
+lang_no_match	Cap coincidència
 err_invalid_email	Introdueix una adreça electrònica vàlida.
 err_weak_password	Fes servir una contrasenya d’almenys 6 caràcters.
 err_wrong_password	Contrasenya incorrecta.
@@ -75,6 +79,7 @@ err_not_allowed	Aquest mètode d’inici de sessió encara no està activat.
 err_too_many	Massa intents. Torna-ho a provar més tard.
 err_invalid_phone	Fes servir el número de telèfon complet amb el prefix del país (p. ex. +91…).
 err_bad_code	Aquest codi SMS és incorrecte o ha caducat.
+acct_auth_timeout	No s’ha pogut connectar amb els serveis d’inici de sessió. Comprova la connexió a internet i actualitza la pàgina.
 err_generic	Alguna cosa ha anat malament.
 acct_no_email	(sense correu)
 acct_email_verified	Correu verificat

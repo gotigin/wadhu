@@ -9,6 +9,7 @@ cancellation	Cancelación
 data_deletion	Eliminación de datos
 support	Asistencia
 account	Conta
+login	Iniciar sesión
 email	Correo electrónico
 window_title	Wadhu — Ferramentas · Aplicacións · Máis
 tagline	Ferramentas · Aplicacións · Máis
@@ -32,7 +33,7 @@ open_connect	Abre Wadhu Connect
 names	NOMES
 about_title	Quen somos
 trademark	MARCA
-find_it	Memon para «atópao» · pronúnciase go-tee-geen
+find_it	Memon para «atópao» · pronúnciase go⁠-⁠tee⁠-⁠geen
 slogan	Onde a tecnoloxía se atopa co descubrimento
 company	EMPRESA
 director_line	Director · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Pechar sesión
 acct_home_aria	Inicio de Wadhu
 acct_nav_aria	Principal
 company_privacy	Privacidade da empresa
+lang_search_placeholder	Busca entre {n} linguas…
+lang_search_label	Buscar linguas
+lang_no_match	Ningunha coincidencia
 err_invalid_email	Introduce un enderezo de correo válido.
 err_weak_password	Usa un contrasinal de polo menos 6 caracteres.
 err_wrong_password	Contrasinal incorrecto.
@@ -75,6 +79,7 @@ err_not_allowed	Este método de inicio de sesión aínda non está activado.
 err_too_many	Demasiados intentos. Téntao de novo máis tarde.
 err_invalid_phone	Usa o número de teléfono completo co prefixo do país (p. ex. +91…).
 err_bad_code	Ese código SMS é incorrecto ou caducou.
+acct_auth_timeout	Non se puido conectar cos servizos de inicio de sesión. Comproba a túa conexión a internet e actualiza a páxina.
 err_generic	Algo saíu mal.
 acct_no_email	(sen correo)
 acct_email_verified	Correo verificado

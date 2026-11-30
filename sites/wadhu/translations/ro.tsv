@@ -9,6 +9,7 @@ cancellation	Anulare
 data_deletion	Ștergerea datelor
 support	Asistență
 account	Cont
+login	Autentificare
 email	E-mail
 window_title	Wadhu — Unelte · aplicații · mai mult
 tagline	Unelte · aplicații · mai mult
@@ -32,7 +33,7 @@ open_connect	Deschide Wadhu Connect
 names	NUME
 about_title	Cine suntem
 trademark	MARCĂ ÎNREGISTRATĂ
-find_it	Memon pentru „găsește-l” · se pronunță go-tee-geen
+find_it	Memon pentru „găsește-l” · se pronunță go⁠-⁠tee⁠-⁠geen
 slogan	Acolo unde tehnologia întâlnește descoperirea
 company	SOCIETATE
 director_line	Director · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Deconectare
 acct_home_aria	Pagina de start Wadhu
 acct_nav_aria	Principal
 company_privacy	Confidențialitatea societății
+lang_search_placeholder	Caută printre {n} limbi…
+lang_search_label	Căutare limbi
+lang_no_match	Nicio limbă nu se potrivește
 err_invalid_email	Introdu o adresă de e-mail validă.
 err_weak_password	Folosește o parolă de cel puțin 6 caractere.
 err_wrong_password	Parolă greșită.
@@ -75,6 +79,7 @@ err_not_allowed	Această metodă de autentificare nu este încă activată.
 err_too_many	Prea multe încercări. Încearcă din nou mai târziu.
 err_invalid_phone	Folosește numărul de telefon complet, cu prefixul țării (de ex. +91…).
 err_bad_code	Codul SMS e greșit sau a expirat.
+acct_auth_timeout	Nu s-au putut accesa serviciile de autentificare. Verifică-ți conexiunea la internet și reîncarcă pagina.
 err_generic	Ceva n-a mers bine.
 acct_no_email	(fără e-mail)
 acct_email_verified	E-mail verificat

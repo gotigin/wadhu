@@ -1,6 +1,6 @@
---- a/platform/src/os/linux/android/android_jni.rs	2026-11-24 10:56:11.198609700 +0530
-+++ b/platform/src/os/linux/android/android_jni.rs	2026-11-24 10:56:11.198723029 +0530
-@@ -1453,6 +1453,11 @@
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -1448,6 +1448,12 @@
      ndk_utils::call_void_method!(env, get_activity(), "requestSurfaceSnapshotRefresh", "()V");
  }
  
@@ -9,11 +9,12 @@
 +    let env = attach_jni_env();
 +    ndk_utils::call_void_method!(env, get_activity(), "showShaderCompileScreen", "()V");
 +}
- 
++
  pub unsafe fn to_java_switch_activity(env: *mut jni_sys::JNIEnv) {
      ndk_utils::call_void_method!(env, get_activity(), "switchActivity", "()V");
---- a/platform/src/os/linux/android/android.rs	2026-11-24 10:56:11.198908868 +0530
-+++ b/platform/src/os/linux/android/android.rs	2026-11-24 10:56:11.199098086 +0530
+ }
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
 @@ -380,6 +380,15 @@
                              // this one (body size 0→real). Extra redraws avoid a
                              // stuck clear-color present on API 26.
@@ -30,7 +31,7 @@
                              self.redraw_all();
                          } else if self.os.post_layout_redraws_left > 0 {
                              self.os.post_layout_redraws_left -= 1;
-@@ -3786,3 +3795,29 @@
+@@ -3756,3 +3765,29 @@
          assert!(res != 0);
      }
  }

@@ -9,6 +9,7 @@ cancellation	Жокко чыгаруу
 data_deletion	Дайындарды өчүрүү
 support	Колдоо
 account	Аккаунт
+login	Кирүү
 email	Электрондук почта
 window_title	Wadhu — Куралдар · Колдонмолор · Көбүрөөк
 tagline	Куралдар · Колдонмолор · Көбүрөөк
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ачуу
 names	АТАЛЫШТАР
 about_title	Биз кимбиз
 trademark	СООДА БЕЛГИСИ
-find_it	Memon тилинде «аны тап» · айтылышы go-tee-geen
+find_it	Memon тилинде «аны тап» · айтылышы go⁠-⁠tee⁠-⁠geen
 slogan	Технология ачылыш менен жолуккан жер
 company	КОМПАНИЯ
 director_line	Директор · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Чыгуу
 acct_home_aria	Wadhu башкы бети
 acct_nav_aria	Негизги
 company_privacy	Компаниянын купуялыгы
+lang_search_placeholder	{n} тилден издөө…
+lang_search_label	Тилдерди издөө
+lang_no_match	Туура келген натыйжа жок
 err_invalid_email	Туура электрондук почта дарегин киргизиңиз.
 err_weak_password	Кеминде 6 белгиден турган сырсөз колдонуңуз.
 err_wrong_password	Сырсөз туура эмес.
@@ -75,6 +79,7 @@ err_not_allowed	Бул кирүү ыкмасы азырынча күйгүзүл
 err_too_many	Аракеттер өтө көп. Кийинчерээк кайталаңыз.
 err_invalid_phone	Өлкө коду менен толук телефон номерин колдонуңуз (мис. +91…).
 err_bad_code	Бул SMS коду туура эмес же мөөнөтү өткөн.
+acct_auth_timeout	Кирүү кызматтарына туташуу мүмкүн болбоду. Интернет байланышын текшерип, баракты жаңылаңыз.
 err_generic	Бир нерсе туура эмес болду.
 acct_no_email	(электрондук почта жок)
 acct_email_verified	Почта ырасталды

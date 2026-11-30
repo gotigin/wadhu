@@ -9,6 +9,7 @@ cancellation	Anilasyon
 data_deletion	Efase done
 support	Sipò
 account	Kont
+login	Konekte
 email	Imèl
 window_title	Wadhu — Zouti · Aplikasyon · Plis
 tagline	Zouti · Aplikasyon · Plis
@@ -32,7 +33,7 @@ open_connect	Louvri Wadhu Connect
 names	NON
 about_title	Kilès nou ye
 trademark	MAK KOMÈSYAL
-find_it	Memon pou «jwenn li» · pwononse go-tee-geen
+find_it	Memon pou «jwenn li» · pwononse go⁠-⁠tee⁠-⁠geen
 slogan	Kote teknoloji rankontre dekouvèt
 company	KONPAYI
 director_line	Direktè · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Dekonekte
 acct_home_aria	Akèy Wadhu
 acct_nav_aria	Prensipal
 company_privacy	Vi prive konpayi an
+lang_search_placeholder	Chèche nan {n} lang…
+lang_search_label	Chèche lang
+lang_no_match	Pa gen anyen ki koresponn
 err_invalid_email	Antre yon adrès imèl ki valab.
 err_weak_password	Sèvi ak yon modpas ki gen omwen 6 karaktè.
 err_wrong_password	Modpas la pa bon.
@@ -75,6 +79,7 @@ err_not_allowed	Fason koneksyon sa a poko aktive.
 err_too_many	Twòp esè. Eseye ankò pita.
 err_invalid_phone	Sèvi ak yon nimewo telefòn konplè ak kòd peyi a (pa egzanp +91…).
 err_bad_code	Kòd SMS sa a pa bon oswa li ekspire.
+acct_auth_timeout	Nou pa t ka jwenn sèvis koneksyon yo. Verifye koneksyon entènèt ou epi rafrechi paj la.
 err_generic	Gen yon bagay ki mal pase.
 acct_no_email	(pa gen imèl)
 acct_email_verified	Imèl verifye

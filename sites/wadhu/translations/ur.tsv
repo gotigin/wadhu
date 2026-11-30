@@ -9,6 +9,7 @@ cancellation	منسوخی
 data_deletion	ڈیٹا حذف
 support	معاونت
 account	کھاتہ
+login	لاگ ان
 email	ای میل
 window_title	Wadhu — ٹولز · ایپس · مزید
 tagline	ٹولز · ایپس · مزید
@@ -64,6 +65,9 @@ acct_sign_out	سائن آؤٹ
 acct_home_aria	Wadhu گھر
 acct_nav_aria	مرکزی
 company_privacy	کمپنی کی رازداری
+lang_search_placeholder	{n} زبانوں میں تلاش کریں…
+lang_search_label	زبانیں تلاش کریں
+lang_no_match	کوئی زبان نہیں ملی
 err_invalid_email	درست ای میل پتہ لکھیں۔
 err_weak_password	کم از کم 6 حروف کا پاس ورڈ رکھیں۔
 err_wrong_password	غلط پاس ورڈ۔
@@ -75,6 +79,7 @@ err_not_allowed	سائن ان کا یہ طریقہ ابھی چالو نہیں۔
 err_too_many	کوششیں بہت زیادہ ہیں۔ بعد میں پھر کریں۔
 err_invalid_phone	ملک کے کوڈ کے ساتھ پورا فون نمبر لکھیں (مثلاً +91…)۔
 err_bad_code	وہ SMS کوڈ غلط ہے یا ختم ہو چکا۔
+acct_auth_timeout	سائن ان کی خدمات سے رابطہ نہیں ہو سکا۔ اپنا انٹرنیٹ جانچیں اور صفحہ تازہ کریں۔
 err_generic	کچھ غلط ہو گیا۔
 acct_no_email	(ای میل نہیں)
 acct_email_verified	ای میل تصدیق شدہ ہے

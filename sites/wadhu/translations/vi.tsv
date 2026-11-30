@@ -9,6 +9,7 @@ cancellation	Hủy
 data_deletion	Xóa dữ liệu
 support	Hỗ trợ
 account	Tài khoản
+login	Đăng nhập
 email	Địa chỉ email
 window_title	Wadhu — Công cụ · ứng dụng · thêm
 tagline	Công cụ · ứng dụng · thêm
@@ -32,7 +33,7 @@ open_connect	Mở Wadhu Connect
 names	TÊN
 about_title	Chúng tôi là ai
 trademark	NHÃN HIỆU
-find_it	Memon của «tìm ra nó» · đọc là go-tee-geen
+find_it	Memon của «tìm ra nó» · đọc là go⁠-⁠tee⁠-⁠geen
 slogan	Nơi công nghệ gặp sự khám phá
 company	CÔNG TY
 director_line	Giám đốc · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Đăng xuất
 acct_home_aria	Trang chủ Wadhu
 acct_nav_aria	Chính
 company_privacy	Quyền riêng tư của công ty
+lang_search_placeholder	Tìm trong {n} ngôn ngữ…
+lang_search_label	Tìm ngôn ngữ
+lang_no_match	Không có kết quả khớp
 err_invalid_email	Nhập địa chỉ email hợp lệ.
 err_weak_password	Dùng mật khẩu có ít nhất 6 ký tự.
 err_wrong_password	Sai mật khẩu.
@@ -75,6 +79,7 @@ err_not_allowed	Cách đăng nhập đó chưa được bật.
 err_too_many	Thử quá nhiều lần. Vui lòng thử lại sau.
 err_invalid_phone	Dùng số điện thoại đầy đủ kèm mã quốc gia (ví dụ +91…).
 err_bad_code	Mã SMS sai hoặc đã hết hạn.
+acct_auth_timeout	Không thể kết nối tới dịch vụ đăng nhập. Vui lòng kiểm tra kết nối mạng rồi tải lại trang.
 err_generic	Đã xảy ra lỗi.
 acct_no_email	(không có email)
 acct_email_verified	Email đã xác minh

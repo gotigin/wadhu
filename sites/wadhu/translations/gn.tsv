@@ -9,6 +9,7 @@ cancellation	Jeheja rei
 data_deletion	Mba'ekuaarã mbogue
 support	Ñepytyvõ
 account	Kuénta
+login	Eike
 email	Ñandutiveve
 window_title	Wadhu — Tembiporu · Tembipuru'i · Hetave
 tagline	Tembiporu · Tembipuru'i · Hetave
@@ -32,7 +33,7 @@ open_connect	Eipe'a Wadhu Connect
 names	TÉRA
 about_title	Mávapa ore
 trademark	TERAÑEMI
-find_it	Memon he'iséva «ejuhu» · oñe'ẽ go-tee-geen
+find_it	Memon he'iséva «ejuhu» · oñe'ẽ go⁠-⁠tee⁠-⁠geen
 slogan	Moõpa tembiporu ojuajú ojejuhúvare
 company	ATÝRA
 director_line	Motenondehára · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Esẽ
 acct_home_aria	Ñepyrũ Wadhu
 acct_nav_aria	Tenondegua
 company_privacy	Ñemigua atýra
+lang_search_placeholder	Eheka {n} ñe’ẽ apytépe…
+lang_search_label	Eheka ñe’ẽ
+lang_no_match	Ndaipóri ojojoguáva
 err_invalid_email	Emoinge ñandutiveve oikóva.
 err_weak_password	Eiporu ñe’ẽñemi orekóva 6 tai sa’ivéramo.
 err_wrong_password	Ñe’ẽñemi ndaha’éi hekopete.
@@ -75,6 +79,7 @@ err_not_allowed	Upe jeike rape noñemyendýi gueteri.
 err_too_many	Heta ñeha’ã. Eha’ã jey upéi.
 err_invalid_phone	Eiporu pumbyry papapy henyhẽva tetã papapy ndive (techapyrã +91…).
 err_bad_code	Upe SMS papapy ndaha’éi hekopete térã opáma.
+acct_auth_timeout	Ndaikatúi ojehupyty jeike mba’epytyvõ. Ehecha nde ñanduti ñembojoaju ha embopyahu ko kuatiarogue.
 err_generic	Oiko peteĩ mba’e vai.
 acct_no_email	(ndaipóri ñanduti veve)
 acct_email_verified	Ñandutiveve oñemoneĩma

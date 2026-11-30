@@ -9,6 +9,7 @@ cancellation	Sokewa
 data_deletion	Share bayanai
 support	Tallafi
 account	Asusu
+login	Shiga
 email	Imel
 window_title	Wadhu — Kayan aiki · manhajoji · ƙari
 tagline	Kayan aiki · manhajoji · ƙari
@@ -32,7 +33,7 @@ open_connect	Buɗe Wadhu Connect
 names	SUNAYE
 about_title	Mu wa ne
 trademark	ALAMAR KASUWANCI
-find_it	Memon na «nemo shi» · ana furta go-tee-geen
+find_it	Memon na «nemo shi» · ana furta go⁠-⁠tee⁠-⁠geen
 slogan	Inda fasaha ta haɗu da gano
 company	KAMFANI
 director_line	Darakta · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Fita
 acct_home_aria	Gidan Wadhu
 acct_nav_aria	Babba
 company_privacy	Sirrin kamfani
+lang_search_placeholder	Bincika harsuna {n}…
+lang_search_label	Bincika harsuna
+lang_no_match	Babu wanda ya dace
 err_invalid_email	Shigar da ingantaccen adireshin imel.
 err_weak_password	Yi amfani da kalmar sirri mai haruffa 6 aƙalla.
 err_wrong_password	Kalmar sirri ba daidai ba ce.
@@ -75,6 +79,7 @@ err_not_allowed	Ba a kunna wannan hanyar shiga ba tukuna.
 err_too_many	Ƙoƙari ya yi yawa. Sake gwadawa daga baya.
 err_invalid_phone	Yi amfani da cikakkiyar lambar waya tare da lambar ƙasa (misali +91…).
 err_bad_code	Lambar SMS ɗin ba daidai ba ce ko ta ƙare.
+acct_auth_timeout	Ba a iya kaiwa ga ayyukan shiga ba. Ku duba haɗin intanet ɗinku, sannan ku sabunta shafin.
 err_generic	An samu matsala.
 acct_no_email	(babu imel)
 acct_email_verified	An tabbatar da imel

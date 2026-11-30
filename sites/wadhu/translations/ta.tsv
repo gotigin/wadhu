@@ -9,6 +9,7 @@ cancellation	ரத்துக் கொள்கை
 data_deletion	தரவு நீக்கம்
 support	ஆதரவு
 account	கணக்கு
+login	உள்நுழை
 email	மின்னஞ்சல்
 window_title	Wadhu — கருவிகள் · செயலிகள் · மேலும்
 tagline	கருவிகள் · செயலிகள் · மேலும்
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect-ஐத் திற
 names	பெயர்கள்
 about_title	நாங்கள் யார்
 trademark	வர்த்தக முத்திரை
-find_it	Memon-இல் «அதைக் கண்டுபிடி» · உச்சரிப்பு go-tee-geen
+find_it	Memon-இல் «அதைக் கண்டுபிடி» · உச்சரிப்பு go⁠-⁠tee⁠-⁠geen
 slogan	தொழில்நுட்பம் கண்டுபிடிப்பைச் சந்திக்கும் இடம்
 company	நிறுவனம்
 director_line	இயக்குநர் · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	வெளியேறு
 acct_home_aria	Wadhu முகப்பு
 acct_nav_aria	முதன்மை
 company_privacy	நிறுவன தனியுரிமை
+lang_search_placeholder	{n} மொழிகளில் தேடுங்கள்…
+lang_search_label	மொழிகளைத் தேடுங்கள்
+lang_no_match	எதுவும் பொருந்தவில்லை
 err_invalid_email	சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.
 err_weak_password	குறைந்தது 6 எழுத்துகள் கொண்ட கடவுச்சொல்லைப் பயன்படுத்துங்கள்.
 err_wrong_password	தவறான கடவுச்சொல்.
@@ -75,6 +79,7 @@ err_not_allowed	இந்த உள்நுழைவு முறை இன்�
 err_too_many	அதிக முயற்சிகள். பிறகு மீண்டும் முயலுங்கள்.
 err_invalid_phone	நாட்டுக் குறியீட்டுடன் முழுத் தொலைபேசி எண்ணை உள்ளிடுங்கள் (எ.கா. +91…).
 err_bad_code	அந்த SMS குறியீடு தவறு அல்லது காலாவதியானது.
+acct_auth_timeout	உள்நுழைவுச் சேவைகளை அணுக முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து, பக்கத்தைப் புதுப்பியுங்கள்.
 err_generic	ஏதோ தவறு நடந்தது.
 acct_no_email	(மின்னஞ்சல் இல்லை)
 acct_email_verified	மின்னஞ்சல் சரிபார்க்கப்பட்டது

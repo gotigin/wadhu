@@ -9,6 +9,7 @@ cancellation	لغو
 data_deletion	حذف داده‌ها
 support	پشتیبانی
 account	حساب
+login	ورود
 email	ایمیل
 window_title	Wadhu — ابزارها · برنامه‌ها · بیشتر
 tagline	ابزارها · برنامه‌ها · بیشتر
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect را باز کنید
 names	نام‌ها
 about_title	ما که هستیم
 trademark	علامت تجاری
-find_it	Memon برای «پیدایش کن» · تلفظ go-tee-geen
+find_it	Memon برای «پیدایش کن» · تلفظ go⁠-⁠tee⁠-⁠geen
 slogan	جایی که فناوری به کشف می‌رسد
 company	شرکت
 director_line	مدیر · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	خروج
 acct_home_aria	خانهٔ Wadhu
 acct_nav_aria	اصلی
 company_privacy	حریم خصوصی شرکت
+lang_search_placeholder	جستجو در {n} زبان…
+lang_search_label	جستجوی زبان‌ها
+lang_no_match	هیچ زبانی پیدا نشد
 err_invalid_email	یک نشانی ایمیل معتبر وارد کنید.
 err_weak_password	گذرواژه‌ای با دست‌کم 6 نویسه به کار ببرید.
 err_wrong_password	گذرواژه نادرست است.
@@ -75,6 +79,7 @@ err_not_allowed	این روش ورود هنوز فعال نشده است.
 err_too_many	تلاش‌ها بیش از حد است. بعداً دوباره امتحان کنید.
 err_invalid_phone	شماره تلفن کامل با کد کشور به کار ببرید (مثلاً +91…).
 err_bad_code	این کد پیامکی نادرست یا منقضی است.
+acct_auth_timeout	دسترسی به خدمات ورود ممکن نشد. اتصال اینترنت خود را بررسی کنید و صفحه را بازخوانی کنید.
 err_generic	مشکلی پیش آمد.
 acct_no_email	(بدون ایمیل)
 acct_email_verified	ایمیل تأیید شد

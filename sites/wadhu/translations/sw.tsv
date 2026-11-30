@@ -9,6 +9,7 @@ cancellation	Ughairi
 data_deletion	Kufuta data
 support	Msaada
 account	Akaunti
+login	Ingia
 email	Barua pepe
 window_title	Wadhu — Zana · programu · zaidi
 tagline	Zana · programu · zaidi
@@ -32,7 +33,7 @@ open_connect	Fungua Wadhu Connect
 names	MAJINA
 about_title	Sisi ni nani
 trademark	ALAMA YA BIASHARA
-find_it	Memon ya «ipate» · inatamkwa go-tee-geen
+find_it	Memon ya «ipate» · inatamkwa go⁠-⁠tee⁠-⁠geen
 slogan	Pale teknolojia inapokutana na ugunduzi
 company	KAMPUNI
 director_line	Mkurugenzi · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Toka
 acct_home_aria	Mwanzo wa Wadhu
 acct_nav_aria	Kuu
 company_privacy	Faragha ya kampuni
+lang_search_placeholder	Tafuta kati ya lugha {n}…
+lang_search_label	Tafuta lugha
+lang_no_match	Hakuna kinacholingana
 err_invalid_email	Weka anwani sahihi ya barua pepe.
 err_weak_password	Tumia nenosiri lenye herufi angalau 6.
 err_wrong_password	Nenosiri si sahihi.
@@ -75,6 +79,7 @@ err_not_allowed	Njia hiyo ya kuingia bado haijawashwa.
 err_too_many	Majaribio mengi mno. Jaribu tena baadaye.
 err_invalid_phone	Tumia nambari kamili ya simu yenye msimbo wa nchi (mf. +91…).
 err_bad_code	Msimbo huo wa SMS si sahihi au umeisha muda.
+acct_auth_timeout	Imeshindwa kufikia huduma za kuingia. Angalia muunganisho wako wa intaneti kisha upakie upya ukurasa.
 err_generic	Hitilafu imetokea.
 acct_no_email	(hakuna barua pepe)
 acct_email_verified	Barua pepe imethibitishwa

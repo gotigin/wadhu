@@ -9,35 +9,36 @@ cancellation	रद्द करपाचें धोरण
 data_deletion	डेटा काडून उडोवप
 support	आदार
 account	खातें
+login	लॉगिन
 email	ईमेल
-window_title	Wadhu — अवजारां · अॅप · चड
-tagline	अवजारां · अॅप · चड
+window_title	Wadhu — अवजारां · ॲप · चड
+tagline	अवजारां · ॲप · चड
 hero_kicker	WADHU · GOTIGIN कडल्यान
 hero_title	Wadhu म्हळ्यार चड.
-hero_lede	परतून वापरपाचीं अवजारां, युटिल आनी अॅप — अवजारां · अॅप · चड.
+hero_lede	परतून वापरपाचीं अवजारां, युटिल आनी ॲप — अवजारां · ॲप · चड.
 the_brand	हो ब्रांड
-what_title	अवजारां, युटिल आनी अॅप.
+what_title	अवजारां, युटिल आनी ॲप.
 what_lede	एक फावट बरोवलां, म्हणून Gotigin चीं हेर उत्पाद आनी खंयचोय मनीस गरजेचो कुडको घेवं येता.
 what_body	लायब्ररी, ल्हान कार्यावळी आनी सेवा हांगा आसात. दर एक कुडको आपणूच उबो रावता.
 reuse	परतून वापर
 reuse_title	एक कुडको घेयात.
-reuse_body	Crate म्हळ्यार लायब्ररी. अॅप म्हळ्यार तुमच्या कार्यावळी लागीं चलपी कार्यावळ. साइट म्हळ्यार तुमी खुलपी पान. एका कुडक्याचें बदलप हेर कुडक्याक बदलपाक भाग पडना.
+reuse_body	Crate म्हळ्यार लायब्ररी. ॲप म्हळ्यार तुमच्या कार्यावळी लागीं चलपी कार्यावळ. साइट म्हळ्यार तुमी खुलपी पान. एका कुडक्याचें बदलप हेर कुडक्याक बदलपाक भाग पडना.
 products	उत्पादां
 products_title	Wadhu ब्रांडा खाला
 products_lede	ह्या ब्रांडा खाला भायर सरपी उत्पादां.
 sms_gateway_blurb	SIM गेटवे, पयलीं Android. LAN आनी Bluetooth सदांच फुकट उरतात.
 sms_relay_blurb	जोडिल्ल्या गेटवे मेरेन पर्यायी इंटरनेट वाट. थळाव्या धाडपाक ताची गरज ना.
-connect_blurb	WhatsApp Cloud API Tech Provider पूल. वेवसाय आपलो नंबर दवरतात; अॅप Embedded Signup उपरांत धाडटात आनी घेतात.
+connect_blurb	WhatsApp Cloud API Tech Provider पूल. वेवसाय आपलो नंबर दवरतात; ॲप Embedded Signup उपरांत धाडटात आनी घेतात.
 open_connect	Wadhu Connect उगडात
 names	नांवां
 about_title	आमी कोण
 trademark	ट्रेडमार्क
-find_it	Memon म्हळ्यार «सोदून काड» · उच्चार go-tee-geen
+find_it	Memon म्हळ्यार «सोदून काड» · उच्चार go⁠-⁠tee⁠-⁠geen
 slogan	जंय तंत्रज्ञान सोद मेळटा
 company	कंपनी
 director_line	संचालक · mearaj@gmail.com
 brand	ब्रांड
-more_line	Memon म्हळ्यार «चड» · अवजारां · अॅप · चड
+more_line	Memon म्हळ्यार «चड» · अवजारां · ॲप · चड
 products_line	SIM गेटवे, पर्यायी रिले आनी WhatsApp Cloud API पूल
 next	फुडें
 closing_title	Wadhu वांगडा घडयात.
@@ -64,6 +65,9 @@ acct_sign_out	साइन आउट
 acct_home_aria	Wadhu घर
 acct_nav_aria	मुख्य
 company_privacy	कंपनेचें खाजगीपण
+lang_search_placeholder	{n} भासो सोदात…
+lang_search_label	भासो सोदात
+lang_no_match	कांयच जुळना
 err_invalid_email	योग्य ईमेल पत्तो बरयात।
 err_weak_password	उणांत उणें 6 अक्षरांचो पासवर्ड वापरात।
 err_wrong_password	चुकीचो पासवर्ड।
@@ -75,6 +79,7 @@ err_not_allowed	ही साइन-इन पद्दत अजून सु�
 err_too_many	खूब यत्न जाले। उपरांत परत यत्न करात।
 err_invalid_phone	देशाच्या कोडा वांगडा पुराय फोन क्रमांक वापरात (देखीक +91…)।
 err_bad_code	तो SMS कोड चुकीचो वा ताची मुदत सोंपल्या।
+acct_auth_timeout	साइन-इन सेवांकडेन संपर्क जावंक ना। तुमची इंटरनेट जोडणी तपासात आनी पान ताजें करात।
 err_generic	कांय तरी चुकलें।
 acct_no_email	(ईमेल ना)
 acct_email_verified	ईमेल पडताळलो

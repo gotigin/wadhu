@@ -9,6 +9,7 @@ cancellation	Uppsägning
 data_deletion	Radering av data
 support	Support
 account	Konto
+login	Logga in
 email	E-post
 window_title	Wadhu — Verktyg · appar · mer
 tagline	Verktyg · appar · mer
@@ -32,7 +33,7 @@ open_connect	Öppna Wadhu Connect
 names	NAMN
 about_title	Vilka vi är
 trademark	VARUMÄRKE
-find_it	Memon för ”hitta det” · uttalas go-tee-geen
+find_it	Memon för ”hitta det” · uttalas go⁠-⁠tee⁠-⁠geen
 slogan	Där tekniken möter upptäckten
 company	FÖRETAG
 director_line	Direktör · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Logga ut
 acct_home_aria	Wadhus startsida
 acct_nav_aria	Primär
 company_privacy	Företagets integritet
+lang_search_placeholder	Sök bland {n} språk…
+lang_search_label	Sök språk
+lang_no_match	Inget språk matchar
 err_invalid_email	Ange en giltig e-postadress.
 err_weak_password	Använd ett lösenord med minst 6 tecken.
 err_wrong_password	Fel lösenord.
@@ -75,6 +79,7 @@ err_not_allowed	Den inloggningsmetoden är inte aktiverad än.
 err_too_many	För många försök. Försök igen senare.
 err_invalid_phone	Använd ett fullständigt telefonnummer med landsnummer (t.ex. +91…).
 err_bad_code	SMS-koden är fel eller har gått ut.
+acct_auth_timeout	Det gick inte att nå inloggningstjänsterna. Kontrollera din anslutning och uppdatera sidan.
 err_generic	Något gick fel.
 acct_no_email	(ingen e-post)
 acct_email_verified	E-post verifierad

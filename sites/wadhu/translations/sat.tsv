@@ -9,6 +9,7 @@ cancellation	ᱵᱚᱱᱫᱚ ᱟᱹᱭᱤᱱ
 data_deletion	ᱰᱟᱴᱟ ᱢᱮᱴᱟᱣ
 support	ᱥᱚᱦᱚᱫ
 account	ᱮᱠᱟᱣᱩᱱᱴ
+login	ᱞᱚᱜᱤᱱ
 email	ᱤᱢᱮᱞ
 window_title	Wadhu — ᱴᱩᱞ · ᱮᱯ · ᱵᱟᱹᱲᱛᱤ
 tagline	ᱴᱩᱞ · ᱮᱯ · ᱵᱟᱹᱲᱛᱤ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ᱡᱷᱤᱡ ᱢᱮ
 names	ᱧᱩᱛᱩᱢ ᱠᱚ
 about_title	ᱟᱞᱮ ᱚᱠᱚᱭ
 trademark	ᱵᱮᱯᱟᱨ ᱪᱤᱱᱦᱟᱹ
-find_it	Memon ᱢᱮᱱᱮᱛ «ᱧᱟᱢ ᱢᱮ» · ᱢᱮᱱ ᱦᱚᱪᱚ go-tee-geen
+find_it	Memon ᱢᱮᱱᱮᱛ «ᱧᱟᱢ ᱢᱮ» · ᱢᱮᱱ ᱦᱚᱪᱚ go⁠-⁠tee⁠-⁠geen
 slogan	ᱡᱟᱦᱟᱸᱨᱮ ᱴᱮᱠᱱᱚᱞᱚᱡᱤ ᱧᱟᱢ ᱥᱟᱶ ᱧᱟᱯᱟᱢᱚᱜᱼᱟ
 company	ᱠᱚᱢᱯᱟᱱᱤ
 director_line	ᱰᱤᱨᱮᱠᱴᱚᱨ · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ᱥᱟᱭᱤᱱ ᱟᱣᱴ
 acct_home_aria	Wadhu ᱚᱲᱟᱜ
 acct_nav_aria	ᱢᱩᱬ
 company_privacy	ᱠᱚᱢᱯᱟᱱᱤ ᱯᱨᱟᱭᱵᱷᱮᱥᱤ
+lang_search_placeholder	{n} ᱯᱟᱹᱨᱥᱤ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ…
+lang_search_label	ᱯᱟᱹᱨᱥᱤ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ
+lang_no_match	ᱡᱟᱦᱟᱱ ᱵᱟᱝ ᱢᱤᱞᱟᱹᱣᱮᱱᱟ
 err_invalid_email	ᱴᱷᱤᱠ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟᱹ ᱚᱞ ᱢᱮ᱾
 err_weak_password	ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 6 ᱟᱠᱷᱚᱨ ᱨᱮᱭᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾
 err_wrong_password	ᱵᱷᱩᱞ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ᱾
@@ -75,6 +79,7 @@ err_not_allowed	ᱱᱚᱣᱟ ᱥᱟᱭᱤᱱ ᱤᱱ ᱦᱚᱨ ᱱᱤᱛᱚᱜ �
 err_too_many	ᱟᱹᱰᱤ ᱵᱟᱹᱲᱛᱤ ᱠᱩᱨᱩᱢᱩᱴᱩ᱾ ᱛᱟᱭᱚᱢ ᱛᱮ ᱫᱚᱦᱲᱟ ᱠᱩᱨᱩᱢᱩᱴᱩ ᱢᱮ᱾
 err_invalid_phone	ᱫᱤᱥᱚᱢ ᱠᱳᱰ ᱥᱟᱶ ᱯᱩᱨᱟᱹ ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ ᱵᱮᱵᱷᱟᱨ ᱢᱮ (ᱡᱮᱞᱮᱠᱟ +91…)᱾
 err_bad_code	ᱚᱱᱟ SMS ᱠᱳᱰ ᱵᱷᱩᱞ ᱥᱮ ᱚᱠᱛᱚ ᱪᱟᱵᱟ ᱮᱱᱟ᱾
+acct_auth_timeout	ᱥᱟᱭᱤᱱ ᱤᱱ ᱥᱮᱣᱟ ᱠᱚ ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱱᱟ᱾ ᱟᱢᱟᱜ ᱤᱱᱴᱟᱨᱱᱮᱴ ᱡᱚᱲᱟᱣ ᱧᱮᱞ ᱠᱟᱛᱮ ᱥᱟᱦᱴᱟ ᱫᱚᱦᱲᱟ ᱡᱷᱤᱡᱽ ᱢᱮ᱾
 err_generic	ᱪᱮᱫ ᱦᱚᱸ ᱵᱷᱩᱞ ᱦᱩᱭᱮᱱᱟ᱾
 acct_no_email	(ᱤᱢᱮᱞ ᱵᱟᱹᱱᱩᱜᱼᱟ)
 acct_email_verified	ᱤᱢᱮᱞ ᱥᱟᱹᱵᱤᱛ ᱮᱱᱟ

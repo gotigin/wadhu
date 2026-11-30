@@ -349,8 +349,13 @@ script_mod! {
                                                 text_style: theme.font_bold{font_size: 14.}
                                             }
                                         }
+                                        // App::fit_top_bar fixes its width to the
+                                        // room left of Menu when it is wider: a long
+                                        // translation wraps instead of pushing Menu off.
                                         brand_tag := Label{
                                             width: Fit
+                                            max_lines: 2
+                                            text_overflow: Ellipsis
                                             text: "Tools · Apps · More"
                                             draw_text +: {
                                                 color: Muted
@@ -470,7 +475,7 @@ script_mod! {
                                         spacing: 4.
                                         Eyebrow{ body: "TRADEMARK" }
                                         CardTitle{ body: "Gotigin" }
-                                        Body{ body: "Memon for “find it” · pronounced go-tee-geen" }
+                                        Body{ body: "Memon for “find it” · pronounced go⁠-⁠tee⁠-⁠geen" }
                                         Body{ body: "Where Technology Meets Discovery" }
                                     }
                                     View{
@@ -495,7 +500,10 @@ script_mod! {
                                         flow: Down
                                         spacing: 4.
                                         Eyebrow{ body: "PRODUCTS" }
-                                        PieceRow{
+                                        // App::apply_lang puts it on the right in a
+                                        // right-to-left language (Fit pieces: only
+                                        // the row's own align can move them).
+                                        product_names := PieceRow{
                                             CardTitlePiece{ body: "SMS Gateway ·" }
                                             CardTitlePiece{ body: "SMS Relay ·" }
                                             CardTitlePiece{ body: "Wadhu Connect" }

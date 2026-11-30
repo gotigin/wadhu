@@ -9,6 +9,7 @@ cancellation	取消政策
 data_deletion	数据删除
 support	支持
 account	账户
+login	登录
 email	电子邮箱
 window_title	Wadhu — 工具 · 应用 · 更多
 tagline	工具 · 应用 · 更多
@@ -32,7 +33,7 @@ open_connect	打开 Wadhu Connect
 names	名称
 about_title	我们是谁
 trademark	商标
-find_it	Memon 语意为「找到它」· 读作 go-tee-geen
+find_it	Memon 语意为「找到它」· 读作 go⁠-⁠tee⁠-⁠geen
 slogan	技术与发现相遇之处
 company	公司
 director_line	董事 · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	退出登录
 acct_home_aria	Wadhu 首页
 acct_nav_aria	主导航
 company_privacy	公司隐私
+lang_search_placeholder	搜索 {n} 种语言…
+lang_search_label	搜索语言
+lang_no_match	没有匹配结果
 err_invalid_email	请输入有效的邮箱地址。
 err_weak_password	密码至少需要 6 个字符。
 err_wrong_password	密码错误。
@@ -75,6 +79,7 @@ err_not_allowed	该登录方式尚未启用。
 err_too_many	尝试次数过多，请稍后再试。
 err_invalid_phone	请输入带国家代码的完整电话号码（例如 +91…）。
 err_bad_code	该短信验证码错误或已过期。
+acct_auth_timeout	无法连接登录服务。请检查网络连接并刷新页面。
 err_generic	出了点问题。
 acct_no_email	（无邮箱）
 acct_email_verified	邮箱已验证

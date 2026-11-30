@@ -43,27 +43,33 @@
         ]
       },
       {
+        "source": "/{makepad_widgets,makepad_wasm_bridge,wadhu_site}/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        ]
+      },
+      {
         "source": "**/*.html",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
         ]
       },
       {
-        "source": "/privacy/**",
+        "source": "/",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/{privacy,terms,cancellation,data-deletion,support,about,account}",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
         ]
       },
       {
-        "source": "/{terms,cancellation,data-deletion,support,about,account}/**",
+        "source": "/{js,css,i18n}/**",
         "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
-        ]
-      },
-      {
-        "source": "/css/**",
-        "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
         ]
       },
       {

@@ -9,6 +9,7 @@ cancellation	キャンセル
 data_deletion	データの削除
 support	サポート
 account	アカウント
+login	ログイン
 email	メール
 window_title	Wadhu — 道具 · アプリ · もっと
 tagline	道具 · アプリ · もっと
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect を開く
 names	名称
 about_title	私たちについて
 trademark	商標
-find_it	Memon で「それを見つける」· 読みは go-tee-geen
+find_it	Memon で「それを見つける」· 読みは go⁠-⁠tee⁠-⁠geen
 slogan	技術が発見と出会う場所
 company	会社
 director_line	取締役 · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ログアウト
 acct_home_aria	Wadhu のホーム
 acct_nav_aria	メイン
 company_privacy	会社のプライバシー
+lang_search_placeholder	{n} 言語を検索…
+lang_search_label	言語を検索
+lang_no_match	該当なし
 err_invalid_email	有効なメールアドレスを入力してください。
 err_weak_password	6 文字以上のパスワードを使ってください。
 err_wrong_password	パスワードが違います。
@@ -75,6 +79,7 @@ err_not_allowed	そのログイン方法はまだ有効になっていません�
 err_too_many	試行回数が多すぎます。しばらくしてからもう一度お試しください。
 err_invalid_phone	国番号付きの電話番号を入力してください（例：+91…）。
 err_bad_code	その SMS コードは間違っているか、有効期限が切れています。
+acct_auth_timeout	ログインサービスに接続できませんでした。インターネット接続を確認して、ページを再読み込みしてください。
 err_generic	問題が発生しました。
 acct_no_email	（メールなし）
 acct_email_verified	メール確認済み

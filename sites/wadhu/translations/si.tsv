@@ -9,6 +9,7 @@ cancellation	අවලංගු කිරීම
 data_deletion	දත්ත මකා දැමීම
 support	සහාය
 account	ගිණුම
+login	පිවිසෙන්න
 email	ඊමේල්
 window_title	Wadhu — මෙවලම් · යෙදුම් · වැඩි
 tagline	මෙවලම් · යෙදුම් · වැඩි
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect විවෘත කරන්න
 names	නම්
 about_title	අපි කවුද
 trademark	වෙළඳ ලකුණ
-find_it	Memon යනු «සොයා ගන්න» · උච්චාරණය go-tee-geen
+find_it	Memon යනු «සොයා ගන්න» · උච්චාරණය go⁠-⁠tee⁠-⁠geen
 slogan	තාක්ෂණය සොයාගැනීම හමුවන තැන
 company	සමාගම
 director_line	අධ්‍යක්ෂ · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	නික්මෙන්න
 acct_home_aria	Wadhu මුල් පිටුව
 acct_nav_aria	ප්‍රධාන
 company_privacy	සමාගමේ පෞද්ගලිකත්වය
+lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…
+lang_search_label	භාෂා සොයන්න
+lang_no_match	ගැළපීමක් නැත
 err_invalid_email	වලංගු ඊමේල් ලිපිනයක් ඇතුළත් කරන්න.
 err_weak_password	අවම වශයෙන් අක්ෂර 6ක මුරපදයක් භාවිත කරන්න.
 err_wrong_password	වැරදි මුරපදය.
@@ -75,6 +79,7 @@ err_not_allowed	එම පිවිසුම් ක්‍රමය තවම ස
 err_too_many	උත්සාහයන් ඉතා වැඩිය. පසුව නැවත උත්සාහ කරන්න.
 err_invalid_phone	රට කේතය සහිත සම්පූර්ණ දුරකථන අංකයක් භාවිත කරන්න (උදා. +91…).
 err_bad_code	එම SMS කේතය වැරදියි හෝ කල් ඉකුත් වී ඇත.
+acct_auth_timeout	පිවිසුම් සේවා වෙත ළඟා විය නොහැකි විය. ඔබේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර පිටුව නැවත පූරණය කරන්න.
 err_generic	යමක් වැරදී ඇත.
 acct_no_email	(ඊමේල් නැත)
 acct_email_verified	ඊමේල් තහවුරු කර ඇත

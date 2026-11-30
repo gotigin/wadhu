@@ -9,6 +9,7 @@ cancellation	Bekor qilish
 data_deletion	Ma'lumotlarni o'chirish
 support	Qo'llab-quvvatlash
 account	Hisob
+login	Kirish
 email	Elektron pochta
 window_title	Wadhu — Asboblar · Ilovalar · Ko'proq
 tagline	Asboblar · Ilovalar · Ko'proq
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ni ochish
 names	NOMLAR
 about_title	Biz kimmiz
 trademark	SAVDO BELGISI
-find_it	Memon tilida «uni top» · talaffuzi go-tee-geen
+find_it	Memon tilida «uni top» · talaffuzi go⁠-⁠tee⁠-⁠geen
 slogan	Texnologiya kashfiyot bilan uchrashadigan joy
 company	KOMPANIYA
 director_line	Direktor · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Chiqish
 acct_home_aria	Wadhu bosh sahifasi
 acct_nav_aria	Asosiy
 company_privacy	Kompaniya maxfiyligi
+lang_search_placeholder	{n} til orasidan qidirish…
+lang_search_label	Tillarni qidirish
+lang_no_match	Mos natija yoʻq
 err_invalid_email	Toʻgʻri elektron pochta manzilini kiriting.
 err_weak_password	Kamida 6 belgili parol ishlating.
 err_wrong_password	Parol notoʻgʻri.
@@ -75,6 +79,7 @@ err_not_allowed	Bu kirish usuli hali yoqilmagan.
 err_too_many	Urinishlar juda koʻp. Keyinroq qayta urinib koʻring.
 err_invalid_phone	Davlat kodi bilan toʻliq telefon raqamini ishlating (masalan, +91…).
 err_bad_code	Bu SMS kod notoʻgʻri yoki muddati oʻtgan.
+acct_auth_timeout	Kirish xizmatlariga ulanib boʻlmadi. Internet aloqasini tekshiring va sahifani yangilang.
 err_generic	Nimadir xato ketdi.
 acct_no_email	(elektron pochta yo'q)
 acct_email_verified	Pochta tasdiqlangan

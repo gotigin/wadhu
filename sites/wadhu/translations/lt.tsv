@@ -9,6 +9,7 @@ cancellation	Atšaukimas
 data_deletion	Duomenų ištrynimas
 support	Palaikymas
 account	Paskyra
+login	Prisijungti
 email	El. paštas
 window_title	Wadhu — Įrankiai · Programos · Daugiau
 tagline	Įrankiai · Programos · Daugiau
@@ -32,7 +33,7 @@ open_connect	Atidaryti Wadhu Connect
 names	PAVADINIMAI
 about_title	Kas mes
 trademark	PREKĖS ŽENKLAS
-find_it	Memonų kalba „rask tai“ · tariama go-tee-geen
+find_it	Memonų kalba „rask tai“ · tariama go⁠-⁠tee⁠-⁠geen
 slogan	Kur technologija susitinka su atradimu
 company	ĮMONĖ
 director_line	Direktorius · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Atsijungti
 acct_home_aria	Wadhu pradžia
 acct_nav_aria	Pagrindinis
 company_privacy	Įmonės privatumas
+lang_search_placeholder	Ieškokite tarp {n} kalbų…
+lang_search_label	Kalbų paieška
+lang_no_match	Neatitinka jokia kalba
 err_invalid_email	Įveskite galiojantį el. pašto adresą.
 err_weak_password	Naudokite bent 6 simbolių slaptažodį.
 err_wrong_password	Neteisingas slaptažodis.
@@ -75,6 +79,7 @@ err_not_allowed	Šis prisijungimo būdas dar neįjungtas.
 err_too_many	Per daug bandymų. Bandykite vėliau.
 err_invalid_phone	Naudokite visą telefono numerį su šalies kodu (pvz., +91…).
 err_bad_code	Šis SMS kodas neteisingas arba nebegalioja.
+acct_auth_timeout	Nepavyko susisiekti su prisijungimo paslaugomis. Patikrinkite interneto ryšį ir atnaujinkite puslapį.
 err_generic	Kažkas nepavyko.
 acct_no_email	(nėra el. pašto)
 acct_email_verified	El. paštas patvirtintas

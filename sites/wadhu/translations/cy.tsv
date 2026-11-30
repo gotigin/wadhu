@@ -9,6 +9,7 @@ cancellation	Canslo
 data_deletion	Dileu data
 support	Cefnogaeth
 account	Cyfrif
+login	Mewngofnodi
 email	E-bost
 window_title	Wadhu — Offer · Apiau · Mwy
 tagline	Offer · Apiau · Mwy
@@ -32,7 +33,7 @@ open_connect	Agor Wadhu Connect
 names	ENWAU
 about_title	Pwy ydyn ni
 trademark	NOD MASNACH
-find_it	Memon am «dod o hyd iddo» · ynganer go-tee-geen
+find_it	Memon am «dod o hyd iddo» · ynganer go⁠-⁠tee⁠-⁠geen
 slogan	Lle mae technoleg yn cwrdd â darganfod
 company	CWMNI
 director_line	Cyfarwyddwr · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Allgofnodi
 acct_home_aria	Cartref Wadhu
 acct_nav_aria	Cynradd
 company_privacy	Preifatrwydd y cwmni
+lang_search_placeholder	Chwilio drwy {n} o ieithoedd…
+lang_search_label	Chwilio ieithoedd
+lang_no_match	Dim yn cyfateb
 err_invalid_email	Rhowch gyfeiriad e-bost dilys.
 err_weak_password	Defnyddiwch gyfrinair gydag o leiaf 6 nod.
 err_wrong_password	Cyfrinair anghywir.
@@ -75,6 +79,7 @@ err_not_allowed	Nid yw’r dull mewngofnodi hwnnw wedi’i alluogi eto.
 err_too_many	Gormod o ymdrechion. Rhowch gynnig arall arni nes ymlaen.
 err_invalid_phone	Defnyddiwch rif ffôn llawn gyda chod gwlad (e.e. +91…).
 err_bad_code	Mae’r cod SMS hwnnw’n anghywir neu wedi dod i ben.
+acct_auth_timeout	Methu cysylltu â’r gwasanaethau mewngofnodi. Gwiriwch eich cysylltiad rhyngrwyd ac adnewyddwch y dudalen.
 err_generic	Aeth rhywbeth o’i le.
 acct_no_email	(dim e-bost)
 acct_email_verified	E-bost wedi’i ddilysu

@@ -9,6 +9,7 @@ cancellation	Atcelšana
 data_deletion	Datu dzēšana
 support	Atbalsts
 account	Konts
+login	Pieteikties
 email	E-pasts
 window_title	Wadhu — Rīki · Lietotnes · Vairāk
 tagline	Rīki · Lietotnes · Vairāk
@@ -32,7 +33,7 @@ open_connect	Atvērt Wadhu Connect
 names	NOSAUKUMI
 about_title	Kas mēs esam
 trademark	PREČU ZĪME
-find_it	Memonu valodā „atrod to“ · izruna go-tee-geen
+find_it	Memonu valodā „atrod to“ · izruna go⁠-⁠tee⁠-⁠geen
 slogan	Kur tehnoloģija satiek atklājumu
 company	UZŅĒMUMS
 director_line	Direktors · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Izrakstīties
 acct_home_aria	Wadhu sākums
 acct_nav_aria	Primārais
 company_privacy	Uzņēmuma privātums
+lang_search_placeholder	Meklējiet starp {n} valodām…
+lang_search_label	Valodu meklēšana
+lang_no_match	Neatbilst neviena valoda
 err_invalid_email	Ievadiet derīgu e-pasta adresi.
 err_weak_password	Izmantojiet paroli ar vismaz 6 rakstzīmēm.
 err_wrong_password	Nepareiza parole.
@@ -75,6 +79,7 @@ err_not_allowed	Šis pieteikšanās veids vēl nav iespējots.
 err_too_many	Pārāk daudz mēģinājumu. Mēģiniet vēlāk vēlreiz.
 err_invalid_phone	Izmantojiet pilnu tālruņa numuru ar valsts kodu (piem., +91…).
 err_bad_code	Šis SMS kods ir nepareizs, vai tā derīgums ir beidzies.
+acct_auth_timeout	Neizdevās sazināties ar pieteikšanās pakalpojumiem. Pārbaudiet interneta savienojumu un atsvaidziniet lapu.
 err_generic	Kaut kas nogāja greizi.
 acct_no_email	(nav e-pasta)
 acct_email_verified	E-pasts apstiprināts

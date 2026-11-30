@@ -9,6 +9,7 @@ cancellation	Guhagarika
 data_deletion	Gusiba amakuru
 support	Inkunga
 account	Konti
+login	Injira
 email	Imeri
 window_title	Wadhu — Ibikoresho · Porogaramu · Byinshi
 tagline	Ibikoresho · Porogaramu · Byinshi
@@ -32,7 +33,7 @@ open_connect	Fungura Wadhu Connect
 names	AMAZINA
 about_title	Turi bande
 trademark	IKIRANGO
-find_it	Memon isobanura «shaka» · ivugwa go-tee-geen
+find_it	Memon isobanura «shaka» · ivugwa go⁠-⁠tee⁠-⁠geen
 slogan	Aho ikoranabuhanga rihurira n'ubuvumbuzi
 company	IKIGO
 director_line	Umuyobozi · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Sohoka
 acct_home_aria	Ahabanza ka Wadhu
 acct_nav_aria	Ibanze
 company_privacy	Ibanga ry'ikigo
+lang_search_placeholder	Shakisha mu ndimi {n}…
+lang_search_label	Shakisha indimi
+lang_no_match	Nta bihuye
 err_invalid_email	Andika aderesi ya imeri yemewe.
 err_weak_password	Koresha ijambo ry’ibanga rifite nibura inyuguti 6.
 err_wrong_password	Ijambo ry’ibanga si ryo.
@@ -75,6 +79,7 @@ err_not_allowed	Ubwo buryo bwo kwinjira ntiburafungurwa.
 err_too_many	Wagerageje inshuro nyinshi cyane. Ongera ugerageze nyuma.
 err_invalid_phone	Koresha nimero ya telefone yuzuye ifite kode y’igihugu (urugero +91…).
 err_bad_code	Iyo kode ya SMS si yo cyangwa yararengeje igihe.
+acct_auth_timeout	Ntibyashobotse kugera kuri serivisi zo kwinjira. Reba ko interineti yawe ikora, hanyuma uvugurure urupapuro.
 err_generic	Hari ikitagenze neza.
 acct_no_email	(nta meri)
 acct_email_verified	Imeri yemejwe

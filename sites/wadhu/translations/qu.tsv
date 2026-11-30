@@ -9,6 +9,7 @@ cancellation	Chinkachiy
 data_deletion	Willayta pichay
 support	Yanapakuy
 account	Cuenta
+login	Yaykuy
 email	Correo
 window_title	Wadhu — Llamk'anakuna · Appkuna · Aswan
 tagline	Llamk'anakuna · Appkuna · Aswan
@@ -32,7 +33,7 @@ open_connect	Kichay Wadhu Connect
 names	SUTIKUNA
 about_title	Pikuna kanchik
 trademark	RIKCH'A
-find_it	Memon «tariy» ninanpaq · go-tee-geen nisqa
+find_it	Memon «tariy» ninanpaq · go⁠-⁠tee⁠-⁠geen nisqa
 slogan	Maypi llamk'ana tariywan tinkun
 company	AYLLU
 director_line	Kamachiq · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Lluqsiy
 acct_home_aria	Wasi Wadhu
 acct_nav_aria	Ñawpaq
 company_privacy	Ayllu pakasqa kaynin
+lang_search_placeholder	{n} simikunapi maskay…
+lang_search_label	Simikunata maskay
+lang_no_match	Manan imapas tupanchu
 err_invalid_email	Allin correota qillqay.
 err_weak_password	Aswan pisimanta 6 sananchayuq yaykuna rimayta llamk’achiy.
 err_wrong_password	Yaykuna rimayqa pantasqam.
@@ -75,6 +79,7 @@ err_not_allowed	Chay yaykuna ñanqa manaraq kicharisqachu.
 err_too_many	Ancha askha kuti malliykuna. Qhipaman yapamanta malliy.
 err_invalid_phone	Suyup unanchanwan hunt’asqa teléfono yupayta llamk’achiy (kayhina +91…).
 err_bad_code	Chay SMS unanchaqa pantasqam utaq tukukapunña.
+acct_auth_timeout	Yaykuna yanapakuykunaman mana chayayta atikurqanchu. Internet t’inkiyniykita qhaway, chaymanta kay p’anqata musuqyachiy.
 err_generic	Imapas mana allinchu karqan.
 acct_no_email	(mana correo kanchu)
 acct_email_verified	Correo takyachisqa

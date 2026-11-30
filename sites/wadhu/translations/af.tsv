@@ -9,6 +9,7 @@ cancellation	Kansellasie
 data_deletion	Dataskrapping
 support	Ondersteuning
 account	Rekening
+login	Meld aan
 email	E-pos
 window_title	Wadhu — Gereedskap · Toepassings · Meer
 tagline	Gereedskap · Toepassings · Meer
@@ -32,7 +33,7 @@ open_connect	Maak Wadhu Connect oop
 names	NAME
 about_title	Wie ons is
 trademark	HANDELSMERK
-find_it	Memon vir “vind dit” · uitgespreek go-tee-geen
+find_it	Memon vir “vind dit” · uitgespreek go⁠-⁠tee⁠-⁠geen
 slogan	Waar tegnologie ontdekking ontmoet
 company	MAATSKAPPY
 director_line	Direkteur · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Meld af
 acct_home_aria	Wadhu-tuis
 acct_nav_aria	Primêr
 company_privacy	Maatskappyprivaatheid
+lang_search_placeholder	Deursoek {n} tale…
+lang_search_label	Soek tale
+lang_no_match	Niks pas nie
 err_invalid_email	Voer ’n geldige e-posadres in.
 err_weak_password	Gebruik ’n wagwoord met minstens 6 karakters.
 err_wrong_password	Verkeerde wagwoord.
@@ -75,6 +79,7 @@ err_not_allowed	Daardie aanmeldmetode is nog nie geaktiveer nie.
 err_too_many	Te veel pogings. Probeer later weer.
 err_invalid_phone	Gebruik ’n volledige foonnommer met landkode (bv. +91…).
 err_bad_code	Daardie SMS-kode is verkeerd of het verval.
+acct_auth_timeout	Kon nie die aanmelddienste bereik nie. Gaan jou internetverbinding na en herlaai die bladsy.
 err_generic	Iets het verkeerd geloop.
 acct_no_email	(geen e-pos)
 acct_email_verified	E-pos geverifieer

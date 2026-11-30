@@ -9,6 +9,7 @@ cancellation	ਰੱਦ ਕਰਨ ਦੀ ਨੀਤੀ
 data_deletion	ਡਾਟਾ ਮਿਟਾਉਣਾ
 support	ਸਹਾਇਤਾ
 account	ਖਾਤਾ
+login	ਲੌਗ ਇਨ
 email	ਈਮੇਲ
 window_title	Wadhu — ਸੰਦ · ਐਪ · ਹੋਰ
 tagline	ਸੰਦ · ਐਪ · ਹੋਰ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect ਖੋਲ੍ਹੋ
 names	ਨਾਮ
 about_title	ਅਸੀਂ ਕੌਣ
 trademark	ਟ੍ਰੇਡਮਾਰਕ
-find_it	Memon ਵਿੱਚ «ਇਸਨੂੰ ਲੱਭੋ» · ਉਚਾਰਨ go-tee-geen
+find_it	Memon ਵਿੱਚ «ਇਸਨੂੰ ਲੱਭੋ» · ਉਚਾਰਨ go⁠-⁠tee⁠-⁠geen
 slogan	ਜਿੱਥੇ ਤਕਨਾਲੋਜੀ ਖੋਜ ਨੂੰ ਮਿਲਦੀ ਹੈ
 company	ਕੰਪਨੀ
 director_line	ਨਿਰਦੇਸ਼ਕ · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	ਸਾਈਨ ਆਊਟ
 acct_home_aria	Wadhu ਮੁੱਖ
 acct_nav_aria	ਮੁੱਢਲਾ
 company_privacy	ਕੰਪਨੀ ਦੀ ਪਰਦੇਦਾਰੀ
+lang_search_placeholder	{n} ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੋਜੋ…
+lang_search_label	ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ
+lang_no_match	ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ
 err_invalid_email	ਸਹੀ ਈਮੇਲ ਪਤਾ ਪਾਓ।
 err_weak_password	ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਵਾਲਾ ਪਾਸਵਰਡ ਵਰਤੋ।
 err_wrong_password	ਪਾਸਵਰਡ ਗਲਤ ਹੈ।
@@ -75,6 +79,7 @@ err_not_allowed	ਸਾਈਨ-ਇਨ ਦਾ ਇਹ ਤਰੀਕਾ ਅਜੇ ਚ�
 err_too_many	ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ। ਬਾਅਦ ਵਿੱਚ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
 err_invalid_phone	ਦੇਸ਼ ਕੋਡ ਸਮੇਤ ਪੂਰਾ ਫ਼ੋਨ ਨੰਬਰ ਪਾਓ (ਜਿਵੇਂ +91…)।
 err_bad_code	ਇਹ SMS ਕੋਡ ਗਲਤ ਹੈ ਜਾਂ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ।
+acct_auth_timeout	ਸਾਈਨ-ਇਨ ਸੇਵਾਵਾਂ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਜਾਂਚੋ ਅਤੇ ਪੰਨਾ ਤਾਜ਼ਾ ਕਰੋ।
 err_generic	ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ।
 acct_no_email	(ਈਮੇਲ ਨਹੀਂ)
 acct_email_verified	ਈਮੇਲ ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਗਈ

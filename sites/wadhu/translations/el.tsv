@@ -9,6 +9,7 @@ cancellation	Ακύρωση
 data_deletion	Διαγραφή δεδομένων
 support	Υποστήριξη
 account	Λογαριασμός
+login	Σύνδεση
 email	E-mail
 window_title	Wadhu — Εργαλεία · εφαρμογές · περισσότερα
 tagline	Εργαλεία · εφαρμογές · περισσότερα
@@ -32,7 +33,7 @@ open_connect	Άνοιγμα του Wadhu Connect
 names	ΟΝΟΜΑΤΑ
 about_title	Ποιοι είμαστε
 trademark	ΕΜΠΟΡΙΚΟ ΣΗΜΑ
-find_it	Memon για «βρες το» · προφέρεται go-tee-geen
+find_it	Memon για «βρες το» · προφέρεται go⁠-⁠tee⁠-⁠geen
 slogan	Εκεί όπου η τεχνολογία συναντά την ανακάλυψη
 company	ΕΤΑΙΡΕΙΑ
 director_line	Διευθυντής · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Αποσύνδεση
 acct_home_aria	Αρχική του Wadhu
 acct_nav_aria	Κύρια
 company_privacy	Απόρρητο της εταιρείας
+lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…
+lang_search_label	Αναζήτηση γλωσσών
+lang_no_match	Καμία γλώσσα δεν ταιριάζει
 err_invalid_email	Εισαγάγετε έγκυρη διεύθυνση e-mail.
 err_weak_password	Χρησιμοποιήστε κωδικό με τουλάχιστον 6 χαρακτήρες.
 err_wrong_password	Λάθος κωδικός.
@@ -75,6 +79,7 @@ err_not_allowed	Αυτός ο τρόπος σύνδεσης δεν έχει εν
 err_too_many	Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.
 err_invalid_phone	Χρησιμοποιήστε πλήρη αριθμό τηλεφώνου με κωδικό χώρας (π.χ. +91…).
 err_bad_code	Αυτός ο κωδικός SMS είναι λάθος ή έχει λήξει.
+acct_auth_timeout	Δεν ήταν δυνατή η επικοινωνία με τις υπηρεσίες σύνδεσης. Ελέγξτε τη σύνδεσή σας στο ίντερνετ και ανανεώστε τη σελίδα.
 err_generic	Κάτι πήγε στραβά.
 acct_no_email	(χωρίς e-mail)
 acct_email_verified	Το e-mail επαληθεύτηκε

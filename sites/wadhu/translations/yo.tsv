@@ -9,6 +9,7 @@ cancellation	Ìfagilé
 data_deletion	Píparẹ́ dátà
 support	Àtìlẹ́yìn
 account	Àkáǹtì
+login	Wọlé
 email	Ímeèlì
 window_title	Wadhu — Irinṣẹ́ · Áàpù · Púpọ̀ sí i
 tagline	Irinṣẹ́ · Áàpù · Púpọ̀ sí i
@@ -32,7 +33,7 @@ open_connect	Ṣí Wadhu Connect
 names	ÀWỌN ORÚKỌ
 about_title	Ta ni àwa
 trademark	ÀMÌ ÌṢÒWÒ
-find_it	Memon fún «wá a» · a ń pè é go-tee-geen
+find_it	Memon fún «wá a» · a ń pè é go⁠-⁠tee⁠-⁠geen
 slogan	Ibí ìmọ̀ ẹ̀rọ tí pàdé ìwárí
 company	ILÉ IṢẸ́
 director_line	Olùdarí · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Jáde
 acct_home_aria	Ilé Wadhu
 acct_nav_aria	Pàtàkì
 company_privacy	Ìkọ̀kọ̀ ilé iṣẹ́
+lang_search_placeholder	Ṣàwárí èdè {n}…
+lang_search_label	Ṣàwárí èdè
+lang_no_match	Kò sí èyí tó bá a mu
 err_invalid_email	Tẹ àdírẹ́sì ímeèlì tí ó tọ́.
 err_weak_password	Lo ọ̀rọ̀ ìgbaniwọlé tí ó ní ó kéré tán lẹ́tà 6.
 err_wrong_password	Ọ̀rọ̀ ìgbaniwọlé kò tọ́.
@@ -75,6 +79,7 @@ err_not_allowed	A kò tí ì mú ọ̀nà ìwọlé yẹn ṣiṣẹ́.
 err_too_many	Ìgbìyànjú ti pọ̀ jù. Gbìyànjú lẹ́ẹ̀kan sí i nígbà mìíràn.
 err_invalid_phone	Lo nọ́ńbà fóònù kíkún pẹ̀lú kóòdù orílẹ̀-èdè (fún àpẹẹrẹ +91…).
 err_bad_code	Kóòdù SMS yẹn kò tọ́ tàbí ó ti parí.
+acct_auth_timeout	A kò lè kàn sí àwọn iṣẹ́ ìwọlé. Ẹ ṣàyẹ̀wò ìsopọ̀ íntánẹ́ẹ̀tì yín, kí ẹ sì sọ ojú-ìwé yìí dọ̀tun.
 err_generic	Nǹkan kan ṣàṣìṣe.
 acct_no_email	(kò sí ímeèlì)
 acct_email_verified	A ti jẹ́rìí ímeèlì

@@ -9,6 +9,7 @@ cancellation	Lemondás
 data_deletion	Adattörlés
 support	Támogatás
 account	Fiók
+login	Bejelentkezés
 email	E-mail
 window_title	Wadhu — Eszközök · alkalmazások · több
 tagline	Eszközök · alkalmazások · több
@@ -32,7 +33,7 @@ open_connect	A Wadhu Connect megnyitása
 names	NEVEK
 about_title	Kik vagyunk
 trademark	VÉDJEGY
-find_it	Memon erre: „találd meg” · kiejtése go-tee-geen
+find_it	Memon erre: „találd meg” · kiejtése go⁠-⁠tee⁠-⁠geen
 slogan	Ahol a technológia találkozik a felfedezéssel
 company	TÁRSASÁG
 director_line	Igazgató · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	Kijelentkezés
 acct_home_aria	A Wadhu kezdőlapja
 acct_nav_aria	Elsődleges
 company_privacy	A társaság adatvédelme
+lang_search_placeholder	Keresés {n} nyelv között…
+lang_search_label	Nyelvek keresése
+lang_no_match	Egy nyelv sem illik a kereséshez
 err_invalid_email	Adjon meg érvényes e-mail-címet.
 err_weak_password	Legalább 6 karakteres jelszót használjon.
 err_wrong_password	Hibás jelszó.
@@ -75,6 +79,7 @@ err_not_allowed	Ez a bejelentkezési mód még nincs bekapcsolva.
 err_too_many	Túl sok próbálkozás. Próbálja újra később.
 err_invalid_phone	Teljes telefonszámot adjon meg országkóddal (pl. +91…).
 err_bad_code	Ez az SMS-kód hibás vagy lejárt.
+acct_auth_timeout	Nem sikerült elérni a bejelentkezési szolgáltatásokat. Ellenőrizze az internetkapcsolatot, és frissítse az oldalt.
 err_generic	Valami hiba történt.
 acct_no_email	(nincs e-mail)
 acct_email_verified	E-mail-cím megerősítve

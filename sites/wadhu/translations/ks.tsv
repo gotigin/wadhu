@@ -9,6 +9,7 @@ cancellation	منسوخی
 data_deletion	ڈیٹا حذف
 support	سہارٕ
 account	اکاؤنٹ
+login	لاگ اِن
 email	ای میل
 window_title	Wadhu — اوزار · ایپ · زیادٕ
 tagline	اوزار · ایپ · زیادٕ
@@ -32,7 +33,7 @@ open_connect	Wadhu Connect کھولِو
 names	ناو
 about_title	اسۍ کُس چھِ
 trademark	تجارتی نشان
-find_it	Memon چھُ «لبِو» خٲطرٕ · تلفظ go-tee-geen
+find_it	Memon چھُ «لبِو» خٲطرٕ · تلفظ go⁠-⁠tee⁠-⁠geen
 slogan	یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ
 company	کمپنی
 director_line	ڈائریکٹر · mearaj@gmail.com
@@ -64,6 +65,9 @@ acct_sign_out	سائن آؤٹ
 acct_home_aria	Wadhu گھر
 acct_nav_aria	اصل
 company_privacy	کمپنی رازداری
+lang_search_placeholder	{n} زبانن منٛز ژھارِو…
+lang_search_label	زبانہٕ ژھارِو
+lang_no_match	کانٛہہ زبان چھےنہٕ میلان
 err_invalid_email	صحیح ای میل پتہٕ دِیِو۔
 err_weak_password	کم از کم 6 حرفن ہُند پاس ورڈ استعمال کٔرِو۔
 err_wrong_password	غلط پاس ورڈ۔
@@ -75,6 +79,7 @@ err_not_allowed	یہِ سائن اِن طریقہٕ چھُنہٕ وۄنہِ تا
 err_too_many	واریاہ کوشش۔ پتہٕ دوبارٕ کوشش کٔرِو۔
 err_invalid_phone	مُلکہٕ کوڈ سٟتۍ پوٗرٕ فون نمبر استعمال کٔرِو (مثلاً +91…)۔
 err_bad_code	یہِ SMS کوڈ چھُ غلط یا میعاد ختم۔
+acct_auth_timeout	سائن اِن خدمات سٟتؠ رابطہٕ ہیوٚک نہٕ سپدِتھ۔ پنُن انٹرنیٹ وُچھِو تہٕ صفحہٕ تازٕ کٔرِو۔
 err_generic	کینٛہہ گوو غلط۔
 acct_no_email	(ای میل چھُنہٕ)
 acct_email_verified	ای میل تصدیق شُدہ
