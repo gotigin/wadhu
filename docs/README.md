@@ -12,7 +12,7 @@ Read in this order. Later pages do not replace earlier ones.
 1. **Trademark** Gotigin means *find it* in Memon. Slogan: *Where Technology Meets Discovery*.
 2. **Company** GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED owns the brands.
 3. **Brand** Wadhu means *more* in Memon. Tagline: *Tools · Apps · More*. It is reusable tools, utils, and apps. It is not a messaging brand.
-4. **Products** under Wadhu today: **SMS Gateway** (Android SIM gateway), **SMS Relay** (optional internet path), **Wadhu Connect** (WhatsApp Cloud API bridge). **SMS Client Demo** is a developer demo, not a store product. wadhu.com is the brand site.
+4. **Products** under Wadhu today: **SMS Gateway** (Android SIM gateway), **SMS Relay** (optional internet path), **Wadhu Connect** (WhatsApp Cloud API bridge for Kumkaj / brand product servers — see [`apps/wadhu-connect/docs/INTEGRATOR.md`](../apps/wadhu-connect/docs/INTEGRATOR.md)). **SMS Client Demo** is a developer demo, not a store product. wadhu.com is the brand site.
 5. **Independence** — an app never depends on a sibling app; a crate never depends on a sibling crate. See [`WADHU_VISION_AND_PRINCIPLES.md`](WADHU_VISION_AND_PRINCIPLES.md).
 
 Names table: [`BRAND.md`](BRAND.md). Public about page: [`legal/ABOUT.md`](legal/ABOUT.md).

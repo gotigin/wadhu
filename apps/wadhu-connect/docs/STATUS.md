@@ -13,6 +13,7 @@
 | Connect host | https://connect.wadhu.com |
 | Local | `cargo wadhu-connect-dev` → `:3847` |
 | Naming | [`docs/BRAND.md`](../../../docs/BRAND.md) |
+| **Brand / Kumkaj integration** | [`INTEGRATOR.md`](INTEGRATOR.md) ← start here for product agents |
 
 ### Operator contacts (do not mix)
 
@@ -25,6 +26,25 @@
 | **Business mobile (WABA / Cloud API)** | **+91 75740 67702** |
 
 There is **no** `apps/gotigin-connect`. Meta display name must be **Wadhu Connect**.
+
+## Integration picture (summary)
+
+- **Four products** (Khaynjo, Moklanjo, Tabiyat, Kirano): each **product server**
+  sends WhatsApp for **paying clients** who connected a valid number; messages
+  go to **that client’s** end customers as **that client’s** WhatsApp identity.
+- **Gotigin** may separately message those businesses from **+91 75740 67702**.
+- Connect is the shared Cloud API pipe over HTTP. Full rules:
+  [`INTEGRATOR.md`](INTEGRATOR.md).
+
+## Runtime today
+
+| Item | State |
+| --- | --- |
+| Host `connect.wadhu.com` | Live (`/v1/health` ready) |
+| Gotigin Cloud API connection | Connected (`platform_type=CLOUD_API`, phone id `1436067426258883`, WABA `1592532032562448`) |
+| Single `connection.json` | Yes — not multi-tenant yet |
+| Public `/onboard` send without product auth | Open — operator console; **not** the client product path |
+| Per-client slots + authenticated send + inbound relay to products | Still to build |
 
 ## Meta checklist (operator)
 
@@ -40,27 +60,27 @@ There is **no** `apps/gotigin-connect`. Meta display name must be **Wadhu Connec
 5. Cloud Run: `DATA_DIR=/data` on `gs://wadhu-ac8dc-connect-data` (survives redeploy).
    Current WABA `1592532032562448`, phone `1436067426258883`, Page `1233972929807232`.
    Default ES is Cloud API (not coexistence). Coexistence: `?coexistence=1` after Tech Provider clears #3441107.
-6. Allowed usage / App Review:
+6. Allowed usage / App Review detail:
    [`ALLOWED_USAGE_CHECKLIST.md`](ALLOWED_USAGE_CHECKLIST.md),
    [`APP_REVIEW_ANSWERS.md`](APP_REVIEW_ANSWERS.md),
    [`DATA_HANDLING_AND_REVIEWER.md`](DATA_HANDLING_AND_REVIEWER.md)
-7. **Submitted** App Review (Meta download 2026-11-16 12:17 PM PST):
-   [`assets/app-review/Meta_App_Review_Submitted_2026-11-16.pdf`](../assets/app-review/Meta_App_Review_Submitted_2026-11-16.pdf)  
-   Included: `email`, `pages_show_list`, `whatsapp_business_messaging`,
-   `whatsapp_business_management`, `public_profile`.  
-   **Not** included: `business_management`, `pages_read_engagement` — optional
-   for WhatsApp Cloud API / not used by Connect runtime; Testing counters
-   stayed at 0 despite Graph 200s. After this review **passes**, we will try
-   to integrate those two in a follow-up submission. Detail:
-   [`APP_REVIEW_ANSWERS.md`](APP_REVIEW_ANSWERS.md) § Deferred.
+7. **App Review result (live):** Tech Provider WhatsApp permissions **approved**;
+   app **Published**. Submitted 2026-11-16
+   ([PDF](../assets/app-review/Meta_App_Review_Submitted_2026-11-16.pdf));
+   decision after ~20 days. Approved:
+   `whatsapp_business_messaging`, `whatsapp_business_management`,
+   `public_profile`, `email`. **Not** approved: `pages_show_list` (not needed
+   for Connect messaging — do not re-request without a Page-list UI).
+   Deferred / never required for current pipe: `business_management`,
+   `pages_read_engagement` — see [`APP_REVIEW_ANSWERS.md`](APP_REVIEW_ANSWERS.md) § Deferred.
 
 ## Docs in this folder
 
 | File | Role |
 | --- | --- |
-| `INTEGRATOR.md` | Brand-app integration |
+| `INTEGRATOR.md` | **Kumkaj / brand-product agents** — intended use, Meta status, gaps |
 | `DEPLOY.md` | Hosting connect.wadhu.com |
 | `DATA_HANDLING_AND_REVIEWER.md` | Meta form paste |
 | `APP_REVIEW_*.md` | Permission text + video notes |
-| `ALLOWED_USAGE_CHECKLIST.md` | What’s left before Next |
+| `ALLOWED_USAGE_CHECKLIST.md` | Permission approval table |
 | `PRIVACY.md` / `TERMS.md` | Pointers → `docs/legal/` |

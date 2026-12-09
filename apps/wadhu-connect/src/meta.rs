@@ -85,6 +85,58 @@ impl MetaClient {
         )
     }
 
+    pub fn create_service_template(&self, waba_id: &str, token: &str) -> GraphResult {
+        let url = format!("{}/{}/message_templates", self.base(), waba_id);
+        post_json(
+            &url,
+            Some(token),
+            &json!({
+                "name": "wadhu_service_update",
+                "language": "en_US",
+                "category": "UTILITY",
+                "components": [{
+                    "type": "BODY",
+                    "text": "Gotigin has a service update for your account. Reply to this message to continue."
+                }]
+            }),
+        )
+    }
+
+    pub fn list_templates(&self, waba_id: &str, token: &str) -> GraphResult {
+        let url = format!(
+            "{}/{}/message_templates?fields=name,status,language,category&limit=100",
+            self.base(),
+            waba_id
+        );
+        get_json(&url, Some(token))
+    }
+
+    /// Starts a conversation. The template must already be approved on this WABA.
+    pub fn send_template(
+        &self,
+        phone_number_id: &str,
+        token: &str,
+        to: &str,
+        name: &str,
+        language: &str,
+    ) -> GraphResult {
+        let url = format!("{}/{}/messages", self.base(), phone_number_id);
+        post_json(
+            &url,
+            Some(token),
+            &json!({
+                "messaging_product": "whatsapp",
+                "recipient_type": "individual",
+                "to": to,
+                "type": "template",
+                "template": {
+                    "name": name,
+                    "language": { "code": language }
+                }
+            }),
+        )
+    }
+
     pub fn request_history_sync(&self, phone_number_id: &str, token: &str) -> GraphResult {
         let url = format!("{}/{}/smb_app_data", self.base(), phone_number_id);
         post_json(

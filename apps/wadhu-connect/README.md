@@ -31,7 +31,11 @@ files and serves formatted `/privacy`, `/terms`, `/data-deletion`,
 4. Receives signed webhooks at `/webhook`.
 5. Sends test / brand-app messages via `/api/send-test` and `/v1/messages`.
 
-See [`docs/INTEGRATOR.md`](docs/INTEGRATOR.md). Meta paste:
+**Kumkaj / brand products:** each product’s **server** sends for **paying
+clients** who connected a valid WhatsApp number; messages go to that client’s
+customers as that client’s number. Start at
+[`docs/INTEGRATOR.md`](docs/INTEGRATOR.md). Status + Meta approvals:
+[`docs/STATUS.md`](docs/STATUS.md). Meta paste:
 [`docs/DATA_HANDLING_AND_REVIEWER.md`](docs/DATA_HANDLING_AND_REVIEWER.md).
 
 ## Run locally

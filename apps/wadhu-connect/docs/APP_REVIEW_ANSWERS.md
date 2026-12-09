@@ -94,13 +94,15 @@ moderation. It was only on the app because Meta attaches it as a dependency
 when `business_management` / the Pages use case is present. Without a Pages
 product and without BM in this submission, it is not needed.
 
-### After this review passes
+### After WhatsApp Advanced Access (approved)
 
-Once WhatsApp Advanced Access is approved, we will **try to integrate**
-`business_management` and `pages_read_engagement` in a later App Review
-(Allowed usage + Testing + product wiring), if portfolio/Page Graph access
-proves useful beyond Embedded Signup’s session fields. Until then they stay
-out of production scope and out of this submission.
+WhatsApp messaging/management Advanced Access is **approved** and the app is
+**Published** — see [`ALLOWED_USAGE_CHECKLIST.md`](ALLOWED_USAGE_CHECKLIST.md).
+We may **try to integrate** `business_management` and `pages_read_engagement`
+in a later App Review (Allowed usage + Testing + product wiring), if
+portfolio/Page Graph access proves useful beyond Embedded Signup’s session
+fields. Until then they stay out of production scope. Brand-product agents:
+[`INTEGRATOR.md`](INTEGRATOR.md).
 
 ## Coexistence
 

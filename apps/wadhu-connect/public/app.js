@@ -5,6 +5,9 @@ const launchBtn = document.getElementById('launch');
 const refreshBtn = document.getElementById('refresh');
 const sendForm = document.getElementById('send-form');
 const sendResult = document.getElementById('send-result');
+const templateSelect = document.getElementById('template-select');
+const sendTemplateBtn = document.getElementById('send-template');
+const createTemplateBtn = document.getElementById('create-template');
 const pathLabel = document.getElementById('path-label');
 
 let config = null;
@@ -117,6 +120,9 @@ async function init() {
     : 'Ready. Launch opens Cloud API Embedded Signup. Use business number +91 75740 67702 — not the personal WhatsApp Business app number.';
   config.coexistenceEnabled = coexistence;
   launchBtn.disabled = false;
+  loadTemplates().catch((err) => {
+    sendResult.textContent = String(err);
+  });
 
   window.fbAsyncInit = function fbAsyncInit() {
     window.FB.init({
@@ -203,11 +209,73 @@ function launchWhatsAppSignup() {
 launchBtn.addEventListener('click', launchWhatsAppSignup);
 refreshBtn.addEventListener('click', refreshStatus);
 
+function recipientDigits() {
+  const fd = new FormData(sendForm);
+  return String(fd.get('to') || '').replace(/\D/g, '');
+}
+
+async function loadTemplates() {
+  const { json } = await api('/api/templates');
+  const rows = Array.isArray(json.templates) ? json.templates : [];
+  const approved = rows.filter((row) => row.status === 'APPROVED');
+  templateSelect.replaceChildren();
+  if (!json.ok) {
+    const option = document.createElement('option');
+    option.value = '';
+    option.textContent = 'Could not load templates';
+    templateSelect.append(option);
+    sendResult.textContent = JSON.stringify(redact(json), null, 2);
+    return;
+  }
+  if (approved.length === 0) {
+    const option = document.createElement('option');
+    option.value = '';
+    option.textContent = 'No approved template on this WhatsApp account';
+    templateSelect.append(option);
+    return;
+  }
+  for (const row of approved) {
+    const option = document.createElement('option');
+    const language = typeof row.language === 'string' ? row.language : 'en_US';
+    option.value = row.name;
+    option.dataset.language = language;
+    option.textContent = `${row.name} (${language})`;
+    templateSelect.append(option);
+  }
+}
+
+createTemplateBtn.addEventListener('click', async () => {
+  createTemplateBtn.disabled = true;
+  const { json } = await api('/api/templates', { method: 'POST', body: '{}' });
+  sendResult.textContent = JSON.stringify(redact(json), null, 2);
+  await loadTemplates();
+  createTemplateBtn.disabled = false;
+});
+
+sendTemplateBtn.addEventListener('click', async () => {
+  const selected = templateSelect.selectedOptions[0];
+  const template = selected?.value || '';
+  if (!template) {
+    sendResult.textContent = 'No approved template to send.';
+    return;
+  }
+  const body = {
+    to: recipientDigits(),
+    template,
+    language: selected.dataset.language || 'en_US',
+  };
+  const { json } = await api('/api/send-test', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+  sendResult.textContent = JSON.stringify(redact(json), null, 2);
+});
+
 sendForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(sendForm);
   const body = {
-    to: String(fd.get('to') || '').replace(/\D/g, ''),
+    to: recipientDigits(),
     text: String(fd.get('text') || ''),
   };
   const { json } = await api('/api/send-test', {

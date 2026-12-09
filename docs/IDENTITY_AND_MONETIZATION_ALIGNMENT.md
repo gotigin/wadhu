@@ -19,7 +19,7 @@ Doctrine: [`LOCAL_SMS.md`](LOCAL_SMS.md) · Vision: [`WADHU_VISION_AND_PRINCIPLE
 | LAN / Bluetooth to own phone | **Free forever** | No |
 | Hosted relay + multi-device cloud | Wadhu subscription | Yes (**user**; **org** when multi-purchase or multi-member — see identity model) |
 | Brand app (Moklanjo, Khaynjo, …) | That brand’s pricing | Brand account; Wadhu **Connect** only if they use cloud SMS and/or [Wadhu Connect](../apps/wadhu-connect/README.md) (WhatsApp Cloud API) |
-| Wadhu Connect (WhatsApp Cloud API pipe) | Wadhu / platform (when billed) | Yes for cloud; login is **user**-based; isolate per **org** when the same person has more than one WABA/plan or shares with staff. Own-business / Tech Provider testing can run on connect.wadhu.com (dev/test mode — do not block on Meta Advanced Access) |
+| Wadhu Connect (WhatsApp Cloud API pipe) | Wadhu / platform (when billed) | Yes for cloud; login is **user**-based; isolate per **org** when the same person has more than one WABA/plan or shares with staff. **Product servers** (Khaynjo, Moklanjo, Tabiyat, Kirano) send for paying clients as each client’s number — [`apps/wadhu-connect/docs/INTEGRATOR.md`](../apps/wadhu-connect/docs/INTEGRATOR.md). Meta WhatsApp Advanced Access is **approved**; do not re-block on App Review for messaging/management |
 
 Registration on **wadhu.com** is for **cloud** features (creates a **user**).
 Brand apps either (a) talk to the local gateway (LAN/BT + phone API key), or
@@ -52,8 +52,9 @@ permanent cloud secrets in APKs.
   scoped billing — [`IDENTITY_MODEL.md`](IDENTITY_MODEL.md).
 - Email verification mandatory for email signup; SMS OTP ≠ substitute for email.
 - Monetize **hosted relay / platform only**.
-- Do **not** serialize cloud work behind Meta App Review; use Development /
-  test numbers meanwhile.
+- Do **not** serialize cloud work behind Meta App Review. WhatsApp messaging /
+  management Advanced Access for Connect is **approved**; remaining Connect
+  gaps are multi-tenant auth/slots/relay — [`apps/wadhu-connect/docs/INTEGRATOR.md`](../apps/wadhu-connect/docs/INTEGRATOR.md).
 
 ------------------------------------------------------------------------
 

@@ -124,6 +124,7 @@ fn route(
                 "/api/status",
                 "/api/complete",
                 "/api/send-test",
+                "/api/templates",
                 "/webhook"
             ],
             "privacy": "/privacy",
@@ -314,6 +315,8 @@ fn api(
         }
         ("POST", "/api/complete") => complete_onboarding(app, body),
         ("POST", "/api/ops/graph-precheck") => ops_graph_precheck(app, headers),
+        ("GET", "/api/templates") => list_templates(app),
+        ("POST", "/api/templates") => create_service_template(app),
         ("POST", "/api/send-test") | ("POST", "/v1/messages") | ("POST", "/api/messages") => {
             send_test(app, body)
         }
@@ -512,6 +515,24 @@ fn send_test(app: &App, body: &[u8]) -> (u16, &'static str, Vec<u8>) {
             json!({ "ok": false, "error": "Provide { \"to\": \"<E.164 digits without +>\" }" }),
         );
     }
+    if let Some(template) = v.get("template").and_then(|t| t.as_str()).filter(|s| !s.is_empty()) {
+        let language = v
+            .get("language")
+            .and_then(|t| t.as_str())
+            .filter(|s| !s.is_empty())
+            .unwrap_or("en_US");
+        let sent = app.meta.send_template(phone, token, &to, template, language);
+        return json_status(
+            if sent.ok { 200 } else { 502 },
+            json!({
+                "ok": sent.ok,
+                "kind": "template",
+                "template": template,
+                "language": language,
+                "graph": { "ok": sent.ok, "status": sent.status, "json": sent.json }
+            }),
+        );
+    }
     let text = v
         .get("text")
         .and_then(|t| t.as_str())
@@ -520,8 +541,72 @@ fn send_test(app: &App, body: &[u8]) -> (u16, &'static str, Vec<u8>) {
     let sent = app.meta.send_text(phone, token, &to, &text);
     json_status(
         if sent.ok { 200 } else { 502 },
-        json!({ "ok": sent.ok, "graph": { "ok": sent.ok, "status": sent.status, "json": sent.json } }),
+        json!({ "ok": sent.ok, "kind": "text", "graph": { "ok": sent.ok, "status": sent.status, "json": sent.json } }),
     )
+}
+
+fn create_service_template(app: &App) -> (u16, &'static str, Vec<u8>) {
+    let conn = match app.store.read_connection() {
+        Some(c) => c,
+        None => return json_status(400, json!({ "ok": false, "error": "Not connected" })),
+    };
+    let token = match conn.get("businessToken").and_then(|t| t.as_str()) {
+        Some(t) => t,
+        None => return json_status(400, json!({ "ok": false, "error": "Not connected" })),
+    };
+    let waba = match conn.get("wabaId").and_then(|t| t.as_str()) {
+        Some(t) => t,
+        None => return json_status(400, json!({ "ok": false, "error": "No WhatsApp account id" })),
+    };
+    let created = app.meta.create_service_template(waba, token);
+    json_status(
+        if created.ok { 200 } else { 502 },
+        json!({
+            "ok": created.ok,
+            "name": "wadhu_service_update",
+            "graph": { "ok": created.ok, "status": created.status, "json": created.json }
+        }),
+    )
+}
+
+fn list_templates(app: &App) -> (u16, &'static str, Vec<u8>) {
+    let conn = match app.store.read_connection() {
+        Some(c) => c,
+        None => return json_status(400, json!({ "ok": false, "error": "Not connected" })),
+    };
+    let token = match conn.get("businessToken").and_then(|t| t.as_str()) {
+        Some(t) => t,
+        None => return json_status(400, json!({ "ok": false, "error": "Not connected" })),
+    };
+    let waba = match conn.get("wabaId").and_then(|t| t.as_str()) {
+        Some(t) => t,
+        None => return json_status(400, json!({ "ok": false, "error": "No WhatsApp account id" })),
+    };
+    let listed = app.meta.list_templates(waba, token);
+    if !listed.ok {
+        return json_status(
+            502,
+            json!({ "ok": false, "graph": { "ok": false, "status": listed.status, "json": listed.json } }),
+        );
+    }
+    let templates = listed
+        .json
+        .get("data")
+        .and_then(|d| d.as_array())
+        .map(|rows| {
+            rows.iter()
+                .map(|row| {
+                    json!({
+                        "name": row.get("name"),
+                        "status": row.get("status"),
+                        "language": row.get("language"),
+                        "category": row.get("category"),
+                    })
+                })
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    json_ok(json!({ "ok": true, "templates": templates }))
 }
 
 fn webhook(

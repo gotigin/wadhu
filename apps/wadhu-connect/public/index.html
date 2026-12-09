@@ -64,7 +64,7 @@
       </section>
 
       <section class="panel">
-        <h2>Send test message</h2>
+        <h2>Send</h2>
         <form id="send-form">
           <label>
             Recipient (digits, country code, no +)
@@ -77,10 +77,24 @@
             />
           </label>
           <label>
-            Message
+            Template
+            <select id="template-select" name="template">
+              <option value="">Loading templates…</option>
+            </select>
+          </label>
+          <p class="hint">
+            A template messages someone who has not written to +91 75740 67702.
+            Reply only works after they have.
+          </p>
+          <div class="actions">
+            <button id="create-template" type="button">Create service template</button>
+            <button id="send-template" type="button">Send template</button>
+          </div>
+          <label>
+            Reply text
             <input name="text" value="Wadhu Connect Cloud API test" />
           </label>
-          <button type="submit">Send via Cloud API</button>
+          <button type="submit">Send reply</button>
         </form>
         <pre id="send-result"></pre>
       </section>
