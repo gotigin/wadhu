@@ -76,6 +76,7 @@ mkdir -p "$OUT/i18n" "$OUT/js"
 cp "$SITE"/translations/*.tsv "$OUT/i18n/"
 cp "$SITE/static/js/lang-nav.js" "$OUT/js/lang-nav.js"
 cp "$SITE/static/js/site-i18n.js" "$OUT/js/site-i18n.js"
+cp "$SITE/static/js/auth-nav.js" "$OUT/js/auth-nav.js"
 mkdir -p "$OUT/css"
 cp "$SITE/static/css/auth-nav.css" "$OUT/css/auth-nav.css"
 # Fonts: only the characters this site draws (the originals stay whole).
@@ -147,6 +148,14 @@ if ! grep -q "link-preview.jpg?v=${PREVIEW_V}" "$OUT/account/index.html"; then
 fi
 if [[ ! -f "$OUT/js/firebase-init.js" || ! -f "$OUT/js/account.js" ]]; then
   echo "error: missing $OUT/js/firebase-init.js or account.js" >&2
+  exit 1
+fi
+if ! grep -q 'firebase-init.js' "$OUT/index.html"; then
+  echo "error: wasm shell missing firebase-init.js" >&2
+  exit 1
+fi
+if ! grep -q 'auth-nav.js' "$OUT/index.html"; then
+  echo "error: wasm shell missing auth-nav.js" >&2
   exit 1
 fi
 if ! grep -q 'lang-nav.js' "$OUT/index.html"; then

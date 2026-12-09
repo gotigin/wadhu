@@ -110,9 +110,10 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v js="$SHELL_SRC/boot.js" 
     next
   }
   /<\/body>/ && !langjs {
-    # Language picker for the Makepad EN/HI chip (#lang / #l=). CSS must load
-    # too — without it the float panel is an unstyled search + endless list.
+    # Auth + language picker for Makepad chips (#auth= / #authmenu / #lang).
     print "        <link rel=\"stylesheet\" href=\"./css/auth-nav.css\" />"
+    print "        <script src=\"./js/firebase-init.js\" defer></script>"
+    print "        <script src=\"./js/auth-nav.js\" defer></script>"
     print "        <script src=\"./js/lang-nav.js\" defer></script>"
     langjs = 1
   }

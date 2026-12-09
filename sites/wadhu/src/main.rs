@@ -181,6 +181,33 @@ fn open_lang_picker(cx: &mut Cx) {
     }
 }
 
+/// Signed-in Account chip → `#authmenu` (auth-nav.js Account / Sign out menu).
+fn open_auth_menu(cx: &mut Cx) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let mut url = "#authmenu".to_string();
+        if let OsType::Web(page) = cx.os_type() {
+            if let Some(lang) = site_i18n::lang_from_hash(&page.hash) {
+                url.push_str(&format!("&l={lang}"));
+            }
+            if let Some(label) = auth_label_from_hash(&page.hash) {
+                url.push_str("&auth=");
+                for c in label.chars() {
+                    if c.is_ascii_alphanumeric() {
+                        url.push(c);
+                    }
+                }
+            }
+        }
+        cx.open_url(&url, OpenUrlInPlace::Yes);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = cx;
+        log!("auth menu is web-only");
+    }
+}
+
 /// Hash segments (`#l=hi`, `#auth=XX`, `#l=hi&auth=XX`). `auth=` is the
 /// signed-in bridge from firebase-init.js (Makepad cannot use web-sys).
 fn hash_segments(hash: &str) -> impl Iterator<Item = &str> {
@@ -691,7 +718,11 @@ impl MatchEvent for App {
 
         if self.ui.button(cx, ids!(nav_account)).clicked(actions) {
             close_nav = true;
-            open_site(cx, &Self::site_url(cx, ACCOUNT_PATH));
+            if self.auth_chip_label.is_some() {
+                open_auth_menu(cx);
+            } else {
+                open_site(cx, &Self::site_url(cx, ACCOUNT_PATH));
+            }
         }
         // Language chip: shows the code (`EN`, `HI`, `UR`) and opens the HTML
         // 115-language picker via `#lang` (lang-nav.js on the wasm shell).
