@@ -6,8 +6,7 @@
         "oAuthBrandDisplayName": "Wadhu",
         "supportEmail": "support@gotigin.com",
         "authorizedRedirectUris": [
-          "https://wadhu.com/__/auth/handler",
-          "https://wadhu-ac8dc.firebaseapp.com/__/auth/handler"
+          "https://wadhu.com/__/auth/handler"
         ]
       }
     }

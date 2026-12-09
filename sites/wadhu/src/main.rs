@@ -110,6 +110,9 @@ pub struct App {
     /// Frames left in which `fit_top_bar` measures again.
     #[rust]
     fit_frames: u16,
+    /// Signed-in initials from `#auth=XX` (Makepad home), or None.
+    #[rust]
+    auth_chip_label: Option<String>,
 }
 
 /// Frames `fit_top_bar` keeps measuring after the language or the window
@@ -178,6 +181,71 @@ fn open_lang_picker(cx: &mut Cx) {
     }
 }
 
+/// Hash segments (`#l=hi`, `#auth=XX`, `#l=hi&auth=XX`). `auth=` is the
+/// signed-in bridge from firebase-init.js (Makepad cannot use web-sys).
+fn hash_segments(hash: &str) -> impl Iterator<Item = &str> {
+    hash.trim_start_matches('#')
+        .split('&')
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+}
+
+/// Initials / label from `#auth=XX` (set by firebase-init.js).
+fn auth_label_from_hash(hash: &str) -> Option<String> {
+    for part in hash_segments(hash) {
+        let Some(raw) = part
+            .strip_prefix("auth=")
+            .or_else(|| part.strip_prefix("AUTH="))
+        else {
+            continue;
+        };
+        let label = percent_decode(raw);
+        let label = label.trim().to_string();
+        if !label.is_empty() {
+            return Some(label);
+        }
+    }
+    None
+}
+
+fn percent_decode(input: &str) -> String {
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let h = |c: u8| -> Option<u8> {
+                match c {
+                    b'0'..=b'9' => Some(c - b'0'),
+                    b'a'..=b'f' => Some(c - b'a' + 10),
+                    b'A'..=b'F' => Some(c - b'A' + 10),
+                    _ => None,
+                }
+            };
+            if let (Some(a), Some(b)) = (h(bytes[i + 1]), h(bytes[i + 2])) {
+                out.push((a << 4) | b);
+                i += 3;
+                continue;
+            }
+        }
+        if bytes[i] == b'+' {
+            out.push(b' ');
+        } else {
+            out.push(bytes[i]);
+        }
+        i += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn read_auth_chip_label(cx: &Cx) -> Option<String> {
+    let OsType::Web(page) = cx.os_type() else {
+        return None;
+    };
+    auth_label_from_hash(&page.hash)
+}
+
+
 fn open_site(cx: &mut Cx, url: &str) {
     // Same-tab for wadhu.com paths (home SPA + legal HTML) — matches gotigin.com.
     #[cfg(target_arch = "wasm32")]
@@ -241,10 +309,26 @@ impl App {
     /// walker must not key them — their text changes at run time.
     fn code_skip(&self, cx: &mut Cx) -> HashSet<WidgetUid> {
         let mut skip = HashSet::new();
-        for path in [ids!(nav_toggle), ids!(nav_lang)] {
+        for path in [ids!(nav_toggle), ids!(nav_lang), ids!(nav_account)] {
             skip.insert(self.ui.widget(cx, path).widget_uid());
         }
         skip
+    }
+
+    /// Login button → initials while firebase-init.js keeps `#auth=XX` in the
+    /// hash (a visitor signed in with Firebase). Otherwise the word "Login".
+    fn paint_nav_login(&mut self, cx: &mut Cx) {
+        let next = read_auth_chip_label(cx);
+        let changed = next != self.auth_chip_label;
+        self.auth_chip_label = next.clone();
+        let label = next.unwrap_or_else(|| self.tr("account"));
+        self.ui.button(cx, ids!(nav_account)).set_text(cx, &label);
+        if changed {
+            // The label width changed: the bar measures and lays out again.
+            self.laid_out = None;
+            self.apply_responsive(cx);
+            self.ui.redraw(cx);
+        }
     }
 
     fn paint_nav_toggle(&mut self, cx: &mut Cx) {
@@ -345,6 +429,7 @@ impl App {
         self.lang.style_widget(&toggle, font.as_ref(), rtl);
         self.paint_nav_toggle(cx);
         self.paint_lang_chip(cx);
+        self.paint_nav_login(cx);
         // The row of product names follows the page's side, like the copy
         // around it, in a right-to-left language (as on gotigin.com).
         if let Some(mut row) = self.ui.view(cx, ids!(product_names)).borrow_mut() {
@@ -557,6 +642,7 @@ impl MatchEvent for App {
             .window(cx, ids!(main_window))
             .set_title(cx, &self.tr("window_title"));
         self.apply_responsive(cx);
+        self.paint_nav_login(cx);
         // `#l=<code>` from lang-nav.js (or SITE_LANG natively): fetch that pack.
         self.sync_lang(cx);
     }
@@ -642,9 +728,16 @@ impl AppMain for App {
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
         match event {
-            Event::Startup | Event::WindowGeomChange(_) => self.apply_responsive(cx),
+            Event::Startup => {
+                self.apply_responsive(cx);
+                self.paint_nav_login(cx);
+            }
+            Event::WindowGeomChange(_) => self.apply_responsive(cx),
             // hashchange (`#l=`, `#lang`) arrives as Signal on web.
-            Event::Signal => self.sync_lang(cx),
+            Event::Signal => {
+                self.sync_lang(cx);
+                self.paint_nav_login(cx);
+            }
             // Measure what the last draw placed. Not on Draw itself: a redraw
             // asked for while the frame is being drawn is dropped.
             Event::NextFrame(_) => self.fit_top_bar(cx),
