@@ -342,22 +342,16 @@ impl App {
         skip
     }
 
-    /// Account chip: "Account" while signed out. While signed in, hide this
-    /// chip — auth-nav.js draws the profile avatar alone (no initials next to
-    /// the photo). `#auth=XX` still marks the session for hash bridges.
+    /// Account chip: "Account" while signed out, initials while signed in.
+    /// Click while signed in opens Account / Sign out (`#authmenu`).
     fn paint_nav_login(&mut self, cx: &mut Cx) {
         let next = read_auth_chip_label(cx);
         let changed = next != self.auth_chip_label;
         self.auth_chip_label = next.clone();
-        let signed_in = next.is_some();
-        self.ui.button(cx, ids!(nav_account)).set_visible(cx, !signed_in);
-        if !signed_in {
-            self.ui
-                .button(cx, ids!(nav_account))
-                .set_text(cx, &self.tr("account"));
-        }
+        let label = next.unwrap_or_else(|| self.tr("account"));
+        self.ui.button(cx, ids!(nav_account)).set_visible(cx, true);
+        self.ui.button(cx, ids!(nav_account)).set_text(cx, &label);
         if changed {
-            // Chip shown/hidden: the bar measures and lays out again.
             self.laid_out = None;
             self.apply_responsive(cx);
             self.ui.redraw(cx);
