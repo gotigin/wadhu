@@ -11,7 +11,8 @@ use hmac::{Hmac, Mac};
 use serde_json::{Value, json};
 use sha2::Sha256;
 
-use crate::config::Config;
+use crate::config::{self, Config, Mode};
+use crate::identity;
 use crate::meta::MetaClient;
 use crate::privacy_policy::{
     self, ABOUT_MD, CANCELLATION_MD, DATA_DELETION_MD, PRIVACY_MD, SUPPORT_MD, TERMS_MD,
@@ -30,8 +31,24 @@ pub struct App {
 
 pub fn serve(app: App, addr: SocketAddr) -> Result<(), String> {
     let listener = TcpListener::bind(addr).map_err(|e| format!("bind {addr}: {e}"))?;
+    let cfg = &app.cfg;
+    eprintln!("wadhu-connect {} — mode: {}", identity::summary(), cfg.mode.as_str());
     eprintln!("wadhu-connect listening on http://{addr}");
-    eprintln!("public origin: {}", app.cfg.public_origin);
+    eprintln!("public origin: {}", cfg.public_origin);
+    eprintln!(
+        "graph base: {}{}",
+        cfg.graph_base,
+        match cfg.mode {
+            Mode::Development => " (local fake Graph; nothing reaches Meta)",
+            Mode::Production => "",
+        }
+    );
+    let env_file = cfg.env_file_path();
+    eprintln!(
+        "env file: {} ({}; the process env wins)",
+        env_file.display(),
+        if env_file.is_file() { "read" } else { "absent" }
+    );
     eprintln!(
         "config ready: {} (missing: {:?})",
         app.cfg.ready(),
@@ -108,9 +125,14 @@ fn route(
         return json_ok(json!({
             "ok": true,
             "app": "wadhu-connect",
+            "mode": app.cfg.mode.as_str(),
             "public_origin": app.cfg.public_origin,
             "ready": app.cfg.ready(),
         }));
+    }
+    // Stand-in for Meta's SDK on the onboard page: development builds only.
+    if path == config::DEV_SDK_PATH {
+        return dev_sdk_stub(app);
     }
     if path == "/v1/capabilities" {
         return json_ok(json!({
@@ -672,8 +694,23 @@ fn verify_signature(secret: &str, body: &[u8], header: Option<&str>) -> (bool, S
     }
 }
 
+/// `dev/fb-sdk-stub.js` from the app folder — only a development build serves it; a
+/// production build answers 404 (its page loads Meta's SDK, see `Config::sdk_url`).
+fn dev_sdk_stub(app: &App) -> (u16, &'static str, Vec<u8>) {
+    if app.cfg.mode != Mode::Development {
+        return (404, "text/plain", b"Not found".to_vec());
+    }
+    match fs::read(app.cfg.app_root.join("dev").join("fb-sdk-stub.js")) {
+        Ok(bytes) => (200, "text/javascript; charset=utf-8", bytes),
+        Err(_) => (404, "text/plain", b"Not found".to_vec()),
+    }
+}
+
 fn public_config(app: &App) -> Value {
     json!({
+        // development: local stub SDK + fake Graph; production: Meta.
+        "mode": app.cfg.mode.as_str(),
+        "sdkUrl": app.cfg.sdk_url(),
         "ready": app.cfg.ready(),
         "missing": app.cfg.missing(),
         "appId": if app.cfg.app_id.is_empty() { Value::Null } else { json!(app.cfg.app_id) },

@@ -1,0 +1,37 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "dev-waba-100",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "15555550100",
+              "phone_number_id": "dev-phone-200"
+            },
+            "statuses": [
+              {
+                "id": "wamid.DEV-OUTBOUND-0001",
+                "status": "delivered",
+                "timestamp": "1765360860",
+                "recipient_id": "15555550199",
+                "conversation": {
+                  "id": "dev-conversation-0001",
+                  "origin": { "type": "utility" }
+                },
+                "pricing": {
+                  "billable": true,
+                  "pricing_model": "PMP",
+                  "category": "utility"
+                }
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}

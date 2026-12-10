@@ -44,7 +44,13 @@ fn handle_client(mut stream: TcpStream, handle: &GatewayHandle) {
 
     // Pairing uses the short code on the phone — no API key yet.
     if method.eq_ignore_ascii_case("POST") && path == "/v1/pair" {
-        let (code, ctype, body) = pair_client(handle, body);
+        // Answer with the address this client dialled: it can reach that one.
+        let host = headers
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("host"))
+            .map(|(_, v)| v.as_str());
+        let dialled = stream.local_addr().ok();
+        let (code, ctype, body) = pair_client(handle, body, host, dialled);
         let _ = write_response(&mut stream, code, ctype, &body);
         let _ = stream.shutdown(std::net::Shutdown::Both);
         return;
@@ -97,7 +103,12 @@ fn extract_token(headers: &[(String, String)]) -> Option<String> {
     None
 }
 
-fn pair_client(handle: &GatewayHandle, body: &str) -> (u16, &'static str, String) {
+fn pair_client(
+    handle: &GatewayHandle,
+    body: &str,
+    host: Option<&str>,
+    dialled: Option<SocketAddr>,
+) -> (u16, &'static str, String) {
     let code = json_get(body, "code").unwrap_or_default();
     let label = json_get(body, "label").unwrap_or_else(|| "App".into());
     match handle.clients.pair(&code, &label) {
@@ -105,7 +116,7 @@ fn pair_client(handle: &GatewayHandle, body: &str) -> (u16, &'static str, String
             // Persist paired apps immediately.
             persist_handle(handle);
             makepad_widgets::makepad_platform::thread::SignalToUI::set_ui_signal();
-            let base = crate::lan::listen_base_url(handle.listen.port());
+            let base = crate::lan::reachable_base_url(host, dialled, handle.listen);
             (
                 200,
                 "application/json",

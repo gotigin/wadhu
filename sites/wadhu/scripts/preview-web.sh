@@ -8,7 +8,10 @@
 # --no-build skips the wasm compile. If a release package is already in
 # target/, it is staged; otherwise public/ still receives static/ and
 # /i18n so pack URLs can be checked.
-# Serves http://127.0.0.1:8020
+# Serves http://127.0.0.1:8020 and starts this site's Firebase Auth Emulator
+# on :9120 (scripts/dev-stack.sh) for sign-in; stopping the preview (Ctrl+C)
+# stops the emulator it started. DEV_STACK=0 serves the files alone. If :8020 is
+# already in use, it stops with an error instead of taking the port.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -25,6 +28,13 @@ for arg in "$@"; do
     *) echo "Unknown arg: $arg" >&2; exit 1 ;;
   esac
 done
+
+# A port already in use (another preview or run-web of this site, or any other program) is
+# refused, never taken — checked before any build.
+if (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then
+  echo "error: port $PORT is already in use (another preview of this site?) — stop that first" >&2
+  exit 1
+fi
 
 if [[ "$DO_BUILD" -eq 1 ]]; then
   echo "1/3 Build Makepad wasm (wadhu-site, release)"
@@ -56,15 +66,24 @@ cp "$SITE"/translations/*.tsv "$OUT/i18n/"
 cp "$SITE/static/js/lang-nav.js" "$OUT/js/lang-nav.js"
 cp "$SITE/static/js/site-i18n.js" "$OUT/js/site-i18n.js"
 
-if command -v fuser >/dev/null 2>&1; then
-  if fuser "${PORT}/tcp" >/dev/null 2>&1; then
-    echo "Port ${PORT} in use — stopping previous listener."
-    fuser -k "${PORT}/tcp" >/dev/null 2>&1 || true
-    sleep 0.5
-  fi
-fi
-
 echo "Serving $OUT at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    /i18n/hi.tsv and /i18n/ur.tsv are the Hindi and Urdu packs"
-# (the server below takes the directory itself)
-exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 127.0.0.1 --port "$PORT"
+# Dev = complete local: this site's Firebase Auth Emulator (scripts/dev-stack.sh) runs while
+# this server does; pages served here sign in only there and load no Analytics. When this
+# script stops (Ctrl+C, or a TERM to it), it stops only what its own start started — an
+# emulator that was already running (another preview, a manual dev-stack.sh up) keeps running.
+# DEV_STACK=0 serves the files alone (then nothing can sign in).
+STACK="$SITE/scripts/dev-stack.sh"
+if [[ "${DEV_STACK:-1}" != "0" ]]; then
+  mkdir -p "$SITE/.dev"
+  STACK_RECORD="$SITE/.dev/started-by-$$"
+  : > "$STACK_RECORD"
+  trap '"$STACK" stop-recorded "$STACK_RECORD"; rm -f "$STACK_RECORD"' EXIT
+  trap 'exit 130' INT TERM
+  DEV_STACK_RECORD="$STACK_RECORD" "$STACK" up
+fi
+# The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it and the stack.
+cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$OUT" --bind 127.0.0.1 --port "$PORT" &
+SERVER=$!
+trap 'kill -TERM "$SERVER" 2>/dev/null || true; exit 130' INT TERM
+wait "$SERVER"

@@ -43,8 +43,21 @@ same files.
 
 ```bash
 ./sites/wadhu/scripts/run-desktop.sh   # native
-./sites/wadhu/scripts/run-web.sh       # one tree → :8020
+./sites/wadhu/scripts/run-web.sh       # debug tree → :8020, with local sign-in
+./sites/wadhu/scripts/preview-web.sh   # the deploy tree → :8020, with local sign-in
 ```
+
+`preview-web.sh` builds the tree deploy uploads, starts this site's Firebase
+Auth Emulator (project `wadhu-ac8dc`, port 9120; hub 4421, logging 4521) and
+serves http://127.0.0.1:8020. Ctrl+C (or a TERM to the script) stops the server
+and the emulator it started; an emulator that was already running keeps running.
+The emulator listens on 127.0.0.1 only and makes no outside connection. A page on this machine or
+the LAN uses only that emulator and loads no Analytics; wadhu.com uses only
+production (`client/site-env.js`). Emulator accounts stay in
+`sites/wadhu/.dev/` (git-ignored). `DEV_STACK=0` serves without the emulator
+(no sign-in). A busy :8020 is an error, never taken over (checked before any
+build). `run-web.sh` (the debug loop) starts and stops the emulator the same way.
+The emulator alone: `./sites/wadhu/scripts/dev-stack.sh up|down|status`.
 
 ## Deploy
 

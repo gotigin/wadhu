@@ -148,11 +148,60 @@ fn pair_code_issues_app_token_without_prior_auth() {
     assert!(text.contains("wadhu-app-"), "{text}");
     assert!(text.contains("DemoApp"), "{text}");
 
+    // The pair answer names the address this client dialled — reachable from here —
+    // never the LAN IP of a listener bound to 127.0.0.1 (`Client::pair` adopts it).
+    let port = listen.port();
+    let lan_ip = wadhu_sms_gateway::lan::local_ipv4().map(|ip| ip.to_string());
+    for (label, host, want) in [
+        ("HostNoPort", Some("localhost".to_string()), format!("http://localhost:{port}")),
+        ("HostWithPort", Some(format!("127.0.0.1:{port}")), format!("http://127.0.0.1:{port}")),
+        ("NoHostHeader", None, format!("http://127.0.0.1:{port}")),
+    ] {
+        let code = gw.begin_pairing();
+        let answer = pair(listen, &code, label, host.as_deref());
+        let base = json_field(&answer, "base_url").unwrap_or_else(|| panic!("{answer}"));
+        assert_eq!(base, want, "{label}: {answer}");
+        if let Some(ip) = &lan_ip {
+            assert!(!base.contains(ip.as_str()), "{label}: LAN IP {ip} for a loopback listener");
+        }
+        // The client can reach the base it was given, with the token it was given.
+        let token = json_field(&answer, "token").expect("token");
+        let addr: SocketAddr = format!("127.0.0.1:{}", base.rsplit(':').next().unwrap())
+            .parse()
+            .unwrap();
+        let health = http_exchange(addr, &token, "GET", "/v1/health", None);
+        assert!(health.contains("\"ok\":true"), "{label}: {health}");
+    }
+
     drop(gw);
     let _ = std::fs::remove_dir_all(&dir);
     unsafe {
         std::env::remove_var("WADHU_SMS_GATEWAY_DATA");
     }
+}
+
+/// `POST /v1/pair` with an optional Host header; returns the response body.
+fn pair(listen: SocketAddr, code: &str, label: &str, host: Option<&str>) -> String {
+    let body = format!(r#"{{"code":"{code}","label":"{label}"}}"#);
+    let mut stream = TcpStream::connect(listen).expect("connect");
+    stream.set_read_timeout(Some(Duration::from_secs(3))).ok();
+    let host_line = host.map(|h| format!("Host: {h}\r\n")).unwrap_or_default();
+    let req = format!(
+        "POST /v1/pair HTTP/1.1\r\n{host_line}Content-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        body.len()
+    );
+    stream.write_all(req.as_bytes()).unwrap();
+    let mut out = Vec::new();
+    let _ = stream.read_to_end(&mut out);
+    let text = String::from_utf8_lossy(&out).into_owned();
+    text.split("\r\n\r\n").nth(1).unwrap_or("").to_string()
+}
+
+fn json_field(body: &str, key: &str) -> Option<String> {
+    let needle = format!("\"{key}\":\"");
+    let start = body.find(&needle)? + needle.len();
+    let end = body[start..].find('"')?;
+    Some(body[start..start + end].to_string())
 }
 
 #[test]

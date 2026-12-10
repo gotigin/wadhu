@@ -11,6 +11,12 @@ publish = false
 name = "wadhu-connect"
 path = "src/main.rs"
 
+# Development and tests only: fake Meta Graph API + signed webhook replayer
+# (loopback only). Never shipped — the Dockerfile builds `--bin wadhu-connect`.
+[[bin]]
+name = "wadhu-connect-fake-graph"
+path = "src/fake_graph/main.rs"
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

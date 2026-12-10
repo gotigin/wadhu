@@ -1,4 +1,7 @@
 //! Meta Graph API helpers. App secret stays server-side.
+//!
+//! The Graph base comes from the config: Meta's Graph in production, the local fake Graph
+//! (`wadhu-connect-fake-graph`) in development (src/config.rs).
 
 use serde_json::{Value, json};
 
@@ -7,6 +10,7 @@ use crate::config::Config;
 pub struct MetaClient {
     app_id: String,
     app_secret: String,
+    graph_base: String,
     graph_version: String,
 }
 
@@ -15,12 +19,13 @@ impl MetaClient {
         Self {
             app_id: cfg.app_id.clone(),
             app_secret: cfg.app_secret.clone(),
+            graph_base: cfg.graph_base.clone(),
             graph_version: cfg.graph_version.clone(),
         }
     }
 
     fn base(&self) -> String {
-        format!("https://graph.facebook.com/{}", self.graph_version)
+        format!("{}/{}", self.graph_base, self.graph_version)
     }
 
     pub fn exchange_code(&self, code: &str, redirect_uri: Option<&str>) -> GraphResult {

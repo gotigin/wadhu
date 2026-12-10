@@ -1,0 +1,21 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "dev-waba-100",
+      "time": 1765360900,
+      "changes": [
+        {
+          "value": {
+            "event": "APPROVED",
+            "message_template_id": "dev-template-0001",
+            "message_template_name": "wadhu_service_update",
+            "message_template_language": "en_US",
+            "reason": "NONE"
+          },
+          "field": "message_template_status_update"
+        }
+      ]
+    }
+  ]
+}

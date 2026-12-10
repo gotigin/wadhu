@@ -964,7 +964,7 @@ impl MatchEvent for App {
             || self.ui.button(cx, ids!(share_curl_button)).clicked(actions)
         {
             let Some(gw) = &self.gateway else { return };
-            let base = lan::listen_base_url(gw.handle.listen.port());
+            let base = lan::listen_base_url(gw.handle.listen);
             let token = gw.operator_token();
             let curl = format!(
                 "curl -s -H \"X-Api-Key: {token}\" -H 'Content-Type: application/json' \\\n  -d '{{\"to\":\"+15551212\",\"body\":\"hello\",\"idempotency_key\":\"demo-1\"}}' \\\n  {base}/v1/messages"
@@ -1072,7 +1072,7 @@ impl App {
         let (pending, submitted, failed) = gw.handle.outbox.counts();
         let listen = gw.handle.listen;
         let token = gw.operator_token();
-        let base = lan::listen_base_url(listen.port());
+        let base = lan::listen_base_url(listen);
 
         self.ui.label(cx, ids!(live_badge)).set_text(cx, "LIVE");
         self.ui

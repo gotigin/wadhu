@@ -40,7 +40,7 @@ public/
 ```
 
 Deploy: `./sites/wadhu/scripts/deploy-firebase.sh` (project `wadhu-ac8dc`).
-Local: `./sites/wadhu/scripts/run-web.sh`. Details: [`sites/wadhu/README.md`](../sites/wadhu/README.md).
+Local: `./sites/wadhu/scripts/preview-web.sh` (the deploy tree) or `./sites/wadhu/scripts/run-web.sh` (debug loop) — both on :8020 with this site's own Auth Emulator (:9120), so local pages never touch production Auth or Analytics. Details: [`sites/wadhu/README.md`](../sites/wadhu/README.md).
 
 The SPA is one scroll: hero (*Wadhu means more*) → what the brand is → reuse → products (SMS Gateway, SMS Relay, Wadhu Connect) → names → close. Desktop nav opens `/privacy`, `/terms`, `/cancellation`, `/about`, and `/account` in the same tab on the web (`OpenUrlInPlace::Yes`); phone keeps four short tabs (Privacy · Terms · About · Account) and Cancellation lives in the closing band. Connect stays a separate host. Legal is not an in-app Makepad route.
 

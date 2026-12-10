@@ -50,6 +50,8 @@
 .env.*
 !.env.example
 !**/.env.example
+# Development-only templates with fake values (e.g. apps/wadhu-connect/.env.development.example)
+!**/.env.development.example
 
 # OS / editor noise
 .DS_Store
@@ -77,3 +79,6 @@ Desktop.ini
 **/*.profraw
 **/flamegraph.svg
 .tmp/
+
+# Local dev stack state (sites/<site>/scripts/dev-stack.sh): emulator accounts, logs, PIDs
+sites/*/.dev/

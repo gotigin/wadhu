@@ -1,8 +1,14 @@
 // Firebase web app for wadhu.com — Analytics + Auth.
 // Bundled into static/js/firebase-init.js and reused by account.js.
+//
+// Modes (never mixed — client/site-env.js, rule in sites/_shared/client/dev-mode.js):
+//   Production (the real domain) → real Auth and Analytics.
+//   Local / private LAN page → Auth Emulator on the same host (:9120), no Analytics.
+import { AUTH_EMULATOR, LOCAL_DEV } from "./site-env.js";
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import {
+  connectAuthEmulator,
   getAuth,
   onAuthStateChanged,
   GoogleAuthProvider,
@@ -25,11 +31,17 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+if (AUTH_EMULATOR) {
+  connectAuthEmulator(auth, AUTH_EMULATOR, { disableWarnings: true });
+}
+
 let analytics = null;
-try {
-  analytics = getAnalytics(app);
-} catch {
-  // Analytics may fail in some local/offline contexts; Auth still works.
+if (!LOCAL_DEV) {
+  try {
+    analytics = getAnalytics(app);
+  } catch {
+    // Analytics may fail in some offline contexts; Auth still works.
+  }
 }
 
 function chipLabel(user) {

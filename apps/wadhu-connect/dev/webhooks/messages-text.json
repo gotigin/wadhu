@@ -1,0 +1,35 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "dev-waba-100",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "15555550100",
+              "phone_number_id": "dev-phone-200"
+            },
+            "contacts": [
+              {
+                "profile": { "name": "Dev Test Customer" },
+                "wa_id": "15555550199"
+              }
+            ],
+            "messages": [
+              {
+                "from": "15555550199",
+                "id": "wamid.DEV-INBOUND-0001",
+                "timestamp": "1765360800",
+                "text": { "body": "Hello from the webhook replayer (fake event)" },
+                "type": "text"
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}

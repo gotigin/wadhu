@@ -1,3 +1,11 @@
+// Wadhu Connect onboard page.
+//
+// Dev = local, release = production (docs/DEV.md): the server's build mode
+// (/api/config `mode`) picks the SDK (`sdkUrl`: Meta's in production, the local
+// stub /dev/fb-sdk-stub.js in development) and which window may post the
+// Embedded Signup result; the page's own host picks the wadhu.com links (a
+// loopback or private-network page links the local site preview on :8020).
+
 const statusEl = document.getElementById('status');
 const logEl = document.getElementById('log');
 const readyMsg = document.getElementById('ready-msg');
@@ -9,6 +17,10 @@ const templateSelect = document.getElementById('template-select');
 const sendTemplateBtn = document.getElementById('send-template');
 const createTemplateBtn = document.getElementById('create-template');
 const pathLabel = document.getElementById('path-label');
+const modeBadge = document.getElementById('mode-badge');
+
+/** Local wadhu.com preview (sites/wadhu/scripts/preview-web.sh) on the page's host. */
+const LOCAL_SITE_PORT = 8020;
 
 let config = null;
 let lastSession = null;
@@ -65,9 +77,59 @@ function log(label, value) {
   logEl.textContent = line + logEl.textContent;
 }
 
+/**
+ * True for a loopback or private-network host name. The same rule as
+ * isLocalHost in sites/_shared/client/dev-mode.js — keep the two in step.
+ */
+function isLocalHost(host) {
+  const h = String(host || '').toLowerCase().replace(/^\[|\]$/g, '');
+  if (h === 'localhost' || h.endsWith('.localhost')) return true;
+  if (h === '::1') return true;
+  if (/^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
+  const m = /^172\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(h);
+  if (m) {
+    const second = Number(m[1]);
+    return second >= 16 && second <= 31;
+  }
+  return false;
+}
+
+/** This page's host for a URL on the same machine ("" on a production page). */
+function localPageHost() {
+  const h = String(location.hostname || '');
+  if (!isLocalHost(h)) return '';
+  const bare = h.replace(/^\[|\]$/g, '');
+  return bare.includes(':') ? `[${bare}]` : bare;
+}
+
+/** Meta's windows (the Embedded Signup popup): facebook.com and its subdomains, https only. */
+function isMetaOrigin(origin) {
+  return /^https:\/\/([a-z0-9-]+\.)*facebook\.com$/i.test(String(origin || ''));
+}
+
+/** A local page links the local site preview and this local Connect, never production. */
+function setLocalLinks() {
+  const host = localPageHost();
+  if (!host) return;
+  const site = `http://${host}:${LOCAL_SITE_PORT}/`;
+  for (const id of ['back-wadhu', 'footer-wadhu']) {
+    const a = document.getElementById(id);
+    if (a) a.href = site;
+  }
+  const footerWadhu = document.getElementById('footer-wadhu');
+  if (footerWadhu) footerWadhu.textContent = `${host}:${LOCAL_SITE_PORT} (local wadhu.com)`;
+  const footerConnect = document.getElementById('footer-connect');
+  if (footerConnect) {
+    footerConnect.href = `${location.origin}/onboard`;
+    footerConnect.textContent = `${location.host} (local Connect)`;
+  }
+}
+
 function setPathLabel() {
   if (!pathLabel) return;
-  const host = location.host || 'connect.wadhu.com';
+  const host = location.host;
   const path = location.pathname === '/' ? '/onboard' : location.pathname;
   pathLabel.textContent = `${host}${path}`;
   // Keep the address bar on /onboard when opened at /
@@ -75,14 +137,55 @@ function setPathLabel() {
     history.replaceState(null, '', '/onboard');
     pathLabel.textContent = `${host}/onboard`;
   }
-  const back = document.getElementById('back-wadhu');
-  if (back) {
-    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
-      back.href = `${location.protocol}//${location.hostname}:8020/`;
-    } else {
-      back.href = 'https://wadhu.com/';
-    }
+  setLocalLinks();
+}
+
+/** Development build: say so on the page and drop the production-number hints. */
+function showMode(json) {
+  if (json.mode !== 'development') return;
+  if (modeBadge) {
+    modeBadge.hidden = false;
+    modeBadge.textContent = 'DEV · fake Meta (local only)';
   }
+  const onboardHint = document.getElementById('onboard-hint');
+  if (onboardHint) {
+    onboardHint.textContent =
+      'Development build: Launch runs a local stub of Embedded Signup (no Meta popup), ' +
+      'and every Graph call goes to the local fake Graph. Nothing reaches Meta.';
+  }
+  const sendHint = document.getElementById('send-hint');
+  if (sendHint) {
+    sendHint.textContent =
+      'Development build: sends go to the fake Graph and reach nobody. Use a test ' +
+      'number such as 15555550199.';
+  }
+}
+
+/** Load the SDK the server names (Meta's or the development stub) once FB.init is ready. */
+function loadSdk(json) {
+  if (!json.sdkUrl) return;
+  window.fbAsyncInit = function fbAsyncInit() {
+    window.FB.init({
+      appId: json.appId,
+      autoLogAppEvents: true,
+      xfbml: true,
+      version: json.graphVersion,
+    });
+    launchBtn.disabled = false;
+  };
+  if (window.FB) {
+    window.fbAsyncInit();
+    return;
+  }
+  const script = document.createElement('script');
+  script.async = true;
+  script.defer = true;
+  script.crossOrigin = 'anonymous';
+  script.src = json.sdkUrl;
+  script.addEventListener('error', () => {
+    readyMsg.textContent = 'Could not load the Embedded Signup SDK. Reload to try again.';
+  });
+  document.body.append(script);
 }
 
 async function api(path, options) {
@@ -106,38 +209,43 @@ async function init() {
   const { json } = await api('/api/config');
   config = json;
   showStatus(json);
+  showMode(json);
 
   if (!json.ready) {
-    readyMsg.textContent = `Server needs ${(json.missing || []).join(', ')} in .env before launch.`;
+    const where = json.mode === 'development' ? '.env.development' : 'the server env';
+    readyMsg.textContent = `Server needs ${(json.missing || []).join(', ')} in ${where} before launch.`;
     launchBtn.disabled = true;
     return;
   }
 
   const coexistence =
     new URLSearchParams(location.search).get('coexistence') === '1';
-  readyMsg.textContent = coexistence
-    ? 'Ready. Launch opens coexistence Embedded Signup (WhatsApp Business app number).'
-    : 'Ready. Launch opens Cloud API Embedded Signup. Use business number +91 75740 67702 — not the personal WhatsApp Business app number.';
+  if (json.mode === 'development') {
+    readyMsg.textContent = coexistence
+      ? 'Ready (development). Launch runs the local stub of coexistence Embedded Signup.'
+      : 'Ready (development). Launch runs the local stub of Embedded Signup against the fake Graph.';
+  } else {
+    readyMsg.textContent = coexistence
+      ? 'Ready. Launch opens coexistence Embedded Signup (WhatsApp Business app number).'
+      : 'Ready. Launch opens Cloud API Embedded Signup. Use business number +91 75740 67702 — not the personal WhatsApp Business app number.';
+  }
   config.coexistenceEnabled = coexistence;
-  launchBtn.disabled = false;
+  // Enabled by fbAsyncInit once the SDK is up.
+  launchBtn.disabled = true;
   loadTemplates().catch((err) => {
     sendResult.textContent = String(err);
   });
+  loadSdk(json);
+}
 
-  window.fbAsyncInit = function fbAsyncInit() {
-    window.FB.init({
-      appId: json.appId,
-      autoLogAppEvents: true,
-      xfbml: true,
-      version: json.graphVersion,
-    });
-  };
-
-  if (window.FB) window.fbAsyncInit();
+/** Production: only Meta's popup. Development: the stub posts from this page's own origin. */
+function trustedSignupOrigin(origin) {
+  if (config?.mode === 'development') return origin === location.origin;
+  return isMetaOrigin(origin);
 }
 
 window.addEventListener('message', async (event) => {
-  if (!String(event.origin || '').endsWith('facebook.com')) return;
+  if (!trustedSignupOrigin(event.origin)) return;
   let data = event.data;
   try {
     data = typeof data === 'string' ? JSON.parse(data) : data;
@@ -175,6 +283,10 @@ async function completeOnboarding(code) {
 
 function launchWhatsAppSignup() {
   if (!config?.configId) return;
+  if (!window.FB) {
+    log('Embedded Signup SDK not loaded yet', { sdkUrl: config?.sdkUrl });
+    return;
+  }
   window.FB.login(
     (response) => {
       if (response?.authResponse?.code) {

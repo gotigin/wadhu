@@ -14,6 +14,7 @@
     <header class="top">
       <a class="back" id="back-wadhu" href="https://wadhu.com/">← Wadhu</a>
       <p class="path" id="path-label">connect.wadhu.com/onboard</p>
+      <p class="mode-badge" id="mode-badge" hidden></p>
     </header>
 
     <main id="main">
@@ -48,7 +49,7 @@
 
       <section class="panel">
         <h2>Onboard</h2>
-        <p class="hint">
+        <p class="hint" id="onboard-hint">
           When Meta’s popup appears, select the existing Cloud API number
           <strong>+91 75740 67702</strong> (Gotigin). Do <em>not</em> enter the
           personal WhatsApp Business app number (+91 99677…). Coexistence for
@@ -82,7 +83,7 @@
               <option value="">Loading templates…</option>
             </select>
           </label>
-          <p class="hint">
+          <p class="hint" id="send-hint">
             A template messages someone who has not written to +91 75740 67702.
             Reply only works after they have.
           </p>
@@ -105,8 +106,8 @@
       </section>
 
       <footer class="hint">
-        <a href="https://wadhu.com/">wadhu.com</a> ·
-        <a href="https://connect.wadhu.com/">connect.wadhu.com</a><br />
+        <a id="footer-wadhu" href="https://wadhu.com/">wadhu.com</a> ·
+        <a id="footer-connect" href="https://connect.wadhu.com/">connect.wadhu.com</a><br />
         <a href="/privacy">Privacy</a> ·
         <a href="/terms">Terms</a> ·
         <a href="/data-deletion">Data deletion</a> ·
@@ -115,7 +116,7 @@
       </footer>
     </main>
 
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <!-- app.js loads the SDK /api/config names: Meta's in production, a local stub in development. -->
     <script src="/app.js" type="module"></script>
   </body>
 </html>
