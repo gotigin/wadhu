@@ -9,6 +9,7 @@ vendor
 **/node_modules
 **/data
 **/.env
+**/.env.*
 sites
 templates
 research_notes
@@ -23,3 +24,5 @@ apps/wadhu-sms-relay
 apps/wadhu-sms-client-demo
 apps/wadhu-connect/data
 apps/wadhu-connect/assets
+# Development-only: SDK stub + webhook fixtures (the image builds --bin wadhu-connect only)
+apps/wadhu-connect/dev
