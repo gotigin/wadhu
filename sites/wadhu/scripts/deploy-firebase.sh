@@ -23,6 +23,10 @@ for arg in "$@"; do
   esac
 done
 
+# Dev = complete local, deploy = complete production: refuse to deploy if the local/production
+# switch is broken (scripts/check-site-dev-prod.sh — static, no network; also run on --dry-run).
+"$ROOT/scripts/check-site-dev-prod.sh"
+
 export PATH="${HOME}/.local/bin:${PATH}"
 
 if ! command -v firebase >/dev/null 2>&1; then

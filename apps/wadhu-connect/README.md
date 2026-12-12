@@ -41,11 +41,27 @@ customers as that client’s number. Start at
 ## Run locally
 
 ```bash
-cd apps/wadhu-connect
-cp -n .env.example .env
 cargo wadhu-connect-dev
-# → http://127.0.0.1:3847/privacy
+# → http://127.0.0.1:3847/onboard   (also /privacy, /v1/health)
 ```
+
+A development run talks only to local services. The first run creates
+`apps/wadhu-connect/.env.development` from the committed `.env.development.example`
+(every Meta value in it is fake), starts the fake Meta Graph
+(`wadhu-connect-fake-graph`, on `META_GRAPH_BASE` = `127.0.0.1:3848`) and serves the
+onboard page with a local stub in place of Meta's SDK — nothing reaches Meta, and
+Connect refuses Meta's Graph host in a development build. `.env` is a different file:
+it holds the **production** credentials that `scripts/deploy-cloudrun.sh` deploys. A
+development run never reads it — do not create one for local work.
+
+Replay signed sample webhooks (fake ids) against the local Connect:
+
+```bash
+cargo run -p wadhu-connect --bin wadhu-connect-fake-graph -- replay --list
+cargo run -p wadhu-connect --bin wadhu-connect-fake-graph -- replay messages-text
+```
+
+Rules and the guard: [`docs/DEV.md` § Dev = local, release = production](../../docs/DEV.md#dev--local-release--production).
 
 ## Deploy (connect.wadhu.com)
 

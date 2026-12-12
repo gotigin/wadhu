@@ -104,6 +104,43 @@ WADHU_APP_LABEL="<Label> Dev"                # production: "<Label>"
 - Production Windows builds get the GUI subsystem (`wadhu_hide_console`
   cfg from `build.rs`); development keeps the console for logs.
 
+## Dev = local, release = production
+
+Owner rule (2026-12-10), for every app and site: what runs locally talks only to services on
+this machine or the LAN; what is released or deployed talks only to production. Never mixed.
+
+- **The signal is `WADHU_ENV`**, baked at build time (`build.rs` → `identity::ENV`,
+  `identity::is_development()`). Never `cfg!(debug_assertions)` or a runtime variable: the
+  Windows dev package is built `--release` and the Android dev profile inherits `release`,
+  so those would pick production in a dev build.
+- **wadhu.com** — a page decides by its own host (`sites/_shared/client/dev-mode.js`): only
+  the site's production hosts (`client/site-env.js`) use production; any other host uses this
+  site's Firebase Auth Emulator (:9120) and loads no Analytics. `sites/wadhu/scripts/preview-web.sh`
+  and `run-web.sh` start the emulator (`sites/wadhu/scripts/dev-stack.sh`) and stop what they
+  started. The emulator runs offline (its own Firebase CLI config, no usage reporting, no
+  update check, no Google metadata probe).
+- **Wadhu Connect** — `cargo wadhu-connect-dev` uses `apps/wadhu-connect/.env.development`
+  (fake Meta values, created from `.env.development.example`), the fake Graph on
+  `127.0.0.1:3848` and a stub of Meta's SDK; it never reads `.env` (production credentials
+  for `apps/wadhu-connect/scripts/deploy-cloudrun.sh`). A production build refuses the fake
+  values, a local `PUBLIC_ORIGIN` and any Graph host but `graph.facebook.com`; the image is
+  built with `WADHU_ENV=production`. Webhooks: replay signed fixtures locally
+  (`wadhu-connect-fake-graph replay`), never through a tunnel.
+- **SMS Gateway / Relay / Client demo** — local by design (LAN, Bluetooth, a self-hosted
+  relay; no Gotigin-hosted endpoint). Dev reachability: desktop gateway `127.0.0.1:18765`;
+  relay `cargo wadhu-sms-relay-dev` on `127.0.0.1:9876`; the Android emulator reaches this PC as
+  `10.0.2.2`; a USB phone through `adb reverse tcp:<port> tcp:<port>`; a Wi-Fi phone through
+  this PC's LAN IP with `SMS_RELAY_BIND=0.0.0.0:9876` (table in
+  [`apps/wadhu-sms-relay/README.md`](../apps/wadhu-sms-relay/README.md)). A dev gateway on a
+  phone with a SIM still sends real SMS — use your own numbers.
+- **Guards** — `./scripts/check-dev-endpoints.sh` (app sources and release artifacts: Meta and
+  Connect production hosts only in the switch files; no dev endpoint in a release build) and
+  `./scripts/check-site-dev-prod.sh` (wadhu.com: the switch, its ports, bundles built from
+  `client/`, local servers that start the emulator).
+- **Not local by nature** (use the fakes above; the real thing only as an owner-approved
+  production check): Meta Graph / WhatsApp Cloud API, Embedded Signup and Meta's webhooks,
+  real SIM SMS, Bluetooth radios, Play Store, Cloud Run.
+
 ## Icons
 
 ```bash
