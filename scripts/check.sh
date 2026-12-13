@@ -28,17 +28,9 @@ step "bash -n tracked scripts" bash -c '
   exit "$fail"
 '
 
-step "refuse .env in connect tests" bash -c '
-  if git grep -n "apps/wadhu-connect/.env\"" -- "apps/wadhu-connect" "scripts" 2>/dev/null \
-    | grep -vE "\.env\.development|\.env\.example|#|\.md" \
-    | grep -q .; then
-    echo "FAIL: wadhu-connect tests/scripts must not open apps/wadhu-connect/.env" >&2
-    git grep -n "apps/wadhu-connect/.env" -- apps/wadhu-connect scripts | head -20 >&2
-    exit 1
-  fi
-  exit 0
-'
-
+# Production `.env` is for Cloud Run deploy only. Development / tests use
+# `.env.development` (and the committed example). `dev_flow` asserts a
+# production-shaped `.env` beside the app is never read as config.
 step "wadhu-connect dev_flow" cargo test -p wadhu-connect --test dev_flow
 
 if cargo metadata --no-deps --format-version 1 2>/dev/null | grep -q '"name":"wadhu-sms-gateway"'; then
