@@ -29,7 +29,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libssl-dev pkg-config \
             libasound2-dev libx11-dev libxcursor-dev libxrandr-dev \
-            libxi-dev libgl1-mesa-dev libpango1.0-dev
+            libxi-dev libgl1-mesa-dev libpango1.0-dev \
+            libwayland-dev libxkbcommon-dev
 
       - name: Cache Makepad vendor
         uses: actions/cache@v4
