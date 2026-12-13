@@ -6,6 +6,7 @@
 #
 #   ./sites/wadhu/scripts/deploy-firebase.sh
 #   ./sites/wadhu/scripts/deploy-firebase.sh --dry-run
+# Real upload: clean main + type Firebase project id at the prompt (deploy lock).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -14,6 +15,12 @@ OUT="$SITE/public"
 LEGAL="$ROOT/docs/legal"
 WASM_PKG="$ROOT/target/makepad-wasm-app/release/wadhu-site"
 DRY=0
+
+PROJECT="$(sed -n 's/.*"default"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$SITE/.firebaserc" 2>/dev/null | head -1)"
+if [[ -z "$PROJECT" ]]; then
+  echo "error: no default project in ${SITE#"$ROOT"/}/.firebaserc" >&2
+  exit 1
+fi
 
 for arg in "$@"; do
   case "$arg" in
@@ -26,6 +33,11 @@ done
 # Dev = complete local, deploy = complete production: refuse to deploy if the local/production
 # switch is broken (scripts/check-site-dev-prod.sh — static, no network; also run on --dry-run).
 "$ROOT/scripts/check-site-dev-prod.sh"
+
+# Deploy lock before any build/upload.
+# shellcheck source=../../../scripts/require-deploy-lock.sh
+source "$ROOT/scripts/require-deploy-lock.sh"
+require_deploy_lock "$DRY" "$PROJECT" "$ROOT"
 
 export PATH="${HOME}/.local/bin:${PATH}"
 
@@ -184,7 +196,6 @@ if grep -q '^# Moved' "$OUT/privacy.md" 2>/dev/null; then
 fi
 test -f "$LEGAL/PRIVACY.md"
 
-PROJECT="$(jq -r '.projects.default' "$SITE/.firebaserc")"
 echo "4/4 Deploy Firebase Hosting → ${PROJECT} (one site: / + /privacy …)"
 cd "$SITE"
 # Always pass --project so a leftover `firebase use` elsewhere cannot hijack this deploy.

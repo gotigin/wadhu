@@ -6,7 +6,11 @@ alwaysApply: true
 # Ask before deploy
 
 Never run Firebase Hosting deploy, `./sites/*/scripts/deploy-firebase.sh`,
-`firebase deploy`, or other cloud deploys unless the user explicitly asks in
-this turn (or clearly answers yes when you ask).
+`firebase deploy`, Cloud Run (`deploy-cloudrun.sh`), or other cloud deploys
+unless the user explicitly asks in this turn (or clearly answers yes when you
+ask).
+
+Even then, `scripts/require-deploy-lock.sh` refuses agent sessions, dirty
+trees, and non-`main` HEAD. Agents cannot type the project/service name.
 
 Default: build and verify locally; leave deploy for when they say so.
