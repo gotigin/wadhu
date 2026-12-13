@@ -28,6 +28,10 @@ step "bash -n tracked scripts" bash -c '
   exit "$fail"
 '
 
+if [[ ! -d "$ROOT/vendor/makepad/widgets" ]]; then
+  step "setup-makepad" "$ROOT/scripts/setup-makepad.sh"
+fi
+
 # Production `.env` is for Cloud Run deploy only. Development / tests use
 # `.env.development` (and the committed example). `dev_flow` asserts a
 # production-shaped `.env` beside the app is never read as config.
