@@ -1,7 +1,8 @@
 //! `replay`: POST sample webhook events to a local Connect's `/webhook`, signed like Meta
 //! signs them — `X-Hub-Signature-256: sha256=<hex HMAC-SHA256 of the body, keyed with the
 //! app secret>` (verified by `verify_signature` in src/http.rs) — then read back from
-//! Connect's `/api/status` whether it accepted the signature.
+//! Connect's `/api/status` (with `X-Wadhu-Ops-Token`) whether it accepted the signature.
+//! A bad or missing signature must get HTTP 401 and must not be logged.
 //!
 //! Local targets only: a loopback or private-network Connect, never a public host.
 
@@ -59,6 +60,13 @@ pub fn run(mut args: Vec<String>) -> i32 {
         );
         return 2;
     };
+    let Some(ops_token) = dev.get("WEBHOOK_VERIFY_TOKEN") else {
+        eprintln!(
+            "replay: no WEBHOOK_VERIFY_TOKEN (needed to read /api/status); looked in {}",
+            dev.file.display()
+        );
+        return 2;
+    };
     let to = to.unwrap_or_else(|| match dev.get("PUBLIC_ORIGIN") {
         Some(origin) => format!("{}/webhook", origin.trim_end_matches('/')),
         None => "http://127.0.0.1:3847/webhook".into(),
@@ -99,7 +107,7 @@ pub fn run(mut args: Vec<String>) -> i32 {
                 continue;
             }
         };
-        if !replay_one(&to, &origin, name, &body, &key, !bad_signature) {
+        if !replay_one(&to, &origin, name, &body, &key, &ops_token, !bad_signature) {
             failures += 1;
         }
     }
@@ -142,33 +150,57 @@ fn sign(key: &str, body: &[u8]) -> String {
 }
 
 /// Posts one event and checks what Connect logged. True when the outcome is the expected one.
-fn replay_one(to: &str, origin: &str, name: &str, body: &[u8], key: &str, expect_verified: bool) -> bool {
+fn replay_one(
+    to: &str,
+    origin: &str,
+    name: &str,
+    body: &[u8],
+    key: &str,
+    ops_token: &str,
+    expect_verified: bool,
+) -> bool {
     let signature = format!("sha256={}", sign(key, body));
     let posted = ureq::post(to)
         .set("Content-Type", "application/json")
         .set("X-Hub-Signature-256", &signature)
         .send_bytes(body);
-    match posted {
+    let post_status = match posted {
         Ok(resp) => {
             let status = resp.status();
             let text = resp.into_string().unwrap_or_default();
             println!("replay {name}: POST {to} -> {status} {}", text.trim());
+            status
         }
         Err(ureq::Error::Status(status, resp)) => {
             let text = resp.into_string().unwrap_or_default();
             println!("replay {name}: POST {to} -> {status} {}", text.trim());
-            return false;
+            status
         }
         Err(e) => {
             println!("replay {name}: POST {to} failed: {e}");
             return false;
         }
+    };
+
+    if !expect_verified {
+        // Bad signature must be refused and not logged.
+        if post_status == 401 {
+            println!("replay {name}: Connect refused bad signature (401) — verified=false (signature mismatch)");
+            return true;
+        }
+        println!("replay {name}: expected 401 for bad signature, got {post_status}");
+        return false;
     }
 
-    // Connect answers 200 either way and logs whether the signature held; read it back.
+    if post_status != 200 {
+        println!("replay {name}: expected 200 for good signature, got {post_status}");
+        return false;
+    }
+
     let sent: Option<Value> = serde_json::from_slice(body).ok();
     let status_url = format!("{origin}/api/status");
     let logged = ureq::get(&status_url)
+        .set("X-Wadhu-Ops-Token", ops_token)
         .call()
         .ok()
         .and_then(|r| r.into_json::<Value>().ok())
@@ -188,9 +220,9 @@ fn replay_one(to: &str, origin: &str, name: &str, body: &[u8], key: &str, expect
                 .unwrap_or("?");
             println!(
                 "replay {name}: Connect logged it with verified={verified} ({reason}){}",
-                if verified == expect_verified { "" } else { " — NOT what was expected" }
+                if verified { "" } else { " — NOT what was expected" }
             );
-            verified == expect_verified
+            verified
         }
         None => {
             println!("replay {name}: could not find the event in {status_url} recentWebhooks");

@@ -18,12 +18,43 @@ const sendTemplateBtn = document.getElementById('send-template');
 const createTemplateBtn = document.getElementById('create-template');
 const pathLabel = document.getElementById('path-label');
 const modeBadge = document.getElementById('mode-badge');
+const opsTokenInput = document.getElementById('ops-token');
+const opsTokenSave = document.getElementById('ops-token-save');
+const opsTokenClear = document.getElementById('ops-token-clear');
+const opsTokenMsg = document.getElementById('ops-token-msg');
 
 /** Local wadhu.com preview (sites/wadhu/scripts/preview-web.sh) on the page's host. */
 const LOCAL_SITE_PORT = 8020;
+const OPS_TOKEN_KEY = 'wadhuConnectOpsToken';
 
 let config = null;
 let lastSession = null;
+
+function opsToken() {
+  try {
+    return (sessionStorage.getItem(OPS_TOKEN_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+function setOpsToken(value) {
+  const v = (value || '').trim();
+  try {
+    if (v) sessionStorage.setItem(OPS_TOKEN_KEY, v);
+    else sessionStorage.removeItem(OPS_TOKEN_KEY);
+  } catch {
+    // private mode / blocked storage — still use in-memory for this page load
+  }
+  if (opsTokenInput && document.activeElement !== opsTokenInput) {
+    opsTokenInput.value = v ? '••••••••' : '';
+  }
+  if (opsTokenMsg) {
+    opsTokenMsg.textContent = v
+      ? 'Token set for this browser session. Status / send / onboard will send it as X-Wadhu-Ops-Token.'
+      : 'No token in this session. Protected API calls return 401 until you paste one.';
+  }
+}
 
 /** Never paint phone numbers or tokens into the on-page dumps. */
 function redact(value) {
@@ -189,11 +220,28 @@ function loadSdk(json) {
 }
 
 async function api(path, options) {
+  const headers = {
+    'Content-Type': 'application/json',
+    ...((options && options.headers) || {}),
+  };
+  // /api/config stays public. Everything else under /api and /v1/messages needs the ops token.
+  const needsOps =
+    path !== '/api/config' &&
+    (path.startsWith('/api/') || path === '/v1/messages');
+  const token = opsToken();
+  if (needsOps && token) {
+    headers['X-Wadhu-Ops-Token'] = token;
+  }
+  const { headers: _ignore, ...rest } = options || {};
   const res = await fetch(path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
+    ...rest,
+    headers,
   });
   const json = await res.json().catch(() => ({}));
+  if (res.status === 401 && needsOps && opsTokenMsg) {
+    opsTokenMsg.textContent =
+      'Unauthorized (401). Paste the current WEBHOOK_VERIFY_TOKEN and click Use for this session.';
+  }
   return { ok: res.ok, status: res.status, json };
 }
 
@@ -205,6 +253,27 @@ async function refreshStatus() {
 async function init() {
   setPathLabel();
   document.title = 'Wadhu Connect · Onboard';
+
+  // Restore ops token from sessionStorage (value not painted back into the input).
+  const existing = opsToken();
+  setOpsToken(existing);
+  if (opsTokenInput && existing) {
+    opsTokenInput.placeholder = 'Token set for this session (paste to replace)';
+  }
+  opsTokenSave?.addEventListener('click', async () => {
+    setOpsToken(opsTokenInput?.value || '');
+    if (opsTokenInput) opsTokenInput.value = '';
+    await refreshStatus();
+    loadTemplates().catch(() => {});
+  });
+  opsTokenClear?.addEventListener('click', async () => {
+    setOpsToken('');
+    if (opsTokenInput) {
+      opsTokenInput.value = '';
+      opsTokenInput.placeholder = 'Paste verify token';
+    }
+    showStatus({ ok: false, error: 'ops token cleared' });
+  });
 
   const { json } = await api('/api/config');
   config = json;
