@@ -38,6 +38,30 @@
         </p>
       </header>
 
+      <section id="ops-token-card" class="panel">
+        <h2>Operator token</h2>
+        <p class="hint">
+          Status, onboard, templates and send need the webhook verify token
+          (<code>WEBHOOK_VERIFY_TOKEN</code>). It is kept in this browser session
+          only — never committed to the page or the repository.
+        </p>
+        <label>
+          Token
+          <input
+            id="ops-token"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste verify token"
+          />
+        </label>
+        <div class="actions">
+          <button id="ops-token-save" type="button">Use for this session</button>
+          <button id="ops-token-clear" type="button">Clear</button>
+        </div>
+        <p id="ops-token-msg" class="hint"></p>
+      </section>
+
       <section id="status-card" class="panel">
         <h2>Connection status</h2>
         <p class="hint">

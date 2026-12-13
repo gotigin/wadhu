@@ -75,10 +75,23 @@ fn get_json(port: u16, path: &str) -> (u16, Value) {
 }
 
 fn post_json(port: u16, path: &str, body: &Value) -> (u16, Value) {
+    post_json_headers(port, path, body, &[])
+}
+
+fn post_json_headers(port: u16, path: &str, body: &Value, extra: &[(&str, &str)]) -> (u16, Value) {
     let text = body.to_string();
-    let (s, b) = http(port, "POST", path, Some(text.as_bytes()), &[("Content-Type", "application/json")]);
+    let mut headers = vec![("Content-Type", "application/json")];
+    headers.extend_from_slice(extra);
+    let (s, b) = http(port, "POST", path, Some(text.as_bytes()), &headers);
     (s, serde_json::from_str(&b).unwrap_or(Value::Null))
 }
+
+fn get_json_headers(port: u16, path: &str, extra: &[(&str, &str)]) -> (u16, Value) {
+    let (s, b) = http(port, "GET", path, None, extra);
+    (s, serde_json::from_str(&b).unwrap_or(Value::Null))
+}
+
+const OPS: &[(&str, &str)] = &[("X-Wadhu-Ops-Token", "wadhu-dev-fake-verify-token")];
 
 fn wait_until(what: &str, mut ok: impl FnMut() -> bool) {
     let start = Instant::now();
@@ -240,15 +253,34 @@ fn development_flow() {
     assert_eq!(status, 200);
     assert!(stub.contains("WA_EMBEDDED_SIGNUP") && stub.contains("__wadhuDevStub"));
 
-    // Embedded Signup as the stub plays it: the session message, then the code.
+    // Without the ops token, mutation / status routes refuse and write nothing.
     let session = json!({
         "type": "WA_EMBEDDED_SIGNUP",
         "event": "FINISH",
         "data": { "phone_number_id": "dev-phone-200", "waba_id": "dev-waba-100", "business_id": "dev-business-300" },
         "version": "3",
     });
-    assert_eq!(post_json(c, "/api/session", &session).0, 200);
-    let (status, done) = post_json(
+    assert_eq!(post_json(c, "/api/session", &session).0, 401);
+    assert_eq!(
+        post_json(
+            c,
+            "/api/complete",
+            &json!({ "code": "dev-fake-code-integration", "phoneNumberId": "dev-phone-200" }),
+        )
+        .0,
+        401
+    );
+    assert_eq!(post_json(c, "/api/send-test", &json!({ "to": "15555550199", "text": "nope" })).0, 401);
+    assert_eq!(get_json(c, "/api/status").0, 401);
+    assert_eq!(get_json(c, "/api/templates").0, 401);
+    assert!(
+        !fx.root.join("data").join("connection.json").exists(),
+        "unauthorized session must not create connection.json"
+    );
+
+    // Embedded Signup as the stub plays it: the session message, then the code.
+    assert_eq!(post_json_headers(c, "/api/session", &session, OPS).0, 200);
+    let (status, done) = post_json_headers(
         c,
         "/api/complete",
         &json!({
@@ -258,6 +290,7 @@ fn development_flow() {
             "businessId": "dev-business-300",
             "finishEvent": "FINISH",
         }),
+        OPS,
     );
     assert_eq!(status, 200, "{done}");
     let r = &done["results"];
@@ -267,16 +300,16 @@ fn development_flow() {
     for probe in ["business_management", "pages_show_list", "pages_read_engagement"] {
         assert_eq!(r["appReviewPrecheck"][probe]["ok"], true, "{probe}: {done}");
     }
-    let (_, status) = get_json(c, "/api/status");
+    let (_, status) = get_json_headers(c, "/api/status", OPS);
     assert_eq!(status["connected"], true, "{status}");
     assert_eq!(status["connection"]["hasBusinessToken"], true, "{status}");
 
     // Templates: create, a duplicate is refused like Meta does, list shows both.
-    let (status, created) = post_json(c, "/api/templates", &json!({}));
+    let (status, created) = post_json_headers(c, "/api/templates", &json!({}), OPS);
     assert_eq!(status, 200, "{created}");
-    let (status, again) = post_json(c, "/api/templates", &json!({}));
+    let (status, again) = post_json_headers(c, "/api/templates", &json!({}), OPS);
     assert_eq!(status, 502, "duplicate template must fail: {again}");
-    let (_, listed) = get_json(c, "/api/templates");
+    let (_, listed) = get_json_headers(c, "/api/templates", OPS);
     let names: Vec<&str> = listed["templates"]
         .as_array()
         .map(|a| a.iter().filter_map(|t| t["name"].as_str()).collect())
@@ -284,35 +317,82 @@ fn development_flow() {
     assert!(names.contains(&"hello_world") && names.contains(&"wadhu_service_update"), "{listed}");
 
     // Sends reach the fake Graph only.
-    let (status, sent) = post_json(c, "/api/send-test", &json!({ "to": "15555550199", "text": "dev test" }));
+    let (status, sent) =
+        post_json_headers(c, "/api/send-test", &json!({ "to": "15555550199", "text": "dev test" }), OPS);
     assert_eq!(status, 200, "{sent}");
     assert!(sent["graph"]["json"]["messages"][0]["id"].as_str().unwrap_or("").starts_with("wamid.DEV-"), "{sent}");
-    let (status, sent) = post_json(
+    let (status, sent) = post_json_headers(
         c,
         "/api/send-test",
         &json!({ "to": "15555550199", "template": "wadhu_service_update", "language": "en_US" }),
+        OPS,
     );
     assert_eq!(status, 200, "{sent}");
     assert_eq!(sent["kind"], "template");
-    let (status, _) = post_json(c, "/api/send-test", &json!({ "to": "15555550199", "template": "no_such_template" }));
+    let (status, _) = post_json_headers(
+        c,
+        "/api/send-test",
+        &json!({ "to": "15555550199", "template": "no_such_template" }),
+        OPS,
+    );
     assert_eq!(status, 502, "unknown template must fail");
 
-    // Signed webhook, by hand: accepted with the dev secret, rejected with another key.
+    // Webhook: signed with the dev secret → 200 and logged; wrong/missing signature → 401, not logged.
     let fixture = fs::read(Path::new(MANIFEST).join("dev/webhooks/messages-text.json")).unwrap();
-    for (secret, verified) in [("wadhu-dev-fake-app-secret", true), ("prod-secret-must-not-be-read", false)] {
-        let sig = sign(secret, &fixture);
-        let (status, _) = http(
-            c,
-            "POST",
-            "/webhook",
-            Some(&fixture),
-            &[("Content-Type", "application/json"), ("X-Hub-Signature-256", &sig)],
-        );
-        assert_eq!(status, 200);
-        let (_, st) = get_json(c, "/api/status");
-        let last = st["recentWebhooks"].as_array().and_then(|a| a.last()).cloned().unwrap_or_default();
-        assert_eq!(last["verified"], verified, "{last}");
-    }
+    let before = get_json_headers(c, "/api/status", OPS)
+        .1["recentWebhooks"]
+        .as_array()
+        .map(|a| a.len())
+        .unwrap_or(0);
+
+    let (status, _) = http(
+        c,
+        "POST",
+        "/webhook",
+        Some(&fixture),
+        &[("Content-Type", "application/json")],
+    );
+    assert_eq!(status, 401, "unsigned webhook must be refused");
+
+    let bad_sig = sign("prod-secret-must-not-be-read", &fixture);
+    let (status, _) = http(
+        c,
+        "POST",
+        "/webhook",
+        Some(&fixture),
+        &[
+            ("Content-Type", "application/json"),
+            ("X-Hub-Signature-256", &bad_sig),
+        ],
+    );
+    assert_eq!(status, 401, "bad webhook signature must be refused");
+
+    let after_bad = get_json_headers(c, "/api/status", OPS)
+        .1["recentWebhooks"]
+        .as_array()
+        .map(|a| a.len())
+        .unwrap_or(0);
+    assert_eq!(after_bad, before, "failed webhooks must not be logged");
+
+    let good_sig = sign("wadhu-dev-fake-app-secret", &fixture);
+    let (status, _) = http(
+        c,
+        "POST",
+        "/webhook",
+        Some(&fixture),
+        &[
+            ("Content-Type", "application/json"),
+            ("X-Hub-Signature-256", &good_sig),
+        ],
+    );
+    assert_eq!(status, 200);
+    let (_, st) = get_json_headers(c, "/api/status", OPS);
+    let last = st["recentWebhooks"]
+        .as_array()
+        .and_then(|a| a.last())
+        .cloned()
+        .unwrap_or_default();
+    assert_eq!(last["verified"], true, "{last}");
 
     // The replayer: signs with .env.development, reports what Connect logged.
     let replay = |extra: &[&str]| {
@@ -333,8 +413,11 @@ fn development_flow() {
     assert_eq!(ok_out.matches("verified=true (ok)").count(), 3, "{ok_out}");
     let bad = replay(&["messages-text", "--bad-signature"]);
     let bad_out = String::from_utf8_lossy(&bad.stdout).into_owned();
-    assert!(bad.status.success(), "{bad_out}");
-    assert!(bad_out.contains("verified=false (signature mismatch)"), "{bad_out}");
+    assert!(bad.status.success(), "{bad_out}\n{}", String::from_utf8_lossy(&bad.stderr));
+    assert!(
+        bad_out.contains("verified=false (signature mismatch)") || bad_out.contains("refused bad signature"),
+        "{bad_out}"
+    );
     // Never a public target, never the production .env.
     let public = replay(&["messages-text", "--to", "https://connect.example.com/webhook"]);
     assert_eq!(public.status.code(), Some(2));

@@ -259,91 +259,113 @@ fn api(
     headers: &[(String, String)],
     body: &[u8],
 ) -> (u16, &'static str, Vec<u8>) {
+    // Public: config only (no tokens, no webhook bodies). Everything else that mutates
+    // or reveals operator state needs x-wadhu-ops-token (same value as WEBHOOK_VERIFY_TOKEN).
     match (method, path) {
         ("GET", "/api/config") => json_ok(public_config(app)),
-        ("GET", "/api/status") => {
-            let conn = app.store.read_connection();
-            let token = conn
-                .as_ref()
-                .and_then(|c| c.get("businessToken"))
-                .and_then(|v| v.as_str());
-            let phone = conn
-                .as_ref()
-                .and_then(|c| c.get("phoneNumberId"))
-                .and_then(|v| v.as_str());
-            if token.is_none() || phone.is_none() {
-                return json_ok(json!({
-                    "connected": false,
-                    "reason": "No Cloud API connection stored yet",
-                    "connection": public_connection(app),
-                    "recentWebhooks": app.store.recent_webhooks(10),
-                }));
+        ("GET", "/api/status")
+        | ("POST", "/api/session")
+        | ("POST", "/api/complete")
+        | ("POST", "/api/ops/graph-precheck")
+        | ("GET", "/api/templates")
+        | ("POST", "/api/templates")
+        | ("POST", "/api/send-test")
+        | ("POST", "/v1/messages")
+        | ("POST", "/api/messages") => {
+            if !ops_authorized(app, headers) {
+                return json_status(401, json!({ "ok": false, "error": "unauthorized" }));
             }
-            let status = app.meta.phone_status(phone.unwrap(), token.unwrap());
-            if status.ok {
-                let mut patch = json!({});
-                if let Some(o) = patch.as_object_mut() {
-                    if let Some(v) = status.json.get("platform_type") {
-                        o.insert("platformType".into(), v.clone());
-                    }
-                    if let Some(v) = status.json.get("is_on_biz_app") {
-                        o.insert("isOnBizApp".into(), v.clone());
-                    }
-                    if let Some(v) = status.json.get("display_phone_number") {
-                        o.insert("displayPhoneNumber".into(), v.clone());
-                    }
-                    if let Some(v) = status.json.get("verified_name") {
-                        o.insert("verifiedName".into(), v.clone());
-                    }
-                    if let Some(v) = status.json.get("quality_rating") {
-                        o.insert("qualityRating".into(), v.clone());
-                    }
-                    if let Some(v) = status.json.get("status") {
-                        o.insert("phoneStatus".into(), v.clone());
-                    }
-                }
-                app.store.write_connection(patch);
+            match (method, path) {
+                ("GET", "/api/status") => api_status(app),
+                ("POST", "/api/session") => api_session(app, body),
+                ("POST", "/api/complete") => complete_onboarding(app, body),
+                ("POST", "/api/ops/graph-precheck") => ops_graph_precheck(app),
+                ("GET", "/api/templates") => list_templates(app),
+                ("POST", "/api/templates") => create_service_template(app),
+                ("POST", "/api/send-test")
+                | ("POST", "/v1/messages")
+                | ("POST", "/api/messages") => send_test(app, body),
+                _ => unreachable!(),
             }
-            json_ok(json!({
-                "connected": status.ok,
-                "graph": { "ok": status.ok, "status": status.status, "json": status.json },
-                "connection": public_connection(app),
-                "appReviewPrecheck": conn.as_ref().and_then(|c| c.get("appReviewPrecheck").cloned()),
-                "recentWebhooks": app.store.recent_webhooks(10),
-            }))
-        }
-        ("POST", "/api/session") => {
-            let v: Value = serde_json::from_slice(body).unwrap_or_else(|_| json!({}));
-            app.store.log_session(v.clone());
-            if let Some(data) = v.get("data") {
-                let mut patch = json!({ "status": v.get("event").cloned().unwrap_or(json!("session")) });
-                if let Some(o) = patch.as_object_mut() {
-                    if let Some(id) = data.get("phone_number_id") {
-                        o.insert("phoneNumberId".into(), id.clone());
-                    }
-                    if let Some(id) = data.get("waba_id") {
-                        o.insert("wabaId".into(), id.clone());
-                    }
-                    if let Some(id) = data.get("business_id") {
-                        o.insert("businessId".into(), id.clone());
-                    }
-                    if let Some(ev) = v.get("event") {
-                        o.insert("finishEvent".into(), ev.clone());
-                    }
-                }
-                app.store.write_connection(patch);
-            }
-            json_ok(json!({ "ok": true }))
-        }
-        ("POST", "/api/complete") => complete_onboarding(app, body),
-        ("POST", "/api/ops/graph-precheck") => ops_graph_precheck(app, headers),
-        ("GET", "/api/templates") => list_templates(app),
-        ("POST", "/api/templates") => create_service_template(app),
-        ("POST", "/api/send-test") | ("POST", "/v1/messages") | ("POST", "/api/messages") => {
-            send_test(app, body)
         }
         _ => json_err(404, "not_found"),
     }
+}
+
+fn api_status(app: &App) -> (u16, &'static str, Vec<u8>) {
+    let conn = app.store.read_connection();
+    let token = conn
+        .as_ref()
+        .and_then(|c| c.get("businessToken"))
+        .and_then(|v| v.as_str());
+    let phone = conn
+        .as_ref()
+        .and_then(|c| c.get("phoneNumberId"))
+        .and_then(|v| v.as_str());
+    if token.is_none() || phone.is_none() {
+        return json_ok(json!({
+            "connected": false,
+            "reason": "No Cloud API connection stored yet",
+            "connection": public_connection(app),
+            "recentWebhooks": app.store.recent_webhooks(10),
+        }));
+    }
+    let status = app.meta.phone_status(phone.unwrap(), token.unwrap());
+    if status.ok {
+        let mut patch = json!({});
+        if let Some(o) = patch.as_object_mut() {
+            if let Some(v) = status.json.get("platform_type") {
+                o.insert("platformType".into(), v.clone());
+            }
+            if let Some(v) = status.json.get("is_on_biz_app") {
+                o.insert("isOnBizApp".into(), v.clone());
+            }
+            if let Some(v) = status.json.get("display_phone_number") {
+                o.insert("displayPhoneNumber".into(), v.clone());
+            }
+            if let Some(v) = status.json.get("verified_name") {
+                o.insert("verifiedName".into(), v.clone());
+            }
+            if let Some(v) = status.json.get("quality_rating") {
+                o.insert("qualityRating".into(), v.clone());
+            }
+            if let Some(v) = status.json.get("status") {
+                o.insert("phoneStatus".into(), v.clone());
+            }
+        }
+        app.store.write_connection(patch);
+    }
+    json_ok(json!({
+        "connected": status.ok,
+        "graph": { "ok": status.ok, "status": status.status, "json": status.json },
+        "connection": public_connection(app),
+        "appReviewPrecheck": conn.as_ref().and_then(|c| c.get("appReviewPrecheck").cloned()),
+        "recentWebhooks": app.store.recent_webhooks(10),
+    }))
+}
+
+fn api_session(app: &App, body: &[u8]) -> (u16, &'static str, Vec<u8>) {
+    let v: Value = serde_json::from_slice(body).unwrap_or_else(|_| json!({}));
+    app.store.log_session(v.clone());
+    if let Some(data) = v.get("data") {
+        let mut patch = json!({ "status": v.get("event").cloned().unwrap_or(json!("session")) });
+        if let Some(o) = patch.as_object_mut() {
+            if let Some(id) = data.get("phone_number_id") {
+                o.insert("phoneNumberId".into(), id.clone());
+            }
+            if let Some(id) = data.get("waba_id") {
+                o.insert("wabaId".into(), id.clone());
+            }
+            if let Some(id) = data.get("business_id") {
+                o.insert("businessId".into(), id.clone());
+            }
+            if let Some(ev) = v.get("event") {
+                o.insert("finishEvent".into(), ev.clone());
+            }
+        }
+        app.store.write_connection(patch);
+    }
+    json_ok(json!({ "ok": true }))
 }
 
 fn ops_authorized(app: &App, headers: &[(String, String)]) -> bool {
@@ -356,10 +378,7 @@ fn ops_authorized(app: &App, headers: &[(String, String)]) -> bool {
         .unwrap_or(false)
 }
 
-fn ops_graph_precheck(app: &App, headers: &[(String, String)]) -> (u16, &'static str, Vec<u8>) {
-    if !ops_authorized(app, headers) {
-        return json_status(401, json!({ "ok": false, "error": "unauthorized" }));
-    }
+fn ops_graph_precheck(app: &App) -> (u16, &'static str, Vec<u8>) {
     let Some(conn) = app.store.read_connection() else {
         return json_status(400, json!({ "ok": false, "error": "no_connection" }));
     };
@@ -656,6 +675,13 @@ fn webhook(
     if method.eq_ignore_ascii_case("POST") {
         let sig = header(headers, "x-hub-signature-256");
         let verified = verify_signature(&app.cfg.app_secret, body, sig.as_deref());
+        // Unsigned or bad signature: 401 and do not append to the webhook log.
+        if !verified.0 {
+            return json_status(
+                401,
+                json!({ "ok": false, "error": "unauthorized", "reason": verified.1 }),
+            );
+        }
         let payload: Value = serde_json::from_slice(body).unwrap_or_else(|_| {
             json!({
                 "parseError": true,
@@ -663,7 +689,7 @@ fn webhook(
             })
         });
         app.store.log_webhook(json!({
-            "verified": verified.0,
+            "verified": true,
             "verifyReason": verified.1,
             "payload": payload,
         }));

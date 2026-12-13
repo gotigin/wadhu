@@ -79,10 +79,12 @@ if [[ -n "${META_SYSTEM_USER_TOKEN:-}" ]]; then
   upsert_secret META_SYSTEM_USER_TOKEN "$META_SYSTEM_USER_TOKEN"
 fi
 
-echo "3/6 Docker build → $IMAGE:latest"
+COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)"
+echo "3/6 Docker build → $IMAGE:latest and $IMAGE:$COMMIT"
 cd "$ROOT"
-docker build -f apps/wadhu-connect/Dockerfile -t "${IMAGE}:latest" .
+docker build -f apps/wadhu-connect/Dockerfile -t "${IMAGE}:latest" -t "${IMAGE}:${COMMIT}" .
 docker push "${IMAGE}:latest"
+docker push "${IMAGE}:${COMMIT}"
 
 PROJECT_NUMBER="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
 RUNTIME_SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
@@ -125,7 +127,7 @@ fi
 gcloud run deploy "$SERVICE" \
   --project="$PROJECT" \
   --region="$REGION" \
-  --image="${IMAGE}:latest" \
+  --image="${IMAGE}:${COMMIT}" \
   --allow-unauthenticated \
   --port=8080 \
   --memory=512Mi \
