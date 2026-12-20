@@ -180,7 +180,7 @@
 +    // program cache is cold (empty for this device fingerprint).
 +    private boolean mIsCoverWaitingForFirstFrame = false;
 +    private MakepadShaderCompileScreen mShaderCompileScreen;
-+    private int mAppBackgroundColor = MakepadLaunchBg.FALLBACK_COLOR;
++    private int mAppBackgroundColor = 0xFFF5F7FA; // launch backdrop colour (no MakepadLaunchBg here)
 +    // --- end Kumkaj PR #1432 fields ---
      private ImageView mSurfaceSnapshotBackdrop;
      private ImageView mSurfaceSnapshotOverlay;

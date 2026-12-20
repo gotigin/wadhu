@@ -116,6 +116,12 @@ else
 fi
 
 SMS_MARK='    // Wadhu SMS Gateway: SmsManager send for local SIM radio.'
+if grep -q 'wadhuSmsPieceEnds' "$JAVA" && ! grep -q 'keepGatewayAlive(' "$JAVA"; then
+  # An older SMS piece (no foreground keep-alive service): take it out so the
+  # current one goes in below.
+  sed -i "\|^$SMS_MARK\$|,\|^    // wadhuSmsPieceEnds\$|d" "$JAVA"
+  echo "Removed the older SMS bridge (no keepGatewayAlive) from $JAVA"
+fi
 if grep -q 'wadhuSmsPieceEnds' "$JAVA"; then
   echo "Android SMS bridge already present."
 elif grep -qF "$SMS_MARK" "$JAVA"; then

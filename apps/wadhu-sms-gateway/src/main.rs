@@ -815,6 +815,14 @@ impl MatchEvent for App {
         match Gateway::start(addr) {
             Ok(gw) => {
                 self.gateway = Some(gw);
+                // Without a foreground service Android freezes this process as
+                // soon as another app is on screen, and clients' SMS wait.
+                #[cfg(target_os = "android")]
+                unsafe {
+                    if !makepad_widgets::makepad_platform::os::linux::android::android_jni::to_java_keep_gateway_alive(true) {
+                        log!("SMS Gateway: could not start the keep-alive service");
+                    }
+                }
                 self.refresh_all(cx);
             }
             Err(e) => {

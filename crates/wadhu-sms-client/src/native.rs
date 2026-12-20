@@ -33,12 +33,33 @@ pub(crate) fn request(
         .map_err(|e| ClientError::Io(e.to_string()))?;
     let mut out = Vec::new();
     let mut buf = [0u8; 4096];
+    let mut read_err = None;
     loop {
         match stream.read(&mut buf) {
             Ok(0) => break,
             Ok(n) => out.extend_from_slice(&buf[..n]),
-            Err(_) => break,
+            Err(e) => {
+                read_err = Some(e);
+                break;
+            }
         }
+    }
+    // Nothing came back: say why, instead of an empty "Bad response". A phone
+    // whose SMS Gateway is frozen in the background still accepts the TCP
+    // connection, then never answers (read timeout).
+    if out.is_empty() {
+        return Err(ClientError::Io(match read_err {
+            // A read timeout is WouldBlock on Unix and TimedOut on Windows.
+            Some(e) if matches!(
+                e.kind(),
+                std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+            ) =>
+            {
+                format!("timed out waiting for an answer from {host}:{port}")
+            }
+            Some(e) => format!("{e} (no answer from {host}:{port})"),
+            None => format!("connection closed without an answer ({host}:{port})"),
+        }));
     }
     let text = String::from_utf8_lossy(&out);
     let (head, body) = text.split_once("\r\n\r\n").unwrap_or((&text, ""));
