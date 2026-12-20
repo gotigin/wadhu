@@ -1,6 +1,6 @@
 --- a/platform/src/os/linux/android/android_jni.rs
 +++ b/platform/src/os/linux/android/android_jni.rs
-@@ -1737,6 +1737,43 @@
+@@ -1737,6 +1737,57 @@
      }
  }
  
@@ -22,6 +22,20 @@
 +        "(Ljava/lang/String;Ljava/lang/String;)Z",
 +        to,
 +        body
++    );
++    ok != 0
++}
++
++/// Wadhu SMS Gateway: start (true) or stop the foreground service that keeps
++/// the gateway answering off screen (MakepadActivity.keepGatewayAlive).
++pub unsafe fn to_java_keep_gateway_alive(on: bool) -> bool {
++    let env = attach_jni_env();
++    let ok = ndk_utils::call_bool_method!(
++        env,
++        get_activity(),
++        "keepGatewayAlive",
++        "(Z)Z",
++        on as std::os::raw::c_int
 +    );
 +    ok != 0
 +}

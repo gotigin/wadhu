@@ -482,4 +482,50 @@ mod tests {
         assert_eq!(list[0].id, "a");
         assert_eq!(list[1].error.as_deref(), Some("x"));
     }
+
+    /// A phone whose SMS Gateway sits frozen in the background takes the TCP
+    /// connection and never answers. That reads "did not answer in time", not
+    /// an empty "Bad response —".
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_gateway_that_never_answers_reads_as_no_answer() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let hold = std::thread::spawn(move || {
+            let (conn, _) = listener.accept().unwrap();
+            std::thread::sleep(Duration::from_millis(600));
+            drop(conn);
+        });
+        let mut client = Client::new(format!("http://127.0.0.1:{port}"), "t");
+        client.timeout = Duration::from_millis(200);
+        let err = client.health().unwrap_err();
+        assert!(matches!(err, ClientError::Io(_)), "{err:?}");
+        assert_eq!(
+            err.user_message(),
+            "Gateway did not answer in time — check Wi‑Fi / Listen URL"
+        );
+        hold.join().unwrap();
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn a_gateway_that_hangs_up_without_answering_says_so() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let hold = std::thread::spawn(move || {
+            let (mut conn, _) = listener.accept().unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = std::io::Read::read(&mut conn, &mut buf);
+            drop(conn);
+        });
+        let client = Client::new(format!("http://127.0.0.1:{port}"), "t");
+        let err = client.health().unwrap_err();
+        assert!(matches!(err, ClientError::Io(_)), "{err:?}");
+        assert!(
+            err.user_message().contains("connection closed without an answer"),
+            "{}",
+            err.user_message()
+        );
+        hold.join().unwrap();
+    }
 }
