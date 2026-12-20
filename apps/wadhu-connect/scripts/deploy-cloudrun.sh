@@ -78,6 +78,15 @@ fi
 if [[ -n "${META_SYSTEM_USER_TOKEN:-}" ]]; then
   upsert_secret META_SYSTEM_USER_TOKEN "$META_SYSTEM_USER_TOKEN"
 fi
+# Product servers' keys for the client API (product=key,...). Same rule: only from .env.
+if grep -qE '^CONNECT_PRODUCT_KEYS=.+' "$ENV_FILE" 2>/dev/null; then
+  :
+else
+  unset CONNECT_PRODUCT_KEYS || true
+fi
+if [[ -n "${CONNECT_PRODUCT_KEYS:-}" ]]; then
+  upsert_secret CONNECT_PRODUCT_KEYS "$CONNECT_PRODUCT_KEYS"
+fi
 
 COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD)"
 echo "3/6 Docker build → $IMAGE:latest and $IMAGE:$COMMIT"
@@ -93,6 +102,10 @@ SECRET_MOUNTS="META_APP_ID=META_APP_ID:latest,META_APP_SECRET=META_APP_SECRET:la
 if [[ -n "${META_SYSTEM_USER_TOKEN:-}" ]]; then
   SECRET_NAMES+=(META_SYSTEM_USER_TOKEN)
   SECRET_MOUNTS+=",META_SYSTEM_USER_TOKEN=META_SYSTEM_USER_TOKEN:latest"
+fi
+if [[ -n "${CONNECT_PRODUCT_KEYS:-}" ]]; then
+  SECRET_NAMES+=(CONNECT_PRODUCT_KEYS)
+  SECRET_MOUNTS+=",CONNECT_PRODUCT_KEYS=CONNECT_PRODUCT_KEYS:latest"
 fi
 for s in "${SECRET_NAMES[@]}"; do
   gcloud secrets add-iam-policy-binding "$s" \
@@ -124,6 +137,9 @@ fi
 if [[ -n "${META_PAGE_ID:-}" ]]; then
   ENV_VARS+=",META_PAGE_ID=${META_PAGE_ID}"
 fi
+# One instance: the data folder (client connections, sign-up links, numbered product
+# events) is files guarded by an in-process lock, so a second instance could number two
+# events alike or lose one.
 gcloud run deploy "$SERVICE" \
   --project="$PROJECT" \
   --region="$REGION" \
@@ -133,7 +149,7 @@ gcloud run deploy "$SERVICE" \
   --memory=512Mi \
   --cpu=1 \
   --min-instances=1 \
-  --max-instances=3 \
+  --max-instances=1 \
   --timeout=300 \
   --set-env-vars="$ENV_VARS" \
   --set-secrets="$SECRET_MOUNTS" \

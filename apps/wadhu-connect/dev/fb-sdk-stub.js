@@ -11,6 +11,7 @@
 //
 // Outcome by query string: /onboard (finish) · /onboard?devstub=cancel ·
 // /onboard?devstub=error. ?coexistence=1 posts the coexistence finish event.
+// ?devphone=<id> finishes with that fake phone number id (the client sign-up page).
 (() => {
   'use strict';
 
@@ -22,6 +23,14 @@
   });
 
   let initOptions = null;
+
+  /** ?devphone=<id> picks another fake number (several clients in one dev run). */
+  function devSession() {
+    const phone = new URLSearchParams(window.location.search).get('devphone');
+    return phone && /^[A-Za-z0-9-]{1,40}$/.test(phone)
+      ? { ...FAKE_SESSION, phone_number_id: phone }
+      : { ...FAKE_SESSION };
+  }
 
   function post(message) {
     window.postMessage(JSON.stringify(message), window.location.origin);
@@ -85,7 +94,7 @@
         post({
           type: 'WA_EMBEDDED_SIGNUP',
           event: coexistence ? 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING' : 'FINISH',
-          data: { ...FAKE_SESSION },
+          data: devSession(),
           version: '3',
         });
         setTimeout(

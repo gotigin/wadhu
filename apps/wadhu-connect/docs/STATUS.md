@@ -42,9 +42,9 @@ There is **no** `apps/gotigin-connect`. Meta display name must be **Wadhu Connec
 | --- | --- |
 | Host `connect.wadhu.com` | Live (`/v1/health` ready) |
 | Gotigin Cloud API connection | Connected (`platform_type=CLOUD_API`, phone id `1436067426258883`, WABA `1592532032562448`) |
-| Single `connection.json` | Yes — not multi-tenant yet |
-| Public `/onboard` send without product auth | Open — operator console; **not** the client product path |
-| Per-client slots + authenticated send + inbound relay to products | Still to build |
+| `connection.json` | Gotigin's own operator slot only; `/onboard` needs the ops token |
+| Per-client slots, product keys, `/signup` link, send/media/templates, event relay | **Built 2026-12-20, not deployed yet** — [`INTEGRATOR.md`](INTEGRATOR.md) § Client API |
+| Deploy step for the client API | Owner: add `CONNECT_PRODUCT_KEYS=khaynjo=<random 32+ chars>` to `.env`, run `scripts/deploy-cloudrun.sh` (now one instance) |
 
 ## Meta checklist (operator)
 

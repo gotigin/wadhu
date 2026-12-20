@@ -17,6 +17,8 @@ use crate::meta::MetaClient;
 use crate::privacy_policy::{
     self, ABOUT_MD, CANCELLATION_MD, DATA_DELETION_MD, PRIVACY_MD, SUPPORT_MD, TERMS_MD,
 };
+use crate::clients::Clients;
+use crate::product_api;
 use crate::store::Store;
 
 type HmacSha256 = Hmac<Sha256>;
@@ -27,6 +29,8 @@ pub struct App {
     pub cfg: Config,
     pub store: Store,
     pub meta: MetaClient,
+    /// Per-client connections for product servers (never the operator's `connection.json`).
+    pub clients: Clients,
 }
 
 pub fn serve(app: App, addr: SocketAddr) -> Result<(), String> {
@@ -91,7 +95,7 @@ fn cors() -> Vec<(&'static str, String)> {
         ),
         (
             "Access-Control-Allow-Methods",
-            "GET, POST, OPTIONS".into(),
+            "GET, POST, DELETE, OPTIONS".into(),
         ),
     ]
 }
@@ -104,6 +108,12 @@ fn route(
     headers: &[(String, String)],
     body: &[u8],
 ) -> (u16, &'static str, Vec<u8>) {
+    if path.starts_with("/v1/clients/") || path == "/v1/events" {
+        return product_api::handle(app, &method.to_ascii_uppercase(), path, query, headers, body);
+    }
+    if path.starts_with("/api/signup/") {
+        return product_api::signup_api(app, &method.to_ascii_uppercase(), path, body);
+    }
     if path.starts_with("/api/") || path == "/v1/messages" {
         return api(app, method, path, headers, body);
     }
@@ -149,6 +159,18 @@ fn route(
                 "/api/templates",
                 "/webhook"
             ],
+            // Product servers (Bearer product key): one connection per client.
+            "client_api": [
+                "POST /v1/clients/{ref}/signup-link",
+                "GET /v1/clients/{ref}",
+                "DELETE /v1/clients/{ref}",
+                "POST /v1/clients/{ref}/messages",
+                "POST /v1/clients/{ref}/media",
+                "GET /v1/clients/{ref}/templates",
+                "POST /v1/clients/{ref}/templates",
+                "GET /v1/events?after={seq}"
+            ],
+            "signup_page": "/signup?t={token}",
             "privacy": "/privacy",
             "terms": "/terms",
             "cancellation": "/cancellation",
@@ -688,9 +710,11 @@ fn webhook(
                 "raw": String::from_utf8_lossy(body).chars().take(500).collect::<String>(),
             })
         });
+        let relayed = product_api::relay(&app.clients, &payload);
         app.store.log_webhook(json!({
             "verified": true,
             "verifyReason": verified.1,
+            "relayed": relayed,
             "payload": payload,
         }));
         return json_ok(json!({ "success": true }));
@@ -787,6 +811,7 @@ fn public_connection(app: &App) -> Value {
 fn static_file(public_dir: &Path, path: &str) -> (u16, &'static str, Vec<u8>) {
     let rel = match path {
         "/" | "/onboard" | "/onboard/" => "index.html",
+        "/signup" | "/signup/" => "signup.html",
         other => other.trim_start_matches('/'),
     };
     if rel.contains("..") {
@@ -970,10 +995,17 @@ fn write_response(
         200 => "OK",
         204 => "No Content",
         400 => "Bad Request",
+        401 => "Unauthorized",
         403 => "Forbidden",
         404 => "Not Found",
         405 => "Method Not Allowed",
+        409 => "Conflict",
+        410 => "Gone",
+        413 => "Payload Too Large",
+        500 => "Internal Server Error",
         502 => "Bad Gateway",
+        503 => "Service Unavailable",
+        504 => "Gateway Timeout",
         _ => "Error",
     };
     let mut head = format!(

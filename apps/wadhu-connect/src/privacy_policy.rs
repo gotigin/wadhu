@@ -254,8 +254,8 @@ fn inline(s: &str) -> String {
     let chars: Vec<char> = s.chars().collect();
     let mut i = 0;
     while i < chars.len() {
-        if chars[i] == '[' {
-            if let Some((label, href, next)) = parse_link(&chars, i) {
+        if chars[i] == '['
+            && let Some((label, href, next)) = parse_link(&chars, i) {
                 out.push_str("<a href=\"");
                 out.push_str(&esc(&href));
                 out.push_str("\">");
@@ -264,9 +264,8 @@ fn inline(s: &str) -> String {
                 i = next;
                 continue;
             }
-        }
-        if chars[i] == '`' {
-            if let Some(end) = chars[i + 1..].iter().position(|&c| c == '`') {
+        if chars[i] == '`'
+            && let Some(end) = chars[i + 1..].iter().position(|&c| c == '`') {
                 let code: String = chars[i + 1..i + 1 + end].iter().collect();
                 out.push_str("<code>");
                 out.push_str(&esc(&code));
@@ -274,9 +273,8 @@ fn inline(s: &str) -> String {
                 i = i + 2 + end;
                 continue;
             }
-        }
-        if chars[i] == '*' && i + 1 < chars.len() && chars[i + 1] == '*' {
-            if let Some(end) = find_close(&chars, i + 2, "**") {
+        if chars[i] == '*' && i + 1 < chars.len() && chars[i + 1] == '*'
+            && let Some(end) = find_close(&chars, i + 2, "**") {
                 let inner: String = chars[i + 2..end].iter().collect();
                 out.push_str("<strong>");
                 out.push_str(&inline(&inner));
@@ -284,7 +282,6 @@ fn inline(s: &str) -> String {
                 i = end + 2;
                 continue;
             }
-        }
         if chars[i] == '_' || (chars[i] == '*' && (i + 1 >= chars.len() || chars[i + 1] != '*'))
         {
             let delim = chars[i];

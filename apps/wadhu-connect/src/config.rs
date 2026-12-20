@@ -46,6 +46,11 @@ pub const FAKE_CONFIG_ID: &str = "wadhu-dev-fake-config-id";
 pub const FAKE_VERIFY_TOKEN: &str = "wadhu-dev-fake-verify-token";
 /// Every token the fake Graph issues starts with this.
 pub const FAKE_TOKEN_PREFIX: &str = "dev-fake-";
+/// The development product key in `.env.development.example` (`CONNECT_PRODUCT_KEYS`).
+/// Production refuses any key that holds `dev-fake`.
+pub const FAKE_PRODUCT_KEY: &str = "wadhu-dev-fake-product-key-khaynjo";
+/// A production product key is at least this long (a random secret, not a word).
+pub const MIN_PRODUCT_KEY_LEN: usize = 32;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
@@ -98,6 +103,9 @@ pub struct Config {
     pub app_root: PathBuf,
     /// Optional Page id for `pages_read_engagement` precheck (Gotigin Page in production).
     pub page_id: String,
+    /// Product servers allowed to use the client API (`/v1/clients/…`, `/v1/events`):
+    /// `(product, key)` from `CONNECT_PRODUCT_KEYS=khaynjo=<key>,moklanjo=<key>`.
+    pub product_keys: Vec<(String, String)>,
 }
 
 impl Config {
@@ -117,8 +125,8 @@ impl Config {
         let get = |k: &str| process_env(k).or_else(|| file.get(k).cloned());
         let cfg = Self::resolve(mode, app_root, &get);
         let mut problems = cfg.problems();
-        if let Some(runtime) = process_env("WADHU_ENV").filter(|v| !v.trim().is_empty()) {
-            if runtime.trim() != mode.as_str() {
+        if let Some(runtime) = process_env("WADHU_ENV").filter(|v| !v.trim().is_empty())
+            && runtime.trim() != mode.as_str() {
                 problems.push(format!(
                     "this binary was built for {} but WADHU_ENV={} at run time; rebuild with \
                      WADHU_ENV={}",
@@ -127,7 +135,6 @@ impl Config {
                     runtime.trim()
                 ));
             }
-        }
         if problems.is_empty() {
             Ok(cfg)
         } else {
@@ -173,6 +180,7 @@ impl Config {
             public_dir,
             app_root: app_root.to_path_buf(),
             page_id,
+            product_keys: parse_product_keys(&get("CONNECT_PRODUCT_KEYS").unwrap_or_default()),
         }
     }
 
@@ -214,6 +222,14 @@ impl Config {
                 }
                 if self.config_id == FAKE_CONFIG_ID {
                     p.push("META_CONFIG_ID is the development fake config id".into());
+                }
+                for (product, key) in &self.product_keys {
+                    if key == FAKE_PRODUCT_KEY || key.contains("dev-fake") || key.len() < MIN_PRODUCT_KEY_LEN {
+                        p.push(format!(
+                            "CONNECT_PRODUCT_KEYS: the key for {product:?} is the development \
+                             fake or shorter than {MIN_PRODUCT_KEY_LEN} characters"
+                        ));
+                    }
                 }
             }
             Mode::Development => {
@@ -281,6 +297,28 @@ impl Config {
         }
         m
     }
+}
+
+/// `product=key` pairs, comma separated. A product name is lower-case letters, digits and
+/// `-`; a pair that is not of that shape, or repeats a product, is dropped (and so refused).
+pub fn parse_product_keys(raw: &str) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::new();
+    for pair in raw.split(',') {
+        let Some((product, key)) = pair.trim().split_once('=') else {
+            continue;
+        };
+        let (product, key) = (product.trim(), key.trim());
+        let ok_name = !product.is_empty()
+            && product.len() <= 32
+            && product
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-');
+        if !ok_name || key.is_empty() || out.iter().any(|(p, _)| p == product) {
+            continue;
+        }
+        out.push((product.to_string(), key.to_string()));
+    }
+    out
 }
 
 /// `http://<host>:<port>`; an any-address host (`0.0.0.0`, `::`) becomes 127.0.0.1.
@@ -658,6 +696,7 @@ mod tests {
         assert_eq!(example["META_APP_SECRET"], FAKE_APP_SECRET);
         assert_eq!(example["META_CONFIG_ID"], FAKE_CONFIG_ID);
         assert_eq!(example["WEBHOOK_VERIFY_TOKEN"], FAKE_VERIFY_TOKEN);
+        assert_eq!(example["CONNECT_PRODUCT_KEYS"], format!("khaynjo={FAKE_PRODUCT_KEY}"));
         let cfg = Config::load(Mode::Development, no_root(), &|k| example.get(k).cloned())
             .expect("the committed example is a valid development config");
         assert!(cfg.ready());
@@ -677,6 +716,23 @@ mod tests {
             "0.0.0.0", "::", "fe80::1", "localhost.example.com", "",
         ] {
             assert!(!is_local_host(h), "{h} is not local");
+        }
+    }
+
+    #[test]
+    fn product_keys_parse_and_production_refuses_weak_ones() {
+        assert_eq!(
+            parse_product_keys(" khaynjo = abc , bad name=x, moklanjo=def,khaynjo=dup, =z, q="),
+            vec![("khaynjo".to_string(), "abc".to_string()), ("moklanjo".to_string(), "def".to_string())]
+        );
+        let strong = "k".repeat(MIN_PRODUCT_KEY_LEN);
+        let good = format!("khaynjo={strong}");
+        let cfg = load(Mode::Production, PROD_OK, &[("CONNECT_PRODUCT_KEYS", Some(&good))])
+            .expect("a strong key is accepted");
+        assert_eq!(cfg.product_keys.len(), 1);
+        for weak in [format!("khaynjo={FAKE_PRODUCT_KEY}"), "khaynjo=short".to_string()] {
+            let r = load(Mode::Production, PROD_OK, &[("CONNECT_PRODUCT_KEYS", Some(&weak))]);
+            assert!(err_mentions(r, "CONNECT_PRODUCT_KEYS"), "{weak}");
         }
     }
 

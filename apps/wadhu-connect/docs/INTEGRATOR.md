@@ -128,79 +128,80 @@ Live host answers `GET /v1/health` and `GET /v1/capabilities`.
 | Embedded Signup UI + server-side code exchange | Live |
 | Subscribe WABA, register phone, optional history sync | Live |
 | Webhook verify + `X-Hub-Signature-256`; append JSONL | Live |
-| Send text / approved template (`POST /v1/messages`) | Live |
-| List / create templates | Live |
-| Gotigin own-business Cloud API slot (`+91 75740 67702`) | Connected |
-| Per-client connection slots | **Not built** — single `connection.json` |
-| Caller auth on send / complete / templates | **Not built** (ops precheck only) |
-| Webhook relay into Khaynjo / Moklanjo / Tabiyat / Kirano | **Not built** |
+| Gotigin own-business Cloud API slot (`+91 75740 67702`), operator console `/onboard` | Connected; ops token on every call |
+| **Per-client connection slots** (one per product client, apart from Gotigin's) | Built 2026-12-20 — § Client API |
+| **Product credentials** (`CONNECT_PRODUCT_KEYS`, Bearer) | Built 2026-12-20 |
+| **Client sign-up page** `/signup?t=<one-time token>` | Built 2026-12-20 |
+| **Send as the client** (text, template, document, image) + media upload + templates | Built 2026-12-20 |
+| **Webhook relay** to products (statuses, inbound messages) — polled `GET /v1/events` | Built 2026-12-20 |
 | Product entitlement checks | **Product servers** — not Connect |
 
-### Public operator page — do not use as the client product path
+### Public operator page — not the client path
 
-https://connect.wadhu.com/onboard is an **operator / Tech Provider console**.
-It is on the public internet and today can send as the **single stored**
-connection (Gotigin’s number) without a product credential. Product agents
-must **not** point paying clients at that page as the finished integration,
-and must **not** call open `POST /v1/messages` from a product as if it were
-multi-tenant.
-
-Until Connect issues per-product credentials and per-client slots:
-
-- Gotigin own-number experiments stay operator-only.
-- Product “Connect WhatsApp” for clients waits on authenticated multi-tenant
-  APIs (or an agreed interim that never overwrites Gotigin’s slot).
+https://connect.wadhu.com/onboard is the **operator / Tech Provider console**
+for Gotigin's own number; every call it makes needs the ops token. Products
+never send their clients there: they ask Connect for a one-time
+`/signup?t=…` link (below), which connects **that client's** number into
+**that client's** slot and never touches Gotigin's.
 
 ------------------------------------------------------------------------
 
-## Target call shape (for product servers)
+## Client API (product servers)
 
-After Connect exposes authenticated, per-connection send (not yet the open
-public route):
+Every call: `Authorization: Bearer <product key>`. The key names the product
+(`CONNECT_PRODUCT_KEYS=khaynjo=<key>,moklanjo=<key>` on Connect, Secret
+Manager in production; at least 32 characters, never a `dev-fake` key). A
+product only ever reaches its own clients. `{ref}` is the product's own id
+for the client (Khaynjo: the shop id), 1–128 of `A-Z a-z 0-9 . _ : -`.
 
-```http
-POST https://connect.wadhu.com/v1/messages
-Authorization: Bearer <product-or-org credential>
-Content-Type: application/json
+| Call | Body | Answer |
+| --- | --- | --- |
+| `POST /v1/clients/{ref}/signup-link` | `{ "label": "Rani Stores" }` (shown on the page) | `{ url, expires_at }` — one use, 30 minutes |
+| `GET /v1/clients/{ref}` (`?refresh=1` asks Meta) | — | `{ connected, status, display_phone_number, verified_name, quality_rating, phone_status, connected_at }` |
+| `DELETE /v1/clients/{ref}` | — | `{ removed }` — forgets the token, unsubscribes the WABA when no other client uses that number |
+| `POST /v1/clients/{ref}/messages` | Cloud API message: `{ to, type, <type>: {…} }`, type `text` / `template` / `document` / `image` | `{ ok, message_id }` or `{ ok:false, error_code, error_message }` (Meta's code, e.g. `131047` outside the 24-hour window, `132001` unknown template) |
+| `POST /v1/clients/{ref}/media` | `{ filename, mime_type, data_base64 }` — pdf, png, jpeg; ≤ 1.4 MB | `{ ok, media_id }` |
+| `GET /v1/clients/{ref}/templates` | — | `{ templates: [{ name, language, status, category }] }` |
+| `POST /v1/clients/{ref}/templates` | Graph template: `{ name, language, category, components }` | `{ ok, template_id }` (Meta then reviews it; status in the list) |
+| `GET /v1/events?after={seq}&limit=200` | — | `{ events: [...], last_seq }` |
 
-{
-  "connection_id": "<client WABA / connection id>",
-  "to": "9198XXXXXXXX",
-  "text": "Your bill is ready"
-}
-```
+Errors: `401` no or wrong key; `400` bad input; `409 not_connected`; `502`
+Meta refused (Meta's code in the body); `504` Meta not reached (the outcome
+is unknown: do not resend blindly).
 
-or a template send (required to start a chat outside the 24-hour session
-window):
+Events (per product, numbered from 1; keep the last `seq` and poll after it):
 
 ```json
-{
-  "connection_id": "<…>",
-  "to": "9198XXXXXXXX",
-  "template": "order_ready",
-  "language": "en_US"
-}
+{ "seq": 7, "kind": "connected",    "client_ref": "…" }
+{ "seq": 8, "kind": "status",       "client_ref": "…", "message_id": "wamid…", "status": "sent|delivered|read|failed", "error_code": 131047 }
+{ "seq": 9, "kind": "message",      "client_ref": "…", "message_id": "wamid…", "from": "9198…", "type": "text", "text": "…" }
+{ "seq": 10, "kind": "disconnected", "client_ref": "…" }
 ```
 
-**Today’s** open curl (single Gotigin connection, no auth) is for operator
-testing only:
+### Client sign-up (what the person sees)
 
-```bash
-curl -s -X POST https://connect.wadhu.com/v1/messages \
-  -H 'Content-Type: application/json' \
-  -d '{"to":"9198XXXXXXXX","text":"operator test only"}'
-```
+1. The product's app asks its own server for a link; the server calls
+   `signup-link` and returns the `url`; the app opens it in the browser.
+2. `/signup` names the product and the label, runs Meta's Embedded Signup
+   (Cloud API number, not coexistence), and posts the result to
+   `/api/signup/{token}/complete`. Connect exchanges the code, subscribes the
+   WABA, registers the number with a random PIN it keeps, and stores the
+   connection under `(product, ref)`.
+3. The page says "connected"; the product sees it in `GET /v1/clients/{ref}`
+   and as a `connected` event.
 
-Templates listed on a WABA must be **APPROVED** in Meta before send.
-Session text replies only work inside WhatsApp’s 24-hour customer-care window.
+On disk (`DATA_DIR`): `clients/<product>/<sha256(ref)>.json`,
+`signups/<sha256(token)>.json` (the live token is never stored) and
+`events/<product>.jsonl`. Cloud Run runs one instance for that reason.
+
+------------------------------------------------------------------------
 
 ## Receive
 
 Meta webhooks stay pointed at `https://connect.wadhu.com/webhook` (one
-endpoint). Connect verifies the signature. Brand products must **not** each
-register as Meta’s webhook URL. Inbound delivery into a product is a future
-Connect → product relay (or poll); until then events only live in Connect’s
-data store.
+endpoint). Connect verifies the signature, logs the event, and relays what
+concerns a client's number to that client's product as events (above).
+Brand products must **not** each register as Meta's webhook URL.
 
 ## Capabilities probe
 
@@ -226,8 +227,8 @@ cargo wadhu-connect-dev
    customers; product server gates purchase + linked number.
 3. Do **not** ship a client button that completes signup onto the current
    single public Gotigin connection.
-4. Coordinate with Wadhu for: auth on send, per-client connection ids, inbound
-   relay. Product work (screens, copy, entitlement) can proceed in parallel.
+4. Ask Gotigin for a product key, then use § Client API: sign-up link,
+   status, send, events. The product server still gates purchase and consent.
 5. Keep SMS (LAN/BT gateway) as a separate optional channel; Connect ≠ SMS.
 6. Independence: HTTP to Connect only; no `wadhu-connect` path dependency.
 

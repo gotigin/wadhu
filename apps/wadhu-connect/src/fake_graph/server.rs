@@ -286,11 +286,10 @@ impl State {
         }
         let body = match req.json() {
             Some(mut v) => {
-                if let Some(o) = v.as_object_mut() {
-                    if o.contains_key("pin") {
+                if let Some(o) = v.as_object_mut()
+                    && o.contains_key("pin") {
                         o.insert("pin".into(), json!("<masked>"));
                     }
-                }
                 v
             }
             None if req.body.is_empty() => Value::Null,
@@ -364,6 +363,8 @@ fn route(st: &mut State, req: &Request, seq: u64, seg: &[&str]) -> (&'static str
         ("GET", ["me", "accounts"]) => "me.accounts",
         ("POST", [_, "subscribed_apps"]) => "waba.subscribed_apps",
         ("GET", [_, "subscribed_apps"]) => "waba.subscribed_apps.list",
+        ("DELETE", [_, "subscribed_apps"]) => "waba.subscribed_apps.delete",
+        ("POST", [_, "media"]) => "phone.media",
         ("POST", [_, "register"]) => "phone.register",
         ("POST", [_, "messages"]) => "phone.messages",
         ("POST", [_, "smb_app_data"]) => "phone.smb_app_data",
@@ -421,6 +422,8 @@ fn route(st: &mut State, req: &Request, seq: u64, seg: &[&str]) -> (&'static str
             ] }),
         ),
         "waba.subscribed_apps" => (200, json!({ "success": true })),
+        "waba.subscribed_apps.delete" => (200, json!({ "success": true })),
+        "phone.media" => upload_media(req, seq),
         "waba.subscribed_apps.list" => (
             200,
             json!({ "data": [{ "whatsapp_business_api_data": {
@@ -583,8 +586,38 @@ fn send_message(st: &State, req: &Request, seq: u64) -> (u16, Value) {
                 )
             }
         }
-        _ => graph_error(seq, 400, 100, "OAuthException", "(#100) Unsupported message type (fake Graph: text and template)"),
+        Some(kind @ ("document" | "image")) => {
+            let part = body.get(kind);
+            let has_media = part
+                .and_then(|d| d.get("id").or_else(|| d.get("link")))
+                .and_then(|v| v.as_str())
+                .is_some_and(|v| !v.is_empty());
+            if has_media {
+                accepted(None)
+            } else {
+                graph_error(seq, 400, 100, "OAuthException", &format!("(#100) The parameter {kind}['id'] or {kind}['link'] is required."))
+            }
+        }
+        _ => graph_error(seq, 400, 100, "OAuthException", "(#100) Unsupported message type (fake Graph: text, template, document, image)"),
     }
+}
+
+/// `/{phone}/media`: a multipart upload with `messaging_product`, `type` and `file`.
+fn upload_media(req: &Request, seq: u64) -> (u16, Value) {
+    let ctype = req.header("content-type").unwrap_or("");
+    let Some(boundary) = ctype.split("boundary=").nth(1).map(|b| b.trim_matches('"')) else {
+        return graph_error(seq, 400, 100, "OAuthException", "(#100) multipart/form-data with a boundary is required");
+    };
+    let body = String::from_utf8_lossy(&req.body);
+    let parts: Vec<&str> = body.split(&format!("--{boundary}")).collect();
+    let has = |name: &str| parts.iter().any(|p| p.contains(&format!("name=\"{name}\"")));
+    let product_ok = parts
+        .iter()
+        .any(|p| p.contains("name=\"messaging_product\"") && p.contains("whatsapp"));
+    if !product_ok || !has("type") || !has("file") {
+        return graph_error(seq, 400, 100, "OAuthException", "(#100) messaging_product, type and file are required");
+    }
+    (200, json!({ "id": format!("dev-media-{seq}") }))
 }
 
 fn create_template(st: &mut State, req: &Request, seq: u64, waba: &str) -> (u16, Value) {

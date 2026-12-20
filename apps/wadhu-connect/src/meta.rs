@@ -142,6 +142,70 @@ impl MetaClient {
         )
     }
 
+    /// Send any Cloud API message object (`type` + its part) as this phone number.
+    /// `messaging_product` and `recipient_type` are set here.
+    pub fn send_message(&self, phone_number_id: &str, token: &str, message: &Value) -> GraphResult {
+        let url = format!("{}/{}/messages", self.base(), phone_number_id);
+        let mut body = message.clone();
+        if let Some(o) = body.as_object_mut() {
+            o.insert("messaging_product".into(), json!("whatsapp"));
+            o.insert("recipient_type".into(), json!("individual"));
+        }
+        post_json(&url, Some(token), &body)
+    }
+
+    /// Upload a file for a later message (`/{phone}/media`, multipart). Meta answers `{id}`.
+    pub fn upload_media(
+        &self,
+        phone_number_id: &str,
+        token: &str,
+        filename: &str,
+        mime: &str,
+        bytes: &[u8],
+    ) -> GraphResult {
+        let url = format!("{}/{}/media", self.base(), phone_number_id);
+        let boundary = format!("wadhu-connect-{}", crate::clients::random_hex(12).unwrap_or_default());
+        let mut body = Vec::with_capacity(bytes.len() + 512);
+        let field = |body: &mut Vec<u8>, name: &str, value: &str| {
+            body.extend_from_slice(
+                format!("--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n")
+                    .as_bytes(),
+            );
+        };
+        field(&mut body, "messaging_product", "whatsapp");
+        field(&mut body, "type", mime);
+        let safe_name: String = filename
+            .chars()
+            .filter(|c| !c.is_control() && *c != '"' && *c != '\\')
+            .collect();
+        body.extend_from_slice(
+            format!(
+                "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{safe_name}\"\r\nContent-Type: {mime}\r\n\r\n"
+            )
+            .as_bytes(),
+        );
+        body.extend_from_slice(bytes);
+        body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+        let req = ureq::post(&url)
+            .set("Authorization", &format!("Bearer {token}"))
+            .set("Content-Type", &format!("multipart/form-data; boundary={boundary}"));
+        finish(req.send_bytes(&body))
+    }
+
+    /// Create a message template on a WABA from a Graph template object
+    /// (`name`, `language`, `category`, `components`).
+    pub fn create_template(&self, waba_id: &str, token: &str, template: &Value) -> GraphResult {
+        let url = format!("{}/{}/message_templates", self.base(), waba_id);
+        post_json(&url, Some(token), template)
+    }
+
+    /// Stop this app receiving a WABA's webhooks (a client disconnected).
+    pub fn unsubscribe_app(&self, waba_id: &str, token: &str) -> GraphResult {
+        let url = format!("{}/{}/subscribed_apps", self.base(), waba_id);
+        let req = ureq::delete(&url).set("Authorization", &format!("Bearer {token}"));
+        finish(req.call())
+    }
+
     pub fn request_history_sync(&self, phone_number_id: &str, token: &str) -> GraphResult {
         let url = format!("{}/{}/smb_app_data", self.base(), phone_number_id);
         post_json(
@@ -182,11 +246,10 @@ impl MetaClient {
         let mut page_id = preferred_page_id.map(|s| s.to_string());
         let mut page_token: Option<String> = None;
         if let Some(data) = accounts.json.get("data").and_then(|d| d.as_array()) {
-            if page_id.is_none() {
-                if let Some(first) = data.first() {
+            if page_id.is_none()
+                && let Some(first) = data.first() {
                     page_id = first.get("id").and_then(|v| v.as_str()).map(|s| s.to_string());
                 }
-            }
             if let Some(want) = &page_id {
                 for p in data {
                     if p.get("id").and_then(|v| v.as_str()) == Some(want.as_str()) {
@@ -198,15 +261,14 @@ impl MetaClient {
                     }
                 }
             }
-            if page_token.is_none() {
-                if let Some(first) = data.first() {
+            if page_token.is_none()
+                && let Some(first) = data.first() {
                     page_id = first.get("id").and_then(|v| v.as_str()).map(|s| s.to_string());
                     page_token = first
                         .get("access_token")
                         .and_then(|v| v.as_str())
                         .map(|s| s.to_string());
                 }
-            }
         }
 
         let posts = match (&page_id, &page_token) {

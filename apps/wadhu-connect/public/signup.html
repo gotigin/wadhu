@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Connect WhatsApp · Wadhu Connect</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="/wadhu-connect-icon-512.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <p class="path" id="path-label"></p>
+      <p class="mode-badge" id="mode-badge" hidden></p>
+    </header>
+
+    <main id="main">
+      <header class="hero">
+        <p class="brand">
+          <img class="brand-mark" src="/wadhu-connect-icon-512.png" width="48" height="48" alt="" />
+          Wadhu Connect
+        </p>
+        <h1 id="title">Connect your WhatsApp Business number</h1>
+        <p class="lede" id="lede">Checking your link…</p>
+      </header>
+
+      <section class="panel" id="steps" hidden>
+        <h2>How it works</h2>
+        <ol class="hint">
+          <li>Press <strong>Connect WhatsApp</strong>. Meta opens a window.</li>
+          <li>Sign in with Facebook, pick or create your business, and add the
+            WhatsApp number your customers should see. Meta sends that number a
+            code to confirm it.</li>
+          <li>When Meta's window closes, this page says you are connected. Go back
+            to <span class="product-name">the app</span>.</li>
+        </ol>
+        <p class="hint">
+          Your customers see your own business name and number. Meta bills your
+          business for its WhatsApp conversations as usual. Use a number that is
+          not already on the WhatsApp or WhatsApp Business app on a phone.
+        </p>
+        <div class="actions">
+          <button id="launch" type="button" disabled>Connect WhatsApp</button>
+        </div>
+        <p class="hint" id="ready-msg"></p>
+      </section>
+
+      <section class="panel" id="result" hidden>
+        <h2 id="result-title"></h2>
+        <p id="result-text"></p>
+      </section>
+      <footer class="hint">
+        <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> ·
+        <a href="/data-deletion">Data deletion</a> · <a href="/support">Support</a><br />
+        Wadhu Connect — GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED
+      </footer>
+    </main>
+    <script src="/signup.js"></script>
+  </body>
+</html>
