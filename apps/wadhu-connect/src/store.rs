@@ -41,15 +41,14 @@ impl Store {
         if !next.is_object() {
             next = json!({});
         }
-        if let Some(obj) = patch.as_object() {
-            if let Some(dst) = next.as_object_mut() {
+        if let Some(obj) = patch.as_object()
+            && let Some(dst) = next.as_object_mut() {
                 for (k, v) in obj {
                     if !v.is_null() {
                         dst.insert(k.clone(), v.clone());
                     }
                 }
             }
-        }
         if let Some(obj) = next.as_object_mut() {
             obj.insert("updatedAt".into(), json!(chrono_now()));
         }

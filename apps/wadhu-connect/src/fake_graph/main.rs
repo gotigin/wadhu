@@ -172,10 +172,9 @@ fn url_parts(url: &str) -> Option<(&'static str, String, u16)> {
     let url = url.trim();
     let (scheme, rest, default_port) = if let Some(r) = url.strip_prefix("https://") {
         ("https", r, 443)
-    } else if let Some(r) = url.strip_prefix("http://") {
-        ("http", r, 80)
     } else {
-        return None;
+        let r = url.strip_prefix("http://")?;
+        ("http", r, 80)
     };
     let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
     if authority.is_empty() || authority.contains('@') {

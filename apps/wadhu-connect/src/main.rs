@@ -4,11 +4,13 @@
 //! Development: `cargo wadhu-connect-dev` — local only: fake Meta values, a fake Graph
 //! and a stub SDK (docs/DEV.md § Dev = local, release = production).
 
+mod clients;
 mod config;
 mod http;
 mod identity;
 mod meta;
 mod privacy_policy;
+mod product_api;
 mod store;
 
 use std::env;
@@ -54,8 +56,19 @@ fn main() {
     if cfg.mode == Mode::Development {
         warn_if_connection_is_not_fake(&store, &cfg);
     }
+    let clients = match clients::Clients::open(&cfg.data_dir) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("data dir {}: {e}", cfg.data_dir.display());
+            std::process::exit(1);
+        }
+    };
+    if !cfg.product_keys.is_empty() {
+        let names: Vec<&str> = cfg.product_keys.iter().map(|(p, _)| p.as_str()).collect();
+        eprintln!("client API products: {}", names.join(", "));
+    }
     let meta = MetaClient::new(&cfg);
-    let app = App { cfg, store, meta };
+    let app = App { cfg, store, meta, clients };
 
     if let Err(e) = http::serve(app, bind) {
         eprintln!("server error: {e}");
@@ -69,15 +82,14 @@ fn warn_if_connection_is_not_fake(store: &Store, cfg: &Config) {
     let token = store
         .read_connection()
         .and_then(|c| c.get("businessToken").and_then(|t| t.as_str()).map(str::to_string));
-    if let Some(token) = token {
-        if !token.is_empty() && !token.starts_with(FAKE_TOKEN_PREFIX) {
+    if let Some(token) = token
+        && !token.is_empty() && !token.starts_with(FAKE_TOKEN_PREFIX) {
             eprintln!(
                 "warning: {} holds a connection that the fake Graph did not issue (an older \
                  run?). Onboard again, or point DATA_DIR at a fresh folder.",
                 cfg.data_dir.join("connection.json").display()
             );
         }
-    }
 }
 
 fn app_root() -> PathBuf {
