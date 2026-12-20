@@ -367,6 +367,12 @@ fn product_clients_connect_send_and_hear_back_each_on_their_own_number() {
         Some(&json!({ "to": "919800000001", "type": "document", "document": { "id": media, "filename": "bill-1.pdf" } })));
     assert_eq!(s, 200, "{doc}");
 
+    // A sample file for a document header: Meta's resumable upload gives a handle.
+    let (s, ex) = call(c, "POST", "/v1/clients/shop-a/template-example",
+        Some(&json!({ "filename": "sample.pdf", "mime_type": "application/pdf", "data_base64": pdf })));
+    assert_eq!(s, 200, "{ex}");
+    assert!(ex["header_handle"].as_str().unwrap().starts_with("dev-header-handle-"), "{ex}");
+
     // Templates: an unknown one fails with Meta's code; created ones list and send.
     let (s, miss) = call(c, "POST", "/v1/clients/shop-a/messages",
         Some(&json!({ "to": "919800000001", "type": "template", "template": { "name": "shop_bill", "language": { "code": "en" } } })));

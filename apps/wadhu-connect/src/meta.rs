@@ -192,6 +192,39 @@ impl MetaClient {
         finish(req.send_bytes(&body))
     }
 
+    /// Upload a sample file for a template's media header (Meta's resumable upload API, on
+    /// this app). Answers `{h}`: the `header_handle` a template example names.
+    pub fn upload_template_example(
+        &self,
+        token: &str,
+        filename: &str,
+        mime: &str,
+        bytes: &[u8],
+    ) -> GraphResult {
+        let url = format!(
+            "{}/{}/uploads?file_name={}&file_length={}&file_type={}",
+            self.base(),
+            urlencoding(&self.app_id),
+            urlencoding(filename),
+            bytes.len(),
+            urlencoding(mime)
+        );
+        let started = post_json(&url, Some(token), &json!({}));
+        let Some(session) = started
+            .json
+            .get("id")
+            .and_then(|v| v.as_str())
+            .filter(|s| s.starts_with("upload:"))
+            .map(str::to_string)
+        else {
+            return started;
+        };
+        let req = ureq::post(&format!("{}/{}", self.base(), session))
+            .set("Authorization", &format!("OAuth {token}"))
+            .set("file_offset", "0");
+        finish(req.send_bytes(bytes))
+    }
+
     /// Create a message template on a WABA from a Graph template object
     /// (`name`, `language`, `category`, `components`).
     pub fn create_template(&self, waba_id: &str, token: &str, template: &Value) -> GraphResult {

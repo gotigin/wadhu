@@ -161,6 +161,7 @@ for the client (Khaynjo: the shop id), 1–128 of `A-Z a-z 0-9 . _ : -`.
 | `DELETE /v1/clients/{ref}` | — | `{ removed }` — forgets the token, unsubscribes the WABA when no other client uses that number |
 | `POST /v1/clients/{ref}/messages` | Cloud API message: `{ to, type, <type>: {…} }`, type `text` / `template` / `document` / `image` | `{ ok, message_id }` or `{ ok:false, error_code, error_message }` (Meta's code, e.g. `131047` outside the 24-hour window, `132001` unknown template) |
 | `POST /v1/clients/{ref}/media` | `{ filename, mime_type, data_base64 }` — pdf, png, jpeg; ≤ 1.4 MB | `{ ok, media_id }` |
+| `POST /v1/clients/{ref}/template-example` | `{ filename, mime_type, data_base64 }` — a sample for a media header | `{ ok, header_handle }` (Meta's resumable upload, for `example.header_handle`) |
 | `GET /v1/clients/{ref}/templates` | — | `{ templates: [{ name, language, status, category }] }` |
 | `POST /v1/clients/{ref}/templates` | Graph template: `{ name, language, category, components }` | `{ ok, template_id }` (Meta then reviews it; status in the list) |
 | `GET /v1/events?after={seq}&limit=200` | — | `{ events: [...], last_seq }` |

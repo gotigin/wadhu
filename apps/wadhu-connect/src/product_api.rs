@@ -12,6 +12,7 @@
 //! | `POST /v1/clients/{ref}/messages` | send as the client's number (Cloud API message object) |
 //! | `POST /v1/clients/{ref}/media` | upload a file (base64) for a later message |
 //! | `GET/POST /v1/clients/{ref}/templates` | list / create the client's templates |
+//! | `POST /v1/clients/{ref}/template-example` | upload a sample file → `header_handle` for a media header |
 //! | `GET /v1/events?after=N` | statuses and inbound messages for the product's clients |
 //!
 //! The sign-up page (`/signup?t=<token>`, public) uses `GET /api/signup/{token}` and
@@ -118,6 +119,7 @@ pub fn handle(
         ("POST", "media") => media(app, &product, client_ref, &v),
         ("GET", "templates") => templates(app, &product, client_ref),
         ("POST", "templates") => create_template(app, &product, client_ref, &v),
+        ("POST", "template-example") => template_example(app, &product, client_ref, &v),
         _ => refuse(404, "not_found", "no such client route"),
     }
 }
@@ -275,28 +277,49 @@ fn send(app: &App, product: &str, client_ref: &str, v: &Value) -> Reply {
     graph_reply(&r, "message_id", id)
 }
 
-fn media(app: &App, product: &str, client_ref: &str, v: &Value) -> Reply {
-    let Some((phone, token)) = app.clients.get(product, client_ref).as_ref().and_then(creds) else {
-        return not_connected();
-    };
+/// `{ filename, mime_type, data_base64 }` → (filename, mime, bytes), or the refusal.
+fn file_of(v: &Value) -> Result<(String, String, Vec<u8>), Reply> {
     let mime = v.get("mime_type").and_then(Value::as_str).unwrap_or("");
     if !MEDIA_TYPES.contains(&mime) {
-        return refuse(400, "bad_mime_type", "mime_type is application/pdf, image/png or image/jpeg");
+        return Err(refuse(400, "bad_mime_type", "mime_type is application/pdf, image/png or image/jpeg"));
     }
-    let filename = v.get("filename").and_then(Value::as_str).unwrap_or("file");
+    let filename = v.get("filename").and_then(Value::as_str).unwrap_or("file").to_string();
     let Some(bytes) = v
         .get("data_base64")
         .and_then(Value::as_str)
         .and_then(|d| base64::engine::general_purpose::STANDARD.decode(d).ok())
         .filter(|b| !b.is_empty())
     else {
-        return refuse(400, "bad_data", "data_base64 is the file, base64 (standard alphabet)");
+        return Err(refuse(400, "bad_data", "data_base64 is the file, base64 (standard alphabet)"));
     };
     if bytes.len() > MAX_MEDIA_BYTES {
-        return refuse(413, "too_large", "the file is larger than Connect accepts");
+        return Err(refuse(413, "too_large", "the file is larger than Connect accepts"));
     }
-    let r = app.meta.upload_media(&phone, &token, filename, mime, &bytes);
+    Ok((filename, mime.to_string(), bytes))
+}
+
+fn media(app: &App, product: &str, client_ref: &str, v: &Value) -> Reply {
+    let Some((phone, token)) = app.clients.get(product, client_ref).as_ref().and_then(creds) else {
+        return not_connected();
+    };
+    let (filename, mime, bytes) = match file_of(v) {
+        Ok(f) => f,
+        Err(r) => return r,
+    };
+    let r = app.meta.upload_media(&phone, &token, &filename, &mime, &bytes);
     graph_reply(&r, "media_id", r.json.get("id"))
+}
+
+fn template_example(app: &App, product: &str, client_ref: &str, v: &Value) -> Reply {
+    let Some((_, token)) = app.clients.get(product, client_ref).as_ref().and_then(creds) else {
+        return not_connected();
+    };
+    let (filename, mime, bytes) = match file_of(v) {
+        Ok(f) => f,
+        Err(r) => return r,
+    };
+    let r = app.meta.upload_template_example(&token, &filename, &mime, &bytes);
+    graph_reply(&r, "header_handle", r.json.get("h"))
 }
 
 fn waba_creds(app: &App, product: &str, client_ref: &str) -> Option<(String, String)> {

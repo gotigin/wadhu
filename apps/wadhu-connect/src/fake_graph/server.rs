@@ -232,7 +232,11 @@ impl Request {
     fn auth_kind(&self) -> &'static str {
         match self
             .header("authorization")
-            .and_then(|v| v.trim().strip_prefix("Bearer "))
+            .and_then(|v| {
+                let v = v.trim();
+                // The resumable upload API takes `OAuth <token>`; everything else `Bearer`.
+                v.strip_prefix("Bearer ").or_else(|| v.strip_prefix("OAuth "))
+            })
         {
             None => "none",
             Some(t) if t.trim().starts_with(TOKEN_PREFIX) => "fake-token",
@@ -365,6 +369,8 @@ fn route(st: &mut State, req: &Request, seq: u64, seg: &[&str]) -> (&'static str
         ("GET", [_, "subscribed_apps"]) => "waba.subscribed_apps.list",
         ("DELETE", [_, "subscribed_apps"]) => "waba.subscribed_apps.delete",
         ("POST", [_, "media"]) => "phone.media",
+        ("POST", [_, "uploads"]) => "app.uploads.start",
+        ("POST", [id]) if id.starts_with("upload:") => "app.uploads.file",
         ("POST", [_, "register"]) => "phone.register",
         ("POST", [_, "messages"]) => "phone.messages",
         ("POST", [_, "smb_app_data"]) => "phone.smb_app_data",
@@ -424,6 +430,23 @@ fn route(st: &mut State, req: &Request, seq: u64, seg: &[&str]) -> (&'static str
         "waba.subscribed_apps" => (200, json!({ "success": true })),
         "waba.subscribed_apps.delete" => (200, json!({ "success": true })),
         "phone.media" => upload_media(req, seq),
+        "app.uploads.start" => {
+            let length = req.query("file_length").and_then(|l| l.parse::<usize>().ok()).unwrap_or(0);
+            if st.app_id.as_deref().is_some_and(|want| want != id) {
+                graph_error(seq, 400, 100, "OAuthException", "(#100) Unknown application id")
+            } else if length == 0 || req.query("file_type").is_none_or(str::is_empty) {
+                graph_error(seq, 400, 100, "OAuthException", "(#100) file_length and file_type are required")
+            } else {
+                (200, json!({ "id": format!("upload:dev-{seq}") }))
+            }
+        }
+        "app.uploads.file" => {
+            if req.header("file_offset") != Some("0") || req.body.is_empty() {
+                graph_error(seq, 400, 100, "OAuthException", "(#100) file_offset 0 and the file are required")
+            } else {
+                (200, json!({ "h": format!("dev-header-handle-{seq}") }))
+            }
+        }
         "waba.subscribed_apps.list" => (
             200,
             json!({ "data": [{ "whatsapp_business_api_data": {
