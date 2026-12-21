@@ -4,6 +4,7 @@
 #   ./apps/wadhu-connect/scripts/deploy-cloudrun.sh
 #
 # Requires: gcloud, docker, apps/wadhu-connect/.env with Meta credentials.
+# Real deploy: clean main + type the Cloud Run service name at the prompt.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -14,6 +15,11 @@ REGION="${GCP_REGION:-us-central1}"
 SERVICE="${CLOUD_RUN_SERVICE:-wadhu-connect}"
 REPO="${ARTIFACT_REPO:-wadhu}"
 IMAGE="${REGION}-docker.pkg.dev/${PROJECT}/${REPO}/${SERVICE}"
+
+# Deploy lock before secrets / build / upload (agents cannot bypass).
+# shellcheck source=../../../scripts/require-deploy-lock.sh
+source "$ROOT/scripts/require-deploy-lock.sh"
+require_deploy_lock 0 "$SERVICE" "$ROOT"
 
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "error: missing $ENV_FILE" >&2
